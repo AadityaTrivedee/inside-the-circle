@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inside the circle</title>
+<meta name="claude:search" content="An interactive scrolling story about sexual violence and the killing of women in Nepal, told through one illustrated girl who takes the most common path in the data at every step. Thousands of tiny human figures form rings of family, neighbours and strangers, a house, age columns and a memorial of women, with a magnifying lens that shows them as people in saris, kurtas and Dhaka topis. A Nepali village at dusk with Himalayan peaks, terraced hills, prayer flags and a pagoda slowly falls into rainy night as you read, ending in a ring of 107 clay oil lamps. Mournful, poetic style similar to a Pudding data essay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg0:#DCD6D2; --bg1:#B9B3B6; --surface:#E6E1DE; --ink:#1F1A1E; --muted:#4A4249; --hair:rgba(31,26,30,.16);
+  --known:#7A1324; --stranger:#878189; --faint:#BDB6BB; --lamp:#9C5E0E; --ember:#8A4B1F; --girl:#4F6282; --woman:#6E5A80;
+  --fig-f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='5' cy='2.8' r='2.4'/%3E%3Cpath d='M3.2 5.9h3.6l2.1 7.6H1.1z'/%3E%3Crect x='2.9' y='13.4' width='1.2' height='2.4'/%3E%3Crect x='5.9' y='13.4' width='1.2' height='2.4'/%3E%3C/svg%3E");
+  --fig-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Ccircle cx='5' cy='2.8' r='2.4'/%3E%3Crect x='2.3' y='5.9' width='5.4' height='5.4' rx='.6'/%3E%3Crect x='2.3' y='11.1' width='2.1' height='4.8'/%3E%3Crect x='5.6' y='11.1' width='2.1' height='4.8'/%3E%3C/svg%3E");
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bgc,var(--bg0));color:var(--ink);font-family:"Newsreader",Georgia,"Times New Roman",serif;
+  font-size:1.1875rem;line-height:1.62;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+button{font:inherit;color:inherit}
+
+.rail{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:20;padding:.5rem 0 .5rem 1rem;display:flex;flex-direction:column;gap:.15rem;pointer-events:none}
+.rail a{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--muted);font-size:.9rem;line-height:1.2;padding:.18rem 0;pointer-events:none}
+.rail a i{pointer-events:auto;display:block;width:16px;height:16px;margin:-5px;border:5px solid transparent;background-clip:content-box;border-radius:50%;background-color:var(--muted);opacity:.45;transition:transform .3s,opacity .3s,background .3s}
+.rail a span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;white-space:nowrap}
+.rail:hover a,.rail:focus-within a{pointer-events:auto}
+.rail:hover,.rail:focus-within{background:linear-gradient(90deg,var(--bgc,var(--bg0)) 75%,transparent);padding-right:2.5rem}
+.rail:hover a span,.rail:focus-within a span{opacity:1;transform:none}
+.rail a.on i{background-color:var(--lamp);opacity:1;transform:scale(1.5);box-shadow:0 0 10px -2px var(--lamp)}
+.rail a.on span{color:var(--ink)}
+.prog{display:none}
+.ctl{position:fixed;top:calc(env(safe-area-inset-top,0px) + .8rem);right:1rem;z-index:30;display:flex;gap:.4rem}
+.ctl button{background:color-mix(in srgb,var(--bgc,var(--bg0)) 80%,transparent);border:1px solid var(--hair);border-radius:999px;padding:.2rem .8rem;font-size:.9rem;cursor:pointer;line-height:1.5;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ctl button:hover{border-color:var(--muted)}
+.ctl button[aria-pressed="true"]{border-color:var(--lamp);box-shadow:0 0 0 1px var(--lamp) inset}
+.tog{position:relative;display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;cursor:pointer;padding:.2rem .75rem .2rem .45rem;border:1px solid var(--hair);border-radius:999px;background:color-mix(in srgb,var(--bgc,var(--bg0)) 80%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);user-select:none;line-height:1.4}
+.tog input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.tog .trk{position:relative;flex:none;width:1.9rem;height:1.05rem;border-radius:999px;background:var(--hair);transition:background .25s}
+.tog .trk::after{content:"";position:absolute;top:.13rem;left:.13rem;width:.79rem;height:.79rem;border-radius:50%;background:var(--muted);transition:transform .25s,background .25s}
+.tog input:checked+.trk{background:color-mix(in srgb,var(--lamp) 45%,transparent)}
+.tog input:checked+.trk::after{transform:translateX(.85rem);background:var(--lamp)}
+.tog input:focus-visible+.trk{outline:2px solid var(--lamp);outline-offset:2px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.step .card>*{opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.1s ease}
+.step.in .card>*{opacity:1;transform:none}
+.step.in .card>*:nth-child(2){transition-delay:0.42s}
+.step.in .card>*:nth-child(3){transition-delay:0.84s}
+.step.in .card>*:nth-child(4){transition-delay:1.26s}
+.step.in .card>*:nth-child(5){transition-delay:1.68s}
+.step.in .card>*:nth-child(6){transition-delay:2.10s}
+.step.in .card>*:nth-child(7){transition-delay:2.52s}
+.step.in .card>*:nth-child(8){transition-delay:2.94s}
+.step.in .card>*:nth-child(9){transition-delay:3.36s}
+.step.in .card>*:nth-child(10){transition-delay:3.78s}
+.step.in .card>*:nth-child(11){transition-delay:4.20s}
+.step.in .card>*:nth-child(12){transition-delay:4.62s}
+.step.in .card>*:nth-child(13){transition-delay:5.04s}
+body.textmode .step .card>*{opacity:1;transform:none;transition:none}
+body.itc .step .card>*{opacity:1;transform:none;transition:none}
+body:not(.textmode) .step[data-scene=street]{min-height:82vh!important}
+body:not(.textmode) .step[data-scene=hurt]{min-height:265vh!important;padding-top:168vh!important}
+@media (max-width:899px){body:not(.textmode) .step[data-scene=street]{min-height:74vh!important}body:not(.textmode) .step[data-scene=hurt]{min-height:255vh!important;padding-top:162vh!important}}
+
+.scrolly{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr);max-width:92rem;margin:0 auto;padding-left:3rem}
+.stage{grid-column:2;grid-row:1;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:100svh;align-self:start}
+.stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.scrolly,.methods{position:relative;z-index:1}
+.cap{position:absolute;left:1rem;bottom:1rem;font-size:.95rem;color:var(--muted);font-style:italic;z-index:3;pointer-events:none;max-width:48%;text-shadow:0 0 6px var(--bgc,var(--bg0)),0 0 2px var(--bgc,var(--bg0))}
+.ticker{position:absolute;right:1rem;bottom:1rem;z-index:3;text-align:right;font-size:.88rem;line-height:1.35;color:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 0 6px var(--bgc,var(--bg0)),0 0 2px var(--bgc,var(--bg0))}
+.ticker b{display:block;font-weight:500;color:var(--ink);font-size:1.02rem}
+.ticker i{display:block;font-size:.8rem}
+.tip{position:absolute;left:0;top:0;z-index:4;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--hair);
+  padding:.45rem .7rem;border-radius:4px;font-size:.98rem;line-height:1.35;max-width:16rem;opacity:0;transition:opacity .15s;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.tip.on{opacity:1}
+.tip small{display:block;color:var(--muted);font-size:.88rem}
+.steps{grid-column:1;grid-row:1;padding:0 2rem 0 1.5rem;position:relative;z-index:2;text-shadow:0 0 10px var(--bgc,var(--bg0))}
+.step{min-height:100vh;display:flex;align-items:center}
+.card{max-width:30rem;padding:1.5rem 0}
+.card p{margin:0 0 1rem}.card p:last-child{margin-bottom:0}
+.ch{font-size:1rem;color:var(--muted);margin:0 0 .6rem!important;font-style:italic}
+.ch b{font-style:normal;font-weight:500;color:var(--lamp);margin-right:.5rem;font-variant:small-caps}
+.big{font-size:clamp(2.1rem,4.6vw,3.3rem);line-height:1.05;font-weight:300;font-style:italic;letter-spacing:-.01em;margin:0 0 .8rem!important;font-variation-settings:"opsz" 60}
+h1.big{font-size:clamp(3.4rem,8.5vw,6.4rem);line-height:.92;font-weight:300;margin-bottom:1.4rem!important}
+.lede{font-size:1.3rem;line-height:1.45}
+.note{color:var(--muted);font-size:1rem;line-height:1.5}
+.hint{color:var(--muted);font-size:.95rem;font-style:italic}
+.hand{font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-size:1.45rem;line-height:1.2;color:var(--lamp)}
+.sw{display:inline-block;width:.62em;height:1em;vertical-align:-.14em;margin-right:.45em;background:var(--known);-webkit-mask:var(--fig-m) center/contain no-repeat;mask:var(--fig-m) center/contain no-repeat}
+.sw.f{-webkit-mask-image:var(--fig-f);mask-image:var(--fig-f)}
+.sw.slip{-webkit-mask:none;mask:none;width:.55em;height:.72em;vertical-align:-.02em;border-radius:1px}
+.her{display:inline-block;width:.72em;height:1.15em;vertical-align:-.2em;margin:0 .15em;background:var(--lamp);-webkit-mask:var(--fig-f) center/contain no-repeat;mask:var(--fig-f) center/contain no-repeat;filter:drop-shadow(0 0 4px var(--lamp))}
+.legend{list-style:none;padding:0;margin:1rem 0;font-size:1.03rem}
+.legend li{display:flex;justify-content:space-between;gap:1rem;padding:.28rem 0;border-bottom:1px solid var(--hair)}
+.legend li span:last-child{font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin:1rem 0 .4rem}
+.row label{display:grid;gap:.15rem;font-size:1rem;color:var(--muted);width:8.5rem}
+input[type=number]{font:inherit;font-size:1.15rem;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--hair);padding:.25rem 0;border-radius:0;width:100%}
+input::placeholder{color:var(--muted);opacity:.6;font-style:italic}
+input[type=number]:focus{border-bottom-color:var(--lamp);outline:none}
+input[type=range]{width:100%;accent-color:var(--known);margin:.6rem 0 .2rem}
+.byline{font-size:1rem;color:var(--muted);margin:-.6rem 0 1.2rem!important;font-style:italic}
+.credit{margin-top:1.4rem!important;font-size:1rem;color:var(--muted)}
+.credit strong,.credit-top strong{color:var(--ink);font-weight:500}
+.credit-top{font-size:1.05rem;color:var(--muted);margin:0 0 2.5rem!important}
+.credit{display:flex;align-items:flex-end;gap:1rem}
+.credit p{margin:0 0 .35rem!important}
+.credit-top{display:flex;align-items:flex-end;gap:.9rem}
+.credit-top p{margin:0 0 .3rem!important}
+.me{flex:none;display:block;width:86px;height:112px;background:url(data:image/webp;base64,UklGRlwoAABXRUJQVlA4WAoAAAAQAAAA5gAAKwEAQUxQSCsOAAABsIVtt2nL0T/G2IXY6lTHtm3btu1U7OSxjerYaptVsW3bqVPGOWvM8V8Uztl7rzn3VT9PREwA/q+rqPRCzRqNhpn0QrX4eqmGqRTTKakCWnYiM14wQGRyqgDm2/igM84dvO+6cwEwnUQVWO6GRaAlZziLp8ImY8CCg/87nJP/4e/HzAeYqAHL3D6+ex5IwRlWGVuNXx0GCLDITV0kI7l7IsmfblgUAJa9fSz54fSlJjrpgOfZwzemV1HgxJ9J9+Dkw50cfu40S9w+luyOF63MzADAcA6dzuvQD3P8ifTg1IeT748kPZx/hxaYCmC/WmgQVhyfguGxLZZ8l1Ww9+GkB+l8GIBpYRmw3k2v/zxu+JMfMkgmfrT5J6zYtynISS7F3AaoFJQIVv1zcPLByScmNjX476e/e/XiJQAtJgXOGE96ighPnHww2JJjrpoFVkiKaR4hnb0ONj1SJCffXhtWRIoZ/sMq2K5Rcdz+sAISneaf7GE7J/I4WPkY7mLF9k6Jx8BKR3EMq2gzRkq7wcpGsdyYFGz74KgVoSWjDf0fnTXofGsmlXJRxYF01mLFG2HFYrDBY1PUQ3jaCFYohkX/xfp0vjZQpUREsf13rKI26DwcViCiGOx01miKT2YQKQ4RXMtIrNXEg2ClIaL30IP16vF8Q6QsRO0eVqzbiLQ2tCjEcAsr1q/z6sIwnMGKNZz49kBIQRh2pUcdBauVRMtBsVRXJNay8zRYMYgNeJHOek78cnaRUjBcxop17TwNVgiKtXo8aivFx9NBikB04ItMrO/E7WFFYDiKzhr3eLAMVOb8NlKdBX+cFVIAhgvprPXErWD5U5n350j1VvHyEjCcQ2e9O4dBsieY+YtINRf8cQ5I7hrYn4l1H7EmLHciT4XXnnP/7ClW9GDtV7wke4ZL6fXnfBCaN8GAd5lyMAyZV6yZIuov8f0BkKwZzqez/oPfz505kWGZGLMoNGeK+UcysuAr5M2wIxNzGFwHlrfL6ZnYMm+C/2Rj+6wJZv2KKQuJO2dNsZIzMrFH1gx7MDET+2TuXHou9szcffnYJWuCobkIbp8zwTTvMeVi67zN9RMjFxvkTLH4hEwEYxVoztZM2ZiwVM4MWzCYiREL5m13pjwkfjMHJF8NHEjPxfsD8nZ0Pp5B3k7OhfN3UOTbcGouKg6BZe30XDjP6ZT2zdzgXAQ3zFoDJ2YiOH5JaNaOysY3s0Cytn8mnM9J1gy7MWWh4v0wZG0LRibORiNvayZGDpy7wHKmWLo7C0FfHpq3eUdkIfHr6SE5E8z4CVMGnP+EIG/2UhYqXolG1qD4Kz0Dzn1yZ7gtB8FqeWjuzsxB4sfTQnK3FxNZ1ZzzMSjyrlgryIk/MWruZDSyN/8IckIXaz0i1odlTjDwLUb3mJrjt7NDMgfBnyK6x9ab809Q5N5wCVP3mLobDCuAfb8eX42ttWCsWQCKJS6a6ONrLfHN6SHZg2IjVhNrzXkPFPk3rEXvqbnbikCxCqOquWtgRbB0N73mLiiEBUayu+ZORqMABHP+wK6aOwJWBNN/xi9TnSXuXgBiJvYGPxlfZ+TG0jDNm2LSv/Hl7xi1FfQlAEBzpui318PP/fsrPvcKU22R1VNP//O8haD5Esw3lJOdOJa1//M+0FyJzPoa4+OxHqz75D3jGDtAM6W4ht1DnvFgBmN4F7+aQyRLivlG8Le/YzCL0TWRJ8OyZDicIx5jMJcT4xmTLCnuiU+/zUhi1yBIjoCnOdyZz2CsCcuQoN9bnMicBrfKVP+36ZnZJkuAvJiXINfPk+J3uZmwGDRHhgvzkvjhtJA8bc7IiceDUORYMNPnkTKSuBcsSzBcRc9Hii9nheRJsejYFNlwngNDphVXsMpF4uezieRKdKZ36XkI505QZFux8iimSaLmouKVMGTcsP0EVpHIVFcRJJPzblXJGQxb/ESf8Mso1neKirxORZB3w+L/ItMffsuoo+D4vybyu/0hgtwbsN+rcdICFb2GnFct2vXL1YOggvwrMHCFfvYiq/oJTlwWiy4AGMrQAMXZ9Pqp+FxDAVOUoqhhxSpqJ/XwTJgqilLsRXrdVBy/FBSFaTi+fnriXyIoTcWvRzFqxnkQrDigeJTOqJPE72eHlIdhcwYZNVLxBhjKU6Tfq+wazaiPqFYoEhiO5pjruxh14fwbFCUqMtuX/O8n9ZG4BaxIYDiXPeNZl84XGoIyVRn0c6TaSNwDVihQXEKvC+fLA0SKReb5MVJNJO4GQ7EazqLXg/OZfirlIjLTp5FqIflGMBSsYS96HTgfg6JkRfW/9PaLNGqxwoFixXEp2s55KgyFa7iA3m6JrwxQKR3RaV+jt1ekiatDUbyKVcemaCvn2TAUsGEwq3Zy/q+/SgmJ6e/o7ZP43cJQFLHI7B/Q2yESGR7bwVDIipVHRWq9RFZVxTNhKGbDDp5SqwU59MOKd8BQ0A0cw5RSSyW+udJ13fxrf5WSEsNZ9O5uMlolYtwyZ5JPzQRFWRsuYho7nPRojcQhV5MvzAlFYYviPPKXV38mPbVA8PvnyafmhKK4RXEC+cMttw5n0yORE0aS/5gFhgIXw56jOO6yJXZ+hqkpQVbjJ5J394eizA1rfkQ+PegQelP4zXNfTaSfBShKvYF5Hie7ngo2MfjGES87v9wGKih3A07qYpPj09Hk7xeEoehVsOyTKTWFZNehgKH0++N4enM83gIMxd/Qk9gTzUhj+FoD0gHgIDqbWnEoBOVv2IOpOc4/QzuC7Zv3GKwj2JrRrIc6hM2aVfG+DmEjNrni3R3Cpoxm3dchbNUs50MdwnbNe6xD2J2pWX+GlproVDRwML1ZwzC1IkUF6NSc0KzE1xQyBQWkpBq/hsjkDBc277NppmSYcXaUs+HcrhOgMoU7mhXsmmsKhqXffWsWSCGJ6OvkJRCdRPHn5vUsA52kgXW+JTeGFdOgUeEcYlBAoC8xNYfBjWEAGthmJCfGycVk2IwpnL+dFgbBrN8zmuQ8BAYx7NtNdz4ELSOR6f7HRFYcOjtMsXRP0ypeARPFiWRi4rsDIUVkOIKJJCu+ujAGYDsmNtn5B5jgYqYgg+MWhxbSkPBJWPGTFaDn0ZuV+NH0aNxCD5JM3AlWSLdycnT+sAH+2LzgxIX7P04PTuq8pJhunBKdo/Z+n6lZDB7/O1acvPPvkEIaMhVMpLMVExOnmPjlzJASEhk6NQwyWoGJUw76atACEszxA2Mq2jHxEFgBGdZO0V7O26BFdDSdbZ34oqKAFXe3W7BrELR4BI3XmNqLwU1hxaNYcBSjzZyno1E8Jtsy2HaPQwtHdADOobdb4gcNMykWUTMA/f7N1G7B7tUAaMOkPMQMABqLHfkKg20f/OGa9WYFADWVglBTALrEgXe93c36/P4fZ20wMwCYShGIKYDZtr7+1Qkk6akewoMkv37isCUBwDR7ZgAG7ffo1yTpVQrWZ7gHyXHPnLWyAmKSMTEAs+35259Ihqdg/SZ3kj3PnbYkANNMqQFY99avSCZPrO1ITnLMX/aaETDNkBowy6FPk0werPlITvKTCxcFVDMjBsx3zpckPTGL4Ykcc+fKgGpGxIAFrx1OujOjycnqsdUBk1wYMOjSX0hPzGw42XPPMoBlQRQDj/+G9GCGw8nRl80K1fozYOuXSQ9mOpz8ZF/Aak4Uc99BejDj4eTvFoZKnRmwx5eMxMynxJ8OAay+DDP/hnQWoJN3zwKrKTGs/gZTYhFG4ttrQaWORHDQaDqL0TnmIKjUj0IvJ50F6eQlgNaNYvrH6MGijMR7+0HrxTDnMFYszaj45+mhdWKY/zVWLNCK/5sFWh+Ghd5jxSKtOHRmaF0o5nuHzkKt+M/pIPWgmPN1VizWir9rqNSByrTDWLFgKw6BSfuJyaOsWLQVT0ej/Rq4nBXLNpy7wNrNcBA9CocRXctC28uw6tgIFm/iazOotJPKLO/TWcDO38DayXA/nSUczj1g7WM4iBXLOMWP84m2i2LRXyIVEp2/h7WLyd/oLGbn3rD2MBxCZzmn+G5ukXZQmffnSAVF5xBYW+A+Oks6UrU2rPUMG6YURUXnsIZKq4n2f56JhZ24J6zVDAcwsbzenV6ktURm+ijKi85jYK1lOImJ5Z3is5lEWklktq+jxJh4PKyVDKfSWWTxyfQirSMy81eRioyJh8Fax3AsEwst3hkg0ioi034UpcbEnWGtYtiHiaXu8R+RVhF7JrzYGD2rwlrDsF4KlrvzFmhrKO6hF1zi93NCWkExXxej4Jh4GKwVDCfRWfIew0SkeYLGS0xFF+xeEdo8wzoeLHvnxbBWuI5eeInvDIQ0SzDjZ0yFx4gNYM0ybMNg6Tuva4U76MWX+OFASHMEM33LVHwMrg9rjmFbJpZ/xSubNySqDiDxrf5oqmC6z5g6gKCvBG2GYX0GO0HnYFhzLqF3CP+ANEHEXmDqCILDfwXtO8WiYxkdARN3gPWd4UAmdobOa5uhuJfeISS+2ECfC6b9gKlDCI5eBNpXipV7GB0CE3eH9ZXhKDo7Ref1fad4oINIfFYhfSOY5n2mjiHYNR+0bxTLdTM6Bga3gvWNYV8mdo7Oc/ruBnpH8Qdo34g8w9RBJH4yHaQvFHP/xOgggt1LQ/vCsB6DnWTibmj0RQPH0TuKipf0jeEOVh2F80/QvhB5nt5RJH4wANI7wRw/MXUUwQkLQ3tnWI2dZuKWsN41cAC9w6h4Mhp9cQWrjuMOWO8Uf6V3GM6nIb0S9H+HqcNI/HwGSO8GjWR0GMGJi0F7Y1iLnWdwc1jv9qV3HM6j+uIc7/ZOs9sv653iD+xE/wPtDbD90Ucd3WkedfTOmDIAVlA4IAoaAAAQZwCdASrnACwBPjEYikOiIaERyU1YIAMEtLd+Pkx9Yr9uWV+PcpFpsZC0+u3d/oXoA/Xf1Z/QN6AHSIf3b1Gf149Ob2Gv3I9gT+V/4P/99YB1I/Sr+qfiT38f1b+y/sr4kvm/7H+Sv9j5h/WHiW+wf3X+8/sT/ev2w+NP93/XvFv5Bf43qBfi/8g/wP5af3n9jeNi13/WegF7K/TP81+Zf+K9Gf+Y9Bvr5/tvcA/kX8w/wH5d/4b///UX/E8CLzv2Af5D/PP9D/c/3f/zP0pfvv/K/zH+n/ab2ofln97/4n+F/KX7Bv47/R/9D/df81/2/8f////h953sR/af2MP1kJbVsPYXEruwNiEqAGjirUPZ3mw9/IeLDf/IDyGJepxVdkFU3NWhFdjDNnduNccaRMNgFDcYZ8ZqlUHW5xYBKTea8OBqVdIYdD0PlggyL1OJScpHep2KvKKNP+69L/jmizh2hMWTgxjyha2A5EcJCQp7UKWO1+WubvV+wOA3lOvVSO2kx8nStUc5GoXBHEf7d9stZ6IM4oPzJdngdLWkLFMbnajjDnoDCo0iOC9OD0aJB0ipbDBI0+G3BzLRPnPk09HGrXSGHm4aAW1MpMALe4VLMHVyxLVfpzWYygVouHiStv98vkUnZyYGC2GhZZEH4fUycOGiL5u8mOmY351qPKCPRysvjpCwUc4trEoJK38qREVU8x3oGwgbPCpziqoE5yhuMNDnJPLUNkgvVCqnWBaB3dvBZcRuRx6c4bHOUiXqGdXUXMI+HxeRwbwBdWd59WQMS2HeqJ8RyhuLtX3ohbP3kB+VpRktDnb0FeuErrwmItFFQWia7bfw3F2r/0pYJjVrxtxLEWeUWoGxREwDW53pDHt23bm4MPN58C1W55xL5JnyRkmyfKTHaXKpjegh14OsvrhLPCqsHNJJD68Og4ZNcr6Yvn66N52cZFfmfcyfUc/CqojxEELIFoPNWRJoxNIS9+4ceH+GDTLrYk3s8gDWF36kpOsItvIOCZFonR9wGM2gS9kQItY+OrWMZIC+sc91aCkmFe0HcHeDPdwgPEHKEWEksJr/OUYpQprwbB8p0fQ+YkabJ/sY46YheC1CAAD+/aKVTDyHQbWHZKB0Ds91CaZrG3En+sKIKHszTPgKRpDzpaQ7jIMbxACUslSSkxZ6e10pu052bAbWP3hNXjhHm/vL/40+v8xtg/BYBMaCOx4yAnq8rLzwSdR0dSsmwmLTp/ETphgYk3Dqr0Uzl30+sCUE/ZTbm++Uf5ub4gYSOH14DCHXFn3ETHCQdPkHm5/FyBLy9jczXOaIPegx4RJNoV9oMZ6hkYYfz9ivd4v302tWfYTZFXXSQJLby02Cgob4EYteyQ2Aa1nvF/x9T193KfxBEMXyQhYCZboJ/Q+J5Q5qLCapdNdNLvHsNsgE9oWTVAjK36P0qv711czfaNShFtMJep4KG2O2bde8jS3k3N0g9mkksxjG64fPlPwYBthplIaJfkQh+USx4AErhqeVQSiu5BMMD2y5dJkQA7ABklnQ30NliMP9zmBpBQNUTnMhGoiKQHgNOSJYqG/Sa47+dcgVnEQidVdFzt1wi83fYxNqBH3fUr5HxBKKeTLzycJrPI7M+6tGmMPmR+bmuY7BevpDrp+51NN8pSlmJ6qbrv9muveNq0XlD5vByKnBj2Kr6Tf9HbMfEDw3nw1PrI7bEMQySk5iTUlgA/0Hl3p2djf6+9/mQsZLfNG2z9Tv3Goq4oUyrsUhLC7cPFAzh10cmtxrkd3YESHGZ28jP3JudjrGgNeNZAP1TSXnX6F1XdmgWodOBW5qnXBpW/D/Rk+eb+4XTnHbQ8Dkl4PvhwOleG4ZjGxa1xVypvlYLDyn99m9DGaMDK0XdRKul7tBKsSTQ3cJLvTUAmjsn4QJaPWdBtkMtQPWlE2aR0A9A+ZY14s6Pu7jl7aAInp5OjeApBit5lTXe053+wH6caITKUxikOJLDuip+cZCwBAio1KK4y/Hcq0kLfG0x1apl76VTrdWWZHF3bROWcirl7G334mLkmVzHbOC7vBqdtyoxCv/RCSUfy431Y/TvuMtforR/ph7GqLtz4ZptJmU+9TpO7GNBcjT8VvU7ZHdGnueX71ngt6YritEXNfEK/tBHhyDj6Kh2IGRoxTWRG9S9OQixH1V5vvlMqTrccT3lCucB2DLLg4Uutf8uUJS/ZZb2VtCrkMurbfiQYvuW6XZgrrC51H8uc+aDEwVYfrgNG7xxA4yhSaJIvk+zzjRZZmx01cssDhFcqBouRGwiQSusB10C7e2U8MSjU9L2Ef1RZssHuh6Fn64JT3g1c9w4ONZ+QsPi1mjSSMyCponqf4jCH9slAa8HhzpaNQxwv0cDtBuUCtT3AaabPaJh4Aok9rcOIykx6f98G/hTg2whywgsqwt9d6RkpPA8wIxAky0c+mN/aSGvFe9v3Ojb9qf1rPloXW6m29QXTFGtf+cIyYCFl5tiPKfw2/J86fHmFulrv/u1ijzz19A2nf6uoR7Fz1EiXKD1TyULlgmBabIat4wzMDRB5Lqnh6OLlhLy06qjNO50Ha2nKISy5ZQLV+FqCh17HkbarH4Gf6r4JXP9kypdABit/Ymw/+kNAByx+DsH/pv5m9spe22ehDCk3Mqly9jtvvCdx2e6rkVINlQiavkTLDStAQ373pre6sIOh+tLtWYJ27TmMS4yL2cB4FNkU+/mUIeR7bX6M0ul7sLP1brmZI++qBfS5CNK376zDBml0e3mol9pTOkWhtL/dtP/5AKe47jJTGji3raZxXfcYzSwfrb1f2UzLjI8YMx0vIRgEXJLMjkiV2kypmJWragcLbcaXAZHicxVU8j01r60fxIZzWzY8A87OQeNO3eQF15NGEUVdVw8/YSjS4Z6+bbdbAd4bM/J69+CBKPB4jN0Kj7bVpSoHV5sQljo/tClPUiv0ePNFXjqfFEt3nv4p3dUYp/3t/UY/QScK6Kv3O8oHjTGqRu21qIp/Bd8R92cuHagBio1RLZQcXa/LluJdPcKJDVqtjZSS5ztP/Hialy198dHFNOZNYfLKJTn0jp6AI7kSwjY6pUKafxVQ3/IYaeMHUCLjx0JaP4Ol/qv6JgjTXMjuaEfwcL4H/C2n9kKzFc+GxfJ/jOWx2Tn7G62V7zCM0mCHk10Sq9U/NG3WV/9lZ8C8Yf18/FkicfXrhVWf+80/TXwFRwFXA/8iU/+6n3LjTc4JIr3TDJxfMpuHXgzPaf5U4BKhf+Lgu7pXJoaMlCPGAeWvDZfpTe+20cRKCU0SJmJXW7m+TPFifYIWHKZjxxAmmmGSSvHBja9Gkt5StOA4j3Gk86trerjr5LP2EjF/s7HH8cYMMdau7Ehy/HZEMbWXms3BEKt3FdYltPg8h6fA8rPgojkrNVkkpAdBd/DfLXMbLRC2E+kEOBKYdBrl4gKRuymhrrW2aOOW5a87HePTcPYYzBBFCcP7OUsBlgLVJ2VvCdr2pkUCLrMejF5fXGMaQKx0A7DCNsBwWPUiRtK43sQpwsSGR8vS9HnOoAPb+vwLkPP20z6EQ/CigOD4TgWLTv6THr12eidMf2Zh9Hc96tW6K0darRsKOj1l/yZZZLkaE9rqYkZaUr+zsoxHRmNU54sCSrGoa6mCC6EDPMQ/Bhs2Ymj6OjNbPsxdWp34uAsM6uUyEkrbqNXayGeTIufPKj7I5LVSQlNcmApRX+qcX0Ah1iU7TuKvAIoEG3Jgm8vTCBlzDbqEkHuej29FXkDT4sfXUP6sc87OB/i/lPvCdykduHQ3ztqpls84RzU+bwH5JyS/P8Ja/6UTZUTUbJzs5W7rjyDjKXSjmoCZbaGJwhzhuO4G3qt7kDYjgUy2YrCVfTHzNHancffYLDIVpAYeeGQ9DoWxJIEgWHiayxv83hFBLf5OpEnpbpuKxjS9fEYLZx1QQqmJbFsVD49Qt0XxVI/EzwoaoAcRe053gBY4KrQkVfqLPF+91yv6bx1a6uu/2MKqnIAUOr2wcRc2oxy3Qz2G4GhDEcNR/3hd93ep2MG4iC1j0Cbj3mMJAmFMhu6cp5X1J9f/5AACp5e31iME9Ii2uPlWsCDBMVoyVW9XHTN+ZpyHnf0D8ieu6gbTk2+L7qbJqChGRzb+OZqbs6vhaZYR1jeVwAf5tQmWGk7J2PLLMT6NxWt75LPeD2vCp8MkKB9cK3EMCJ+wjzhaNScSAACDwtob3TBp6XKeYFBfXfTiYX3+8so789k2axXrtglD4yi1D93N5tfmPrMnZAYFrkl0N9xOpb1XxKK+yyl6v3vItoYtSFWdRU+hX/uiCMBBlLeFeQrIwlWy4mFda5JNhE+PrcaLPKSaDyweJg+QPHdk3Lla26Tn10f8bVrmM7sbAIwzlyrG+DvYU97vjwmOYff88RF3QPwhAHLDvPvjziy8qsd0Ncsq31b0p8zVIO9w/lyrMqe1/cROt8Fk4TgjS4SWPqYPVPbjkgFDyX5piFSTGCUCQdQWYNqUuqZ0ctyQkphiKHkLZqlBFNgf2wxQJQ3H7rncGop9mhZ1YuQT65w+xIOrnt9FpFi00TjtcMdfg3tI1ZlEc7vBrJRhkffE1H3eZmoN2I5YtfIvIdTRBSlrEKQlXXQI/ckwvT8/l9fxsMcUKNnmMc5wSdxtorjqIA1QNEGxufhoQC8Y4q978LKYxtwnaQ6eDra8Ow6rryALru2pJ4wH3F6xNT4F420uTf7gfYnVhnSw8ybKHYwYHIHrqvxHZIJydvtiB0a6FbcSeKk/GAxOuyY/8gDUIq0ZjvZ33jfsUhnRSd/JIFWJh2nh8mc8S5cSKYM7bz8eRL1TerVj07EGOJyYnQuqWpQcl4UaCKwTNqWP0swAmfsXC++Y2jaJARkL/mTfeLPo3PcrNrSUT1uY8TR1N3i0QEsjrmLsXnKsQiOK87zjhKXXA5j6FyVZiwewo0FhLuLXq9JcVJCBuGpnxMQ+z4sUtn5Zt4NoLxip0hYGUj/3EVPmBolFVelHqEB4BcL003fG5o+Hk7I9JsebXGbzOK/BDfT7yBhz8Q79PhsmnNrb/vJpafqZ1RVd9V4o4X/EnghPdacGqplsGL2+SgdITWgQ1ToRow2vhGn48Eve5hTXzVZJYNm07b/4sRovFeqyH73DVnDLJ7ZJ1i5DNPhjRMIQp8Hwd2O7j01UVsPNyyNy6XcDe6hh2VkKVWBmzH0W+HXbNWiW/HaWQxhBPaGhRp9Z7N7OC5gQjcjTJWtXAX2JrwWXEJeG0PAod5zl2QTc0GY9vHINTZvhnWrJr+hokmEk38k56iLnzQGbepQqPnz/cNogcvzr45+c6mVX+WRa8o74Tj/3B7acw3vApAfwcIA8Iz2pWrmGq3LkRWRd/vhoQkaqNVLXu1d/2CwZQ1HhTymFRWv8XIJa4iKdpt+PluDc0t7sog5BuhFO21DMvZSQG7dR28cC+HbWMx8tG4/2cYOiNUSGSd5sfd6RCChEbkEgITs1t85/Cs5XXdZ3TFRcdUrwFBdO97u/EkbkiBFTHi20PAy36NT77gyOs4YiN7SKHO6Isanku9XYwAvS/YoIcFb4lYbxs8URLpzD2y+u8JHLEPXb4xhRIq8UJBl+RTAZAqRVwvN+LwxnYdeAa9qlWWaGzMU4y39Qd7K9hemtDq9RqDl6JmcNUjkNvtv/cP0f73njtdfffolfihUIlHPtvya2c3rK5/xf7Gfiv+xu73LZtan2R86vj9zslgs1lpPc4vj9TCgrn8BWjgi17NUTg2RfnA4XREb7xi4yP2BJyH6+uUbqs4wikdAz0gnrzB8DIvnUfR3/+5pg5RB0qOx9Y4q/kkIJuiR/WIMgFYgqqKyTUpNcW9ELSzerDPAa7JsOrDKt0LmY1cRsreB8Q/iyGxGhnwQ7SZ86QuyLtnJp7KFlUBwTyOxzPEng4lNfKQh03GkHInEfRpyER2NsfN8cVAMAgfGDNNnpw7udd1/h/fuE1dvVzXzVUkMSW37V5/neyo8jJnShU+qovgABcuVWgR6+x7eLQt7B3gs5ZWiEdeyDgg3PL1dqkttFDfNANAlcROxoZCkQ0lK04HnXlI27SrzrcRt2G/2Lvz2YO5IxIW2L6hD2W0deLSSvsdWJNZiPqetnL8SJg8aJRvssI/9VcOTBbl8FJAwqHVQUBRRDqQUmJhjHG8ZptyKFBp3ZyXxdb9VoDmyN1N6lifOMNdqAkXM3mWeUf2aQo0wWo5tVGuIb6PmesjvD/pjRFuAnE4Qb8tTrwBbbSKh0wM9yoMo1uYLh26gDXi0acniUMMAm0JspfqPN6XCYncuVMoXzQ2KUFv1bBjlLUJ+8viNIl9Kiv3Y7v4/idTC9/jE9NUBH1159z7XSEtic/agLOlgYsV5LJBPLAvpcLiduQE8YPJha2Smfcr/w/iHShOR4BqF9xTUurteFoMXjxnqxmk8wwIDiZqRnac4hBXzYVZDw+rSrxgRuBW+nOKgUxY6Dbjwx1FXISIzjN+/xxIr9eYFDearOjPQ5WtzXZJ28GaznE68ATG58R7H4BiXYxnb5bNvHnv1i3A4uvPf0fC+GoP9i+cC7ocG+wN+MHy9iJv1+c6153eWYHtG/KjkYg26IlqoH1GZugx3f/1mUOipx/b90xYSI/EiTKegFUasu/19IUuJ32z2nh+VTJ2QsJyWQayQ5v0/axdXb9fSY5urPUGI+BUmW+HKjOuqgn+mG34OJhLyw6M4mPi7L8MnpzNFyx0K+yayC+k0/bnisaXqio+VzTToyBqo6XHKvcupAVrtTtSlo8EREfjiGAI6lwJLtArjTXymQAsHJm7xzblxa160K3H8uByPeLosNJoVofHW3kU+ybwLr8Jc913NQvMBKj8dRKo2XqiGoBtjaQBxgJ1Qu4OuyXuSBwMQ3NperHe1f9vGlCunwAvKvOghH581KMdlTx26rTtltSYk8c4LrAeYkudBvzk1KJTO4agInozVtdX7ODIDhyiTYHTH8Gx1zO8lxZEue5KoR1mkzYCYMMkIgqUoK/8bS8hcacPPQ7U5QxvpMC/4A9hTGy62qCQxy4wWyvnuPTEAtj0h0E6ssPOXhYPbISuaOsLPu2AUbOOdrOTEdTv8DNbVFW0GLmwbb1fLPnSx/SRXBViiAAd+j8eFbMHAvZtm6AB9YtcARGtRzO5Sm4f2MXszi2+NvtTgSASBbdSWsx6p6VwGqrD+lqFqGkXynUrXql7NrOcNdpKbXg8hT4ujpyx+rWeMUDU3IEegd33zn+ipdT+ohfONjvsCWuZrL9uyFKv4QHkBO/TZrU3DOiGXXqN8t0VWYOyDHqSpq4FSCjEhqGA7b9Wai8GZYxMigym17gWo3cYgDlWj/d0F6dWTh/hmHjrTzryu8udULSldWZ37At8K3VTyeYU5GZtpSGVtGgVJu0LqynQyf/oWt4+t553MRAqiTdYghuAZPV+tVUi3tqaSbc0Pm4XnTCTGlJbs4Mau1XvN8tnzpNTKAyYMkAqe7GVGvHEAktMSzw6LE/hjHdXp8+YixvudB4qbX3Ac0NV1lYejBlxUrNJ+NkQK/XOx+9cLdz3hnuJOqtcwpMoKC/O08ACV8pHaA7CMlqNsxqzgxptJ9L2/xwsK1Ue1STARimHMYHJqjimmqw18J1eyT7JpJtVSLeC7svhEpuFwbjfX/KW9f71Mb1Aq2LYsD0vPWeLfzge9BoCn2g5+m8gGJMnghE3Hu2PmV78ZPOwElvzvkzVos/HF67YZV6v5BA/fipX86jtf2uMZESJ+fn6aHT7sgW6TjhGLXbrODYHQdBVd67qUd2/af5NrGPYtmcFr93eAr9M8qhXw0zz4BvPxXSSq9VMssB/ErnEehucXfxizbZp+ze7VxMh3Dyo3OM8cEv6drccUQi+hXULh+Bw4JYQqu2M13xxKD87DMbzZnQ9cOxkGDOKSj7rFzzjM0kbwNiwWnhtH5e/gmjrMl35jPHNtJXZjUDvhXFy0PIjFQw3KN2ZsZuOmVr2jS8fui58vA6hsOnWq1N5zZoep/7WbKydP+JrJdh1TIZ0YcuS4BuTLkTEL9cqqkAFAWVLSafvmPO52+I7urRbJeTIDY7h4Klwy7I+IQjOFWB2wDgRawv4MQMUCFylKVUth1QXi3llO/TH7r0d2HDYuagSmeFXdKXwc+rBvoavu/Oiv4+4Jx6awFI6HWCrPQ90rmSNP1hD9Pm7yTu1WWKlmJQmP59Ra6ozaSLcXNza9fL4W5JM6AK0GXj4ExW1pUbw6dGS11uYjdPwXvoGoQ+OL/R0Id8eiY7A8e3kzjR+aSxB6BLgHdk54ptZyEBTyhXBykZtc9z/Qpm1w2Y/Ce7sKLO6RKVhofawSK7Wzq0Q6eJP8XG4i57a62k+quCjY8nFUXk5D7C58+2PdpEicpXXfY6DzVGkrFvemrAdC2tWqQHsBgZ4HcOb6+x7Nhr79NmCcSPEVXVqu44SvUimMzC5rJzvPUKAJoE8iKB5IOfRr9nuNe+OUSxA9l9vfQd87TmONWeGLZdWH2/LugJHFsd3mXMMR9mcFGj8vcrMXp4lgy1i7rAxzDmBG+VGJ8HWmpDVd5Yc6V3XWctOmTiXS0h1hekgLTMEwLWq1d32lwfESVDF8FljGoPAnr3VbqYK5fCb6EL8CAKqcY1x3B0jUIZ4RKty5pTxxFU/+kRd7fz7fx6LTgBTZP/sf2unyOosgsd9LoWba+XL3NWf2DtwJE3Drl0FnTz4LEShsLG9//7qX6XKmx4/15oDdEuA5FZ84BplojWvxp/ZYZLIaUdeZ5zclZKG5dZR8SCP/pqcTUk/OUXoZ5sWWTmW5FwQq7wGXTHsSOrNsx4W/QkFE1n8rDOrb3kjhewEgq5hLhMgUKEKLavgAAA=) center bottom/contain no-repeat;filter:drop-shadow(0 0 1px rgba(255,236,200,.6)) drop-shadow(0 0 12px rgba(243,197,109,.22))}
+canvas.mini{display:inline-block;width:.72em;height:1.2em;vertical-align:-.24em;margin-right:.45em}
+.lede canvas.mini{width:1.05em;height:1.7em;vertical-align:-.45em;margin:0 .1em}
+.guessrow{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:.2rem 0 .4rem}
+.guessval{font-size:2.6rem;font-weight:300;font-style:italic;font-variant-numeric:tabular-nums;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0}
+.chips button,.btn{background:transparent;border:1px solid var(--hair);border-radius:999px;padding:.22rem .8rem;font-size:.96rem;cursor:pointer;line-height:1.5}
+.chips button:hover,.btn:hover{border-color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--known);border-color:var(--known);color:#F4EFEA}
+.btn.lampbtn{border-color:var(--lamp)}
+.btn.lampbtn:hover{background:color-mix(in srgb,var(--lamp) 18%,transparent)}
+.btn:disabled{cursor:default;opacity:.8}
+.grp{width:100%;font-size:.88rem;color:var(--muted);margin-top:.35rem}
+.out{min-height:3em}
+.out strong{font-weight:560}
+.story{margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--hair)}
+.story p{font-style:italic;font-size:1.06rem}
+.story .src{font-style:normal;font-size:.92rem;color:var(--muted)}
+.flame{display:inline-block;width:.45em;height:.62em;margin-right:.55em;vertical-align:.02em;background:var(--lamp);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;box-shadow:0 0 9px 2px color-mix(in srgb,var(--lamp) 55%,transparent)}
+details.name{border-top:1px solid var(--hair);padding:.5rem 0}
+details.name:last-of-type{border-bottom:1px solid var(--hair)}
+details.name summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:.2rem;font-size:1.1rem}
+details.name summary::-webkit-details-marker{display:none}
+details.name summary em{color:var(--muted);font-size:.95rem;margin-left:auto;padding-left:1rem;font-style:italic}
+details.name[open] summary{color:var(--lamp)}
+details.name p{margin:.5rem 0 .2rem;font-size:1rem;line-height:1.55}
+details.name .src{color:var(--muted);font-size:.9rem}
+.sub{font-size:.95rem;color:var(--muted);margin:1.1rem 0 .3rem}
+.warn{font-size:.95rem;color:var(--muted);border-left:2px solid var(--known);padding-left:.8rem;margin-top:1.5rem!important}
+.clock{font-variant-numeric:tabular-nums}
+.help{margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--hair)}
+.tm{display:none}
+body.textmode .stage,body.textmode .rail,body.textmode .prog,body.textmode #sky{display:none}
+body.textmode .scrolly{grid-template-columns:1fr;padding-left:0;max-width:42rem}
+body.textmode .steps{grid-column:1;pointer-events:auto;padding:4rem 1.5rem 0}
+body.textmode .step{min-height:0!important;padding:2.2rem 0!important;display:block;border-bottom:1px solid var(--hair)}
+body.textmode .card{background:none;box-shadow:none;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;max-width:none}
+body.textmode .tm{display:block}
+body.textmode li.tm{display:flex}
+body.textmode .hint,body.textmode .vis{display:none}
+
+.methods{max-width:42rem;margin:0 auto;padding:7rem 1.5rem 5rem;font-size:1rem;line-height:1.6;color:var(--muted)}
+.methods h2{font-size:1.6rem;font-weight:300;font-style:italic;color:var(--ink);margin:0 0 1rem}
+.methods h3{font-size:1.15rem;font-weight:500;color:var(--ink);margin:2rem 0 .5rem}
+.methods p{margin:0 0 1rem}
+
+@media (max-width:899px){
+  .rail{display:none}
+  .prog{display:block;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:20;height:2px;background:var(--hair)}
+  .prog i{display:block;height:100%;width:0;background:var(--lamp);transition:width .3s}
+  .scrolly{grid-template-columns:1fr;padding-left:0}
+  .stage{grid-column:1}
+  .steps{grid-column:1;padding:0 .9rem;pointer-events:none}
+  .step{align-items:flex-start;padding-top:62vh;min-height:118vh}
+  .step:first-child{padding-top:59vh}
+  .card{pointer-events:auto;background:color-mix(in srgb,var(--surface) 94%,transparent);padding:1.1rem 1.15rem;border-radius:6px;
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:1.04rem;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+  .big{font-size:2.05rem} h1.big{font-size:3rem}
+  .cap{top:2.6rem;bottom:auto;left:.8rem;font-size:.82rem;max-width:47%;line-height:1.3}
+  .ticker{top:2.5rem;bottom:auto;right:.8rem;font-size:.78rem;line-height:1.25;white-space:nowrap}
+  .ticker b{display:block;font-size:.82rem}
+  .ctl{right:.6rem}
+  .ctl button{font-size:.8rem;padding:.15rem .55rem}
+  .tog{font-size:.78rem;padding:.15rem .55rem .15rem .35rem;gap:.3rem}
+  .tog .trk{width:1.6rem;height:.9rem}
+  .tog .trk::after{width:.66rem;height:.66rem;top:.12rem;left:.12rem}
+  .tog input:checked+.trk::after{transform:translateX(.7rem)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.step .card>*{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav class="rail" id="rail" aria-label="Chapters"></nav>
+<div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+<div class="ctl">
+  <label class="tog"><input type="checkbox" id="soundT"><span class="trk"></span><span class="tl">Sound</span></label>
+  <label class="tog"><input type="checkbox" id="textT"><span class="trk"></span><span class="tl">Text version</span></label>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="scrolly">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="cap" id="cap"></div>
+    <div class="tip" id="tip" role="status"></div>
+    <div class="ticker" id="ticker" aria-hidden="true"></div>
+  </div>
+  <div class="steps">
+
+    <section class="step" data-scene="hero" data-ch="0" data-title="Inside the circle"><div class="card">
+      <h1 class="big">Inside the circle</h1>
+      <p class="byline">By Aaditya Trivedee</p>
+      <p class="lede">This is the story of one girl <span class="her" aria-hidden="true"></span>, told with the records of thousands.</p>
+      <p class="warn">This story describes sexual violence, suicide and the killing of women. There are no images and no graphic detail. If you need help in Nepal, the National Women Commission’s helpline 1145 is free and open 24 hours, the National Suicide Prevention Helpline is 1166, and in an emergency you can call Nepal Police on 100.</p>
+      <p class="hint">Scroll slowly. Every small figure you will see was a person: hover over a crowd, or tap it, to bring people close. The counter in the corner runs through the year these records cover. Sound is optional.</p>
+    </div></section>
+
+    <section class="step" data-scene="street" data-sub="0" data-ch="1" data-title="Asha"><div class="card">
+      <p class="ch"><b>i</b>Asha</p>
+      <p class="big">This is Asha. She’s 15.</p>
+      <p>Every morning she walks to school in her uniform, her hair in a single braid. She is good at maths, and she wants to be a nurse.</p>
+      <p>The walk home is different. The walk home has rules.</p>
+    </div></section>
+
+    <section class="step" data-scene="street" data-sub="1" data-ch="2" data-title="Before dark"><div class="card">
+      <p class="ch"><b>ii</b>Before dark</p>
+      <p class="big">“Come straight home.”</p>
+      <p>Her parents want her home well before dark. If she is ten minutes late, her mother is waiting at the door with questions, and her father with silence.</p>
+      <p>Her brother comes home whenever he likes.</p>
+    </div></section>
+
+    <section class="step" data-scene="street" data-sub="2" data-ch="3" data-title="A friend"><div class="card">
+      <p class="ch"><b>iii</b>A friend</p>
+      <p class="big">Her friend from class.</p>
+      <p>Some afternoons she walks to tuition with a boy from her class. They talk about the maths test: who finished the homework, and how long question four took.</p>
+    </div></section>
+
+    <section class="step" data-scene="street" data-sub="3" data-ch="4" data-title="Talk"><div class="card">
+      <p class="ch"><b>iv</b>Talk</p>
+      <p class="big">“Charitraheen.”</p>
+      <p>It starts as a whisper on the lane, then another, then everyone. The neighbours have a word for her: characterless.</p>
+      <p class="note">Nobody asks the boy anything.</p>
+    </div></section>
+
+    <section class="step" data-scene="street" data-sub="4" data-ch="5" data-title="Questions"><div class="card">
+      <p class="ch"><b>v</b>Questions</p>
+      <p class="big">Why that kurta?</p>
+      <p>Is it too tight? Why is her head uncovered? Where was she? Who was that boy? Every day someone has a question about her, and every answer is hers to give.</p>
+      <p>None of this would surprise many girls in Nepal. It is meant to keep her safe from the world outside.</p>
+    </div></section>
+
+    <section class="step" data-scene="hurt" data-ch="6" data-title="One day"><div class="card">
+      <p class="ch"><b>vi</b>One day</p>
+      <p class="big">One day, someone hurts her.</p>
+      <p>All the rules were meant to keep her safe from the world outside.</p>
+    </div></section>
+
+    <section class="step" data-scene="cloud" data-ch="7" data-title="Who hurt her"><div class="card">
+      <p class="ch"><b>vii</b>Who hurt her</p>
+      <p class="big">Asha gets up.</p>
+      <p>She is not alone in this. More girls of 15 and 16 are registered as victims of sexual violence than any other age, year for year. Last year Nepal Police registered 3,178 such cases, about nine a day. Around Asha, each small figure is one of the 3,512 people accused.</p>
+      <p>So who hurt her? What share of these people do you think were strangers?</p>
+      <input type="range" id="guess" min="0" max="100" value="50" aria-label="Your guess, in percent">
+      <div class="guessrow"><div class="guessval" id="guessVal">50%</div><button type="button" class="btn lampbtn" id="reveal">Show me</button></div>
+      <p class="out" id="guessLive" aria-live="polite">Drag the slider and watch the crowd sort itself by your guess: grey for strangers, red for people she knew.</p>
+    </div></section>
+
+    <section class="step" data-scene="rings" data-ch="8" data-title="Someone she knew"><div class="card">
+      <p class="ch"><b>viii</b>Someone she knew</p>
+      <p class="big">Not a stranger.</p>
+      <p>It was not the man on the road who stopped to ask her for directions. Only 8% of the people accused were strangers. The rest were already in her circle, many of them living close by.</p>
+      <ul class="legend">
+        <li><span><i class="sw" style="background:var(--known)"></i>Family</span><span>419</span></li>
+        <li><span><i class="sw" style="background:var(--known)"></i>Boyfriends</span><span>216</span></li>
+        <li><span><i class="sw" style="background:var(--known)"></i>Neighbours</span><span>901</span></li>
+        <li><span><i class="sw" style="background:var(--known)"></i>Teachers and landlords</span><span>40</span></li>
+        <li><span><i class="sw" style="background:var(--known)"></i>Other acquaintances</span><span>1,655</span></li>
+        <li><span><i class="sw" style="background:var(--stranger)"></i>Strangers</span><span>280</span></li>
+      </ul>
+      <p class="hint">Hover or tap any figure to see who it was.</p>
+    </div></section>
+
+    <section class="step" data-scene="family" data-ch="9" data-title="Family"><div class="card">
+      <p class="ch"><b>ix</b>Family</p>
+      <p class="big">Sometimes it’s family.</p>
+      <p>419 of the accused were relatives. Which relative do you think appears most often?</p>
+      <div class="chips" id="quiz">
+        <button type="button" data-k="hu" aria-pressed="false">Husbands</button>
+        <button type="button" data-k="un" aria-pressed="false">Uncles</button>
+        <button type="button" data-k="fa" aria-pressed="false">Fathers and stepfathers</button>
+        <button type="button" data-k="br" aria-pressed="false">Brothers and cousins</button>
+      </div>
+      <p class="out" id="quizOut" aria-live="polite"></p>
+      <div class="story"><p><span class="flame"></span>When she could no longer bear it, she walked to the nearest police station and filed a complaint against her own father. He was jailed.</p>
+        <p class="src">Reported by The Himalayan Times, 2021. Her name was not published.</p></div>
+    </div></section>
+
+    <section class="step" data-scene="near" data-ch="10" data-title="Next door"><div class="card">
+      <p class="ch"><b>x</b>Next door</p>
+      <p class="big">901 were neighbours.</p>
+      <p>That’s more than twice the number of family members. Add 216 boyfriends, 33 teachers and 7 landlords. The same neighbours who watch who she walks home with.</p>
+      <p class="note">On boyfriends: in Nepal, sex with anyone under 18 is rape in law, whatever she said. Some of these 216 cases are likely teenage relationships reported by parents. The data can’t separate them.</p>
+      <div class="story"><p><span class="flame"></span>In Bara, police said the accused was a teenager the girl knew. She often visited a house he also went to, and they believe he used that familiarity to lure her.</p>
+        <p class="src">Reported by Onlinekhabar. Police say most rapes of children are by relatives, teachers, neighbours and acquaintances.</p></div>
+    </div></section>
+
+    <section class="step" data-scene="home" data-ch="11" data-title="At home"><div class="card">
+      <p class="ch"><b>xi</b>At home</p>
+      <p class="big">Most likely, at home.</p>
+      <p>The curfew was meant to keep her safe indoors. Of the 3,210 victims whose location police recorded, 2,257 were attacked in a home or a room. Most often he threatened her: threats and intimidation were used in 62% of cases.</p>
+      <ul class="legend">
+        <li><span>A home or a room</span><span>2,257</span></li>
+        <li><span>Public places</span><span>528</span></li>
+        <li><span>Forests and bushes</span><span>256</span></li>
+        <li><span>Hotels and guesthouses</span><span>119</span></li>
+        <li><span>Elsewhere: work, shops, vehicles, online</span><span>50</span></li>
+      </ul>
+    </div></section>
+
+    <section class="step" data-scene="ages" data-ch="12" data-title="Everyone like Asha"><div class="card">
+      <p class="ch"><b>xii</b>Everyone like Asha</p>
+      <p>Now look at everyone like her: the 3,212 people hurt last year.</p>
+      <p class="big"><i class="sw f" style="background:var(--girl)"></i>64% were children.</p>
+      <ul class="legend tm">
+        <li class="tm"><span>Aged 0–10</span><span>368</span></li><li class="tm"><span>Aged 11–14</span><span>694</span></li><li class="tm"><span>Aged 15–16</span><span>620</span></li>
+        <li class="tm"><span>Aged 17–18</span><span>380</span></li><li class="tm"><span>Aged 19–25</span><span>508</span></li><li class="tm"><span>Aged 26–35</span><span>362</span></li>
+        <li class="tm"><span>Aged 36–45</span><span>161</span></li><li class="tm"><span>Aged 46–59</span><span>87</span></li><li class="tm"><span>Aged 60 and over</span><span>32</span></li>
+      </ul>
+      <div class="row">
+        <label>Type an age<input type="number" id="ageIn" min="0" max="120" placeholder="15" inputmode="numeric"></label>
+        <div class="chips" style="margin:0" id="ageMode">
+          <button type="button" data-m="count" aria-pressed="true">How many</button>
+          <button type="button" data-m="density" aria-pressed="false">Per year of age</button>
+        </div>
+      </div>
+      <p class="note">The age bands are different widths: 0–10 covers eleven years, 15–16 only two. “Per year of age” divides each band by the years it covers, so the bands can be compared fairly. That is where 15 and 16 stand out.</p>
+      <p class="out" id="ageOut" aria-live="polite">Type an age: yours, a sister’s, a student’s.</p>
+    </div></section>
+
+    <section class="step" data-scene="silence" data-ch="13" data-title="Who she tells"><div class="card">
+      <p class="ch"><b>xiii</b>Who she tells</p>
+      <p class="big">Who does Asha tell?</p>
+      <p>First, a question for you. If something like this happened to you, who would you tell?</p>
+      <div class="chips" id="youQ">
+        <button type="button" data-k="none" aria-pressed="false">No one</button>
+        <button type="button" data-k="close" aria-pressed="false">Family or a friend</button>
+        <button type="button" data-k="formal" aria-pressed="false">A doctor, lawyer or helpline</button>
+        <button type="button" data-k="police" aria-pressed="false">The police</button>
+      </div>
+      <p class="out" id="youOut" aria-live="polite"></p>
+      <p>Asha tells no one. Her family tells her to keep quiet: what would people say? She is not unusual. Of every 100 Nepali women who have experienced physical or sexual violence, 58 told no one at all.</p>
+      <ul class="legend">
+        <li><span><i class="sw f" style="background:var(--faint)"></i>Told no one at all</span><span>58</span></li>
+        <li><span><i class="sw f" style="background:var(--stranger)"></i>Told family, friends or neighbours</span><span>33</span></li>
+        <li><span><i class="sw f" style="background:var(--ember)"></i>Sought formal help elsewhere</span><span>2</span></li>
+        <li><span><i class="sw f" style="background:var(--lamp)"></i>Went to the police</span><span>7</span></li>
+      </ul>
+      <p>Only the gold figures can become numbers like the ones you’ve seen.</p>
+      <p class="note">Women aged 15–49, Nepal Demographic and Health Survey 2022. Mostly violence by partners, so a broader measure than the police crimes above. Reporting on these cases describes families and neighbours urging women to settle things quietly.</p>
+    </div></section>
+
+    <section class="step" data-scene="trend" data-ch="14" data-title="Five years"><div class="card">
+      <p class="ch"><b>xiv</b>Five years</p>
+      <p class="big">Is it getting better?</p>
+      <p>Pick a crime. These are registered cases, so a change can mean more violence, more reporting, or both.</p>
+      <div class="chips vis" id="trChips"></div>
+      <ul class="legend tm">
+        <li class="tm"><span>Rape</span><span>2,532 → 2,253</span></li><li class="tm"><span>Attempted rape</span><span>735 → 459</span></li>
+        <li class="tm"><span>Child sexual abuse</span><span>281 → 355</span></li><li class="tm"><span>Abduction and rape</span><span>67 → 53</span></li>
+        <li class="tm"><span>Murder after rape</span><span>4 → 4</span></li><li class="tm"><span>Domestic violence</span><span>14,232 → 17,496</span></li>
+      </ul>
+      <p class="out" id="trOut" aria-live="polite"></p>
+    </div></section>
+
+    <section class="step" data-scene="dv" data-ch="15" data-title="Married"><div class="card">
+      <p class="ch"><b>xv</b>Married</p>
+      <p class="big">Years later, Asha marries.</p>
+      <p>Now, statistically, the person most likely to hurt her is her husband. Domestic violence makes up four in five gender-based violence cases and complaints police record. Each figure stands for ten of the 20,116 people accused.</p>
+      <ul class="legend">
+        <li><span><i class="sw" style="background:var(--known)"></i>Husband or wife</span><span>13,041</span></li>
+        <li><span><i class="sw" style="background:var(--ember)"></i>In-laws</span><span>5,247</span></li>
+        <li><span><i class="sw" style="background:var(--stranger)"></i>Parents and children</span><span>1,078</span></li>
+        <li><span><i class="sw" style="background:var(--muted)"></i>Other relatives, co-wives</span><span>750</span></li>
+      </ul>
+      <div class="chips"><button type="button" class="btn" id="dvBtn" aria-pressed="false">Leave out spouses</button></div>
+      <p class="out" id="dvOut" aria-live="polite"></p>
+    </div></section>
+
+    <section class="step" data-scene="complaints" data-ch="16" data-title="She speaks"><div class="card">
+      <p class="ch"><b>xvi</b>She speaks</p>
+      <p class="big">This time, Asha goes to the police.</p>
+      <p>That makes her exceptional: of every 100 women who face violence, only 7 go to the police. Last year police received 17,482 complaints of domestic violence. Each slip of paper here is five of them. One of them is hers.</p>
+      <p>How many do you think became a criminal case?</p>
+      <div class="chips" id="cq">
+        <button type="button" data-v="8000" aria-pressed="false">About 8,000</button>
+        <button type="button" data-v="2000" aria-pressed="false">About 2,000</button>
+        <button type="button" data-v="300" aria-pressed="false">About 300</button>
+        <button type="button" data-v="14" aria-pressed="false">Fewer than 20</button>
+      </div>
+      <p class="out" id="cqOut" aria-live="polite"></p>
+    </div></section>
+
+    <section class="step" data-scene="registered"><div class="card">
+      <p class="big">Fourteen.</p>
+      <p>Asha’s is not one of them. Most complaints end in mediation, and she is sent home to the man she complained about. Only about 8 in every 10,000 complaints of violence against women reach a court.</p>
+      <div class="story"><p><span class="flame"></span>Anu Rai was one of the women sent home. She came to the police in 2024 with injuries; her husband promised he wouldn’t hit her again. A constable later said they assumed the couple were living in peace.</p>
+        <p class="src">The Kathmandu Post, November 2026</p></div>
+    </div></section>
+
+    <section class="step" data-scene="homicides" data-ch="17" data-title="Killed"><div class="card">
+      <p class="ch"><b>xvii</b>Killed</p>
+      <p>For the women who speak and are sent back, and for the many who never speak, the violence usually goes on. A UN expert who visited Nepal called the suicide rate among Nepali women extremely alarming, and pointed to violence, and the lack of any way out, as a possible cause. Some women are killed.</p>
+      <p class="big">489 murder cases</p>
+      <p>Over one year, Kantipur reporters read every murder charge sheet government attorneys published in all 77 districts. In at least 107, a woman was killed because she was a woman. Nepal’s law has no name for this, and police keep no separate count.</p>
+      <p class="note">If you are thinking about ending your life, please call the National Suicide Prevention Helpline on 1166.</p>
+    </div></section>
+
+    <section class="step" data-scene="femicide"><div class="card">
+      <p class="big">Asha is killed by her husband.</p>
+      <p>85 of these 107 women were killed by a husband, former husband or partner. Each figure is one of them. Look at them different ways.</p>
+      <div class="chips vis" id="femChips">
+        <button type="button" data-m="who" aria-pressed="true">Who killed her</button>
+        <button type="button" data-m="before" aria-pressed="false">Beaten before</button>
+        <button type="button" data-m="where" aria-pressed="false">Where</button>
+        <button type="button" data-m="weapon" aria-pressed="false">With what</button>
+        <button type="button" data-m="said" aria-pressed="false">What he said</button>
+      </div>
+      <p class="out vis" id="femOut" aria-live="polite"></p>
+      <ul class="legend tm">
+        <li class="tm"><span>Killed by a husband, former husband or partner</span><span>85</span></li>
+        <li class="tm"><span>Charge sheet records earlier domestic violence</span><span>80</span></li>
+        <li class="tm"><span>Killed inside the home</span><span>nearly 60%</span></li>
+        <li class="tm"><span>Strangled</span><span>50</span></li>
+        <li class="tm"><span>He said he suspected her of talking to other men</span><span>38</span></li>
+      </ul>
+      <p class="sub"><span class="flame"></span>These three were real, and they have names. Open one.</p>
+      <details class="name" data-i="0"><summary>Bimala Kattel<em>19, Ilam</em></summary>
+        <p>She was nine months pregnant. Her husband, prosecutors say, wanted to marry another woman. Her body was found about two weeks later beneath a village road he had been widening. He has been charged with murder; he now denies it.</p>
+        <p class="src">The Kathmandu Post, November 2026</p></details>
+      <details class="name" data-i="1"><summary>Anu Rai<em>22, Panchthar</em></summary>
+        <p>She eloped at 14 and was beaten for years. In 2024 she went to the police with injuries; no case was filed and she was sent home after mediation. Fifteen months later her husband killed her in her parents’ kitchen while she fed her son. He was sentenced to life, with a recommendation to cut it to 15 years.</p>
+        <p class="src">The Kathmandu Post, November 2026</p></details>
+      <details class="name" data-i="2"><summary>Pooja Hemram<em>34, Jhapa</em></summary>
+        <p>She used to step between her parents when her father beat her mother. In May 2025, her husband killed her after she refused him. He was sentenced to 25 years. Her mother, now over 80, keeps her bag hanging on the wall.</p>
+        <p class="src">The Kathmandu Post, November 2026</p></details>
+      <p class="sub">Not in these records, but you may know their names.</p>
+      <details class="name"><summary>Mamta Kafle Bhatt<em>28, Kavre</em></summary>
+        <p>A nurse who moved to Virginia after an arranged marriage. A month before she disappeared in 2024, she sent her brother a photo of her bruised face, to keep in case something happened. In November 2026 a US jury found her husband guilty of her murder.</p>
+        <p class="src">The Kathmandu Post and others, 2024–2026</p></details>
+      <details class="name"><summary>Aakriti Shah<em>19, Surkhet</em></summary>
+        <p>A student who died after being found unconscious in a Kathmandu hotel on 9 December 2026. A 24-year-old man from her own ward in Surkhet was arrested. Her family says police were slow to help when they reported her missing. The investigation is ongoing.</p>
+        <p class="src">INSEC and Ratopati, December 2026</p></details>
+    </div></section>
+
+    <section class="step" data-scene="world" data-ch="18" data-title="Everywhere"><div class="card">
+      <p class="ch"><b>xviii</b>Everywhere</p>
+      <p class="big">It isn’t only Nepal.</p>
+      <p>In 2024, about 50,000 women and girls around the world were killed by a partner or a family member: 137 a day. Each figure in the map stands for 100 of them.</p>
+      <div class="chips" id="wView"><button type="button" data-m="map" aria-pressed="true">As a map</button><button type="button" data-m="compare" aria-pressed="false">Women and men</button></div>
+      <p class="out" id="wViewOut">They are 60 in every 100 women and girls killed intentionally. For men, it is 11 in every 100.</p>
+      <div class="chips" id="wChips"></div>
+      <p class="out" id="wOut" aria-live="polite"></p>
+    </div></section>
+
+    <section class="step" data-scene="clock"><div class="card">
+      <p>Worldwide, 137 women and girls are killed by a partner or relative each day: one about every 10½ minutes.</p>
+      <p class="clock big" id="clk">0:00</p>
+      <p class="clock" id="clkTxt">That’s how long you’ve been here.</p>
+    </div></section>
+
+    <section class="step" data-scene="explore" data-ch="19" data-title="Look closer"><div class="card">
+      <p class="ch"><b>xix</b>Look closer</p>
+      <p class="big">All 3,512, again.</p>
+      <p class="tm">In the full version, you can filter every accused person by relationship and pick one at random.</p>
+      <p>Around Asha, everyone accused of sexual violence that year. Pick a relationship, or pick a person at random.</p>
+      <div class="chips" id="exChips"></div>
+      <p><button type="button" class="btn lampbtn" id="pick">Pick someone at random</button></p>
+      <p class="out" id="exOut" aria-live="polite"></p>
+    </div></section>
+
+    <section class="step" data-scene="end" data-ch="20" data-title="The 107"><div class="card">
+      <p class="ch"><b>xx</b>The 107</p>
+      <p class="big">Asha wasn’t real.</p>
+      <p>But her story is. At every step she took the most common path in the data. In households across Nepal, women live pieces of it: the extra rules, the curfew, the questions about clothes and character, the blame that lands on them and not on the men who hurt them. It does not always end in death. The pattern is the same.</p>
+      <p>This is the story of the 107 women who were killed. Light a lamp for each of them.</p>
+      <p><button type="button" class="btn lampbtn" id="light">Light the lamps</button></p>
+      <div class="help note">
+        <p>In Nepal, the National Women Commission’s helpline 1145 is free and open 24 hours, by call or text. The National Suicide Prevention Helpline is 1166. In an emergency, call Nepal Police on 100. For children at risk, call 104. If someone you know is being hurt, believing them is the first help.</p>
+      </div>
+      <div class="credit"><span class="me" role="img" aria-label="Illustration of Aaditya Trivedee"></span><p>Made by <strong>Aaditya Trivedee</strong>. Read more on <a href="https://substack.com/@artduringhours">Substack</a>, or find him on <a href="https://www.linkedin.com/in/aadityatrivedee/">LinkedIn</a>.</p></div>
+    </div></section>
+
+  </div>
+</main>
+
+<section class="methods">
+  <div class="credit-top"><p>Made by <strong>Aaditya Trivedee</strong>. Read more on <a href="https://substack.com/@artduringhours">Substack</a> or find him on <a href="https://www.linkedin.com/in/aadityatrivedee/">LinkedIn</a>.</p></div>
+  <h2>About the data and the stories</h2>
+  <h3>Asha</h3>
+  <p>Asha is fictional. The opening chapters (school, the curfew, the gossip, the questions about her clothes) are illustrative, drawn from experiences widely described by women in Nepal, not from data. From the moment someone hurts her, every number is real, and Asha is a composite who takes the most common path in the data. At each step she takes the most common category in that step’s data: the age band with the most victims per year of age, the most common place, the most common response to violence, the most common relationship in domestic violence and the most common outcome of a complaint. Each step uses a different dataset, so the chain is a way of reading the numbers, not a prediction of any one life. Most women never reach the later chapters.</p>
+  <h3>Sexual and domestic violence</h3>
+  <p>From the Nepal Police Annual Fact Sheet on Gender-Based Violence, fiscal year 2081/82 (July/August 2024 to June/July 2025), and its five-year table. These are registered cases only. Sexual violence includes rape, attempted rape, child sexual abuse, unnatural intercourse, abduction and rape, trafficking and rape, and indecent behaviour in public places.</p>
+  <p>Figures in the rings are accused offenders (3,512), not cases (3,178) or victims (3,212). The fact sheet prints its graphics’ labels and numbers separately, so tables were matched using totals that reconcile exactly: the listed family relationships sum to 419; other acquaintances, boyfriends and house owners to 1,878; 3,231 known, 280 unknown and 1 unspecified make 3,512. Victim ages sum to 3,212 and reproduce the published shares (64% children, 35% women aged 19–59, 1% aged 60 and over); the per-year view treats “60 and over” as 60–79. Places of incident sum to 3,210. Domestic violence relationships sum to the published 20,116 and reproduce its 64.82%, 6.91% and 6.38% shares. Ring order is a judgement about closeness, not something police rank.</p>
+  <h3>Killings</h3>
+  <p>The 489 charge sheets and 107 femicides come from a Kantipur investigation published in The Kathmandu Post (Tufan Neupane, 25 November 2026), covering charge sheets filed in district courts from April 2025 to April 2026. It is a minimum count. “What he said” shows the immediate reasons cited in statements, as Kantipur reported them; 27 cases fall outside those four reasons. “Where” uses its figure of nearly 60% inside the home. Domestic violence complaints (17,482) and registered cases (14) are police figures reported in the same investigation; together they make the fact sheet’s 17,496.</p>
+  <h3>The world map</h3>
+  <p>Regional estimates for 2024 from UNODC and UN Women: Africa 22,600, Asia 17,400, the Americas 7,700, Europe 2,100 and Oceania 300 women and girls killed by a partner or family member. Each figure stands for 100, rounded. Clusters sit roughly where the regions are; they are not drawn to scale.</p>
+  <h3>The figures and faces</h3>
+  <p>Every figure, face and expression is an illustration, not a likeness of any real person. Footprints along the page follow her through the story and stop where the killings begin.</p>
+  <h3>The year counter</h3>
+  <p>The counter in the corner spreads the fiscal year’s totals (3,178 registered sexual violence cases and 17,482 domestic violence complaints) evenly across the scroll, so it shows each month at the year’s average pace, not that month’s actual count.</p>
+  <h3>Help-seeking and the world</h3>
+  <p>Nepal DHS 2022: 58% of women aged 15–49 who experienced physical or sexual violence neither sought help nor told anyone (as stated by the Government of Nepal and the UN, November 2026); 8.7% sought formal help, 7.2% from police (via a peer-reviewed analysis in PMC). Global figures are UNODC and UN Women estimates for 2024, which are likely undercounts.</p>
+  <h3>The stories</h3>
+  <p>Stories are summarised in our own words from published reporting. Women are named only where they were killed and their families had already spoken publicly about them. No survivor of sexual violence and no child is named. Accused men are not named. Where a case is still in court, it is described as an allegation.</p>
+  <p>Sources: <a href="https://nepalpolice.gov.np/media/filer_public/bc/ee/bceeeec9-3094-42fe-ad09-181a4b594134/fy-2081-82-annual-infographics-en-1-c.pdf">Nepal Police fact sheet</a>; <a href="https://kathmandupost.com/national/2026/11/25/the-killings-have-a-name-femicide-nepal-s-law-does-not-recognise-it">The Kathmandu Post femicide investigation</a>; <a href="https://kathmandupost.com/national/2026/11/11/us-jury-finds-naresh-bhatt-guilty-of-murdering-wife-mamta-kafle">The Kathmandu Post on Mamta Kafle Bhatt</a>; <a href="https://inseconline.org/en/main_news/163507/">INSEC on Aakriti Shah</a>; <a href="https://english.ratopati.com/story/90614/aakriti-shah-death-case-protest-at-maitighar-demanding-fair-investigation-and-action-against-the-guilty">Ratopati</a>; <a href="https://thehimalayantimes.com/nepal/rape-cases-increased-by-1819pc-last-fiscal">The Himalayan Times</a>; <a href="https://english.onlinekhabar.com/rape-case-nepal-2025.html">Onlinekhabar</a>; <a href="https://www.unwomen.org/en/digital-library/publications/2025/11/femicides-in-2024-global-estimates-of-intimate-partner-family-member-femicides">UNODC and UN Women, Femicides in 2024</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12530590">help-seeking analysis (PMC)</a>.</p>
+</section>
+
+<script>
+(function(){
+'use strict';
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var GA=Math.PI*(3-Math.sqrt(5)),TAU=Math.PI*2,HAND='Caveat, "Segoe Print", "Bradley Hand", cursive';
+var LIGHT={bg0:'#DCD6D2',bg1:'#B9B3B6',surface:'#E6E1DE',ink:'#1F1A1E',muted:'#4A4249',known:'#7A1324',stranger:'#878189',faint:'#BDB6BB',lamp:'#9C5E0E',ember:'#8A4B1F',girl:'#4F6282',woman:'#6E5A80',blood:'#7A1324'};
+var DARK={bg0:'#2B2940',bg1:'#060509',surface:'#221F33',ink:'#E9E4DE',muted:'#A9A2B0',known:'#A11D2C',stranger:'#5E5A6B',faint:'#3F3953',lamp:'#F0B65A',ember:'#B97A45',girl:'#E4DCD0',woman:'#A493C7',blood:'#A11D2C'};
+var KEYS=Object.keys(LIGHT);
+function hex(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function toHex(c){return '#'+c.map(function(v){v=Math.max(0,Math.min(255,Math.round(v)));return(v<16?'0':'')+v.toString(16);}).join('');}
+function mixH(a,b,t){var x=hex(a),y=hex(b);return toHex([x[0]+(y[0]-x[0])*t,x[1]+(y[1]-x[1])*t,x[2]+(y[2]-x[2])*t]);}
+function rgba(h,a){var c=hex(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')';}
+function shade(c,t){return mixH(c,'#000000',t);}function tint(c,t){return mixH(c,'#ffffff',t);}
+var ENV={mood:0,moodT:0,rain:0,rainT:0,stars:0,starsT:0,fog:0,fogT:0,win:1,winT:1,vil:1,vilT:1,warm:0,warmT:0,night:0,nightT:0,birds:1,birdsT:1,fly:0,flyT:0,red:0,redT:0,day:0,dayT:0,sunset:0,sunsetT:0};
+var pal={},cssLast='';
+function computePal(){KEYS.forEach(function(k){pal[k]=mixH(LIGHT[k],DARK[k],ENV.night);});pal.bg=mixH(pal.bg0,pal.bg1,ENV.mood);pal.dark=ENV.night>.5;}
+function applyCSS(){var s='--bgc:'+pal.bg+';--surface:'+pal.surface+';--ink:'+pal.ink+';--muted:'+pal.muted+';--hair:'+rgba(pal.ink,.15)+';--known:'+pal.known+';--stranger:'+pal.stranger+
+  ';--faint:'+pal.faint+';--lamp:'+pal.lamp+';--ember:'+pal.ember+';--girl:'+pal.girl+';--woman:'+pal.woman+';color-scheme:'+(pal.dark?'dark':'light');
+  if(s!==cssLast){cssLast=s;document.documentElement.style.cssText=s;minisDirty=true;}}
+var minisDirty=true;
+function fmt(n){return n.toLocaleString('en-US');}
+var seed=11;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}
+function shuffled(n,sd){var sav=seed;seed=sd||11;var a=[];for(var i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}seed=sav;return a;}
+function sun(i,n,r0,r1,off){var u=(i+.5)/n,rr=Math.sqrt(r0*r0+u*(r1*r1-r0*r0)),th=i*GA+(off||0);return[rr*Math.cos(th),rr*Math.sin(th)];}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+
+/* ---------- data ---------- */
+var CATS=[{k:'family',n:419},{k:'bf',n:216},{k:'neigh',n:901},{k:'tl',n:40},{k:'acq',n:1655},{k:'stranger',n:280,sparse:4}];
+var FAM=[['fa',127],['un',57],['br',55],['hu',48],['hb',44],['bil',23],['gf',21],['fil',18],['ms',13],['ne',12],['mil',1]];
+var LAB={fa:'A father or stepfather',un:'An uncle',br:'A brother or cousin',hu:'A husband',hb:'A husband’s brother',bil:'A brother-in-law',gf:'A grandfather',
+  fil:'A father-in-law or similar',ms:'Recorded as mother–son',ne:'A nephew',mil:'Recorded as mother-in-law–son-in-law',bf:'A boyfriend',neigh:'A neighbour',te:'A teacher',la:'A landlord',
+  acq:'An acquaintance',stranger:'A stranger',unspec:'Relationship not recorded'};
+var CNT={fa:127,un:57,br:55,hu:48,hb:44,bil:23,gf:21,fil:18,ms:13,ne:12,mil:1,bf:216,neigh:901,te:33,la:7,acq:1655,stranger:280,unspec:1};
+var OFF=[];CATS.forEach(function(c,ci){for(var i=0;i<c.n;i++)OFF.push({ring:ci,idx:i,key:c.k});});OFF.push({ring:5,idx:-1,key:'unspec'});
+function splitByAngle(ring,parts){var arr=OFF.filter(function(o){return o.ring===ring&&o.idx>=0;});arr.forEach(function(o){o.ang=(o.idx*GA+ring*.7)%TAU;});arr.sort(function(a,b){return a.ang-b.ang;});var k=0;
+  parts.forEach(function(p){for(var j=0;j<p[1];j++)arr[k++].key=p[0];});}
+splitByAngle(0,FAM);splitByAngle(3,[['te',33],['la',7]]);
+
+/* ---------- stage state ---------- */
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),tip=document.getElementById('tip'),capEl=document.getElementById('cap');
+var sky=document.getElementById('sky'),sctx=sky.getContext('2d');
+var W=0,H=0,DPR=1,B={},R=0,cx=0,cy=0,RG=null,mobile=false;
+var N=3512,P=[];for(var i=0;i<N;i++){var hsh=Math.abs(Math.sin(i*12.9898)*43758.5453)%1;P.push({x:0,y:0,r:0,a:0,tx:0,ty:0,tr:0,ta:0,c:'stranger',info:null,g:0,tg:0,sh:'m',ph:i*1.7,v:Math.floor(hsh*997),sp:.55+.6*hsh,gp:hsh*6,mv:0,px:0,py:0,dir:hsh<.5?-1:1,fd:0,ex:'n',o:''});}
+var HER={x:0,y:0,r:0,a:0,tx:0,ty:0,tr:0,ta:0,lab:false,gp:0,px:0},YOU={on:false,x:0,y:0,r:0};
+var labels=[],notes=[],under=null,over=null,scene='hero',ACT=[];
+var ST={wreg:null,you:null,g:50,rev:false,quiz:null,ageMode:'count',ageSel:-1,fem:'who',focus:-1,dvNoSp:false,tr:0,hl:'all',pin:-1,lit:0,litOn:false,litT:[],wmode:'map'};
+var MOODS={street:[.05,0,0,.22,.5,1],hurt:[.3,.25,0,.4,.35,.7],hero:[0,0,0,.25,.9,1],school:[0,0,0,.2,.95,1],curfew:[.06,0,0,.25,.95,1],gossip:[.08,0,0,.25,.9,1],clothes:[.1,.05,0,.3,.9,.9],cloud:[.14,0,.35,.3,.85,.7],rings:[.22,.12,.6,.3,.8,.62],family:[.3,.18,.45,.35,.75,.6],near:[.34,.22,.35,.35,.7,.6],home:[.42,.3,.25,.4,.62,.6],
+  ages:[.5,.38,.15,.45,.55,.55],silence:[.6,.48,0,.5,.42,.55],trend:[.58,.42,0,.5,.42,.55],dv:[.7,.56,0,.55,.33,.5],complaints:[.76,.62,0,.6,.28,.5],registered:[.8,.68,0,.6,.22,.5],
+  homicides:[.95,.86,0,.7,.1,.45],femicide:[1,.95,0,.75,.05,.45],world:[.9,.72,0,.7,.1,.45],clock:[.92,.62,0,.7,.1,.5],explore:[.7,.36,.15,.5,.3,.55],end:[.55,.28,0,.35,.2,1]};
+var WED={dv:1,complaints:1,registered:1,clock:1};var HEROUT={school:'school',curfew:'school',gossip:'school',clothes:'kurta'};var VIG=null,BUBS=[];
+var HEREX={hurt:'cry',school:'smile',curfew:'n',gossip:'smile',clothes:'sad',hero:'n',cloud:'fear',rings:'fear',family:'fear',near:'fear',home:'fear',ages:'sad',silence:'sad',trend:'sad',dv:'fear',complaints:'sad',registered:'sad',clock:'sad',explore:'fear',end:'calm'};
+var textmode=false;
+function envTargets(){var m=MOODS[scene]||MOODS.hero,lit=scene==='end'&&ST.lit>=107;
+  ENV.moodT=textmode?.15:m[0];ENV.rainT=lit?0:m[1];ENV.starsT=lit?.9:m[2];ENV.fogT=m[3];ENV.winT=lit?1:m[4];ENV.vilT=m[5];ENV.dayT=scene==='hero'?.3:0;ENV.sunsetT=0;
+  if(scene==='street'){var f=STREET.f;ENV.dayT=clamp(1-f/1.1,0,1);ENV.sunsetT=clamp(1-Math.abs(f-1.3)/1.4,0,1);ENV.moodT=textmode?.15:.02+.045*f;ENV.rainT=0;ENV.starsT=0;ENV.fogT=.22;ENV.winT=.1+.8*clamp((f-.7)/1.4,0,1);ENV.vilT=1;}
+  ENV.warmT=scene==='end'?Math.min(1,ST.lit/107):0;ENV.birdsT=scene==='hero'||(scene==='street'&&STREET.f<.6)?1:0;ENV.flyT=scene==='hero'?.7:scene==='cloud'?.4:lit?1:0;
+  ENV.redT=scene==='hurt'?.75:scene==='femicide'?1:scene==='homicides'?.7:scene==='world'?.35:0;
+  ENV.nightT=!textmode && ENV.moodT>=.55 ? 1 : 0;}
+function ringGeo(R){var r=7,out=[];CATS.forEach(function(c){var A=c.n*(c.sparse||1),r1=Math.sqrt(r*r+A/Math.PI);out.push([r,r1]);r=r1+1.6;});
+  var s=R/out[5][1];return{rings:out.map(function(g){return{r0:g[0]*s,r1:g[1]*s,mid:(g[0]+g[1])/2*s};}),fig:Math.max(1.2,s*.46),s:s};}
+function offPos(i){var o=OFF[i],g=RG.rings[o.ring],q=o.idx<0?sun(140,280,g.r0,g.r1,.3):sun(o.idx,CATS[o.ring].n,g.r0,g.r1,o.ring*.7);return[cx+q[0],cy+q[1]];}
+
+/* ---------- the land: misty ridgelines, village lights, flags ---------- */
+var SW=0,SH=0,SD=1,V=null,land=document.createElement('canvas'),lctx=land.getContext('2d'),landKey='';
+function fractal(n,rough,sd){var sav=seed;seed=sd;var size=1;while(size<n)size*=2;var a=new Array(size+1);a[0]=rnd()-.5;a[size]=rnd()-.5;var step=size,amp=1;
+  while(step>1){var half=step/2;for(var i=half;i<size;i+=step)a[i]=(a[i-half]+a[i+half])/2+(rnd()-.5)*amp;amp*=rough;step=half;}seed=sav;return a;}
+function buildSky(){var sav=seed;seed=23;V={};
+  function layer(base,amp,rough,sd){var f=fractal(256,rough,sd),pts=[];for(var k=0;k<=256;k++)pts.push([-10+(SW+20)*k/256,base-amp*(f[k]+.5)]);return pts;}
+  V.L=[layer(SH*.62,SH*.26,.58,7),layer(SH*.7,SH*.1,.52,19),layer(SH*.78,SH*.07,.48,31),layer(SH*.9,SH*.05,.45,43)];
+  function ry(pts,xx){var k=clamp(Math.floor((xx+10)/(SW+20)*256),0,255),a=pts[k],b=pts[k+1],f=(xx-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*f;}
+  V.ry=ry;V.lights=[];for(var k=0;k<70;k++){var lay=k%3?2:1,x=rnd()*SW,top=ry(V.L[lay],x),y=top+rnd()*SH*(lay===2?.06:.035)+2;V.lights.push([x,y,.9+rnd()*1.4,rnd(),rnd()*9]);}
+  V.flags={x1:SW*.68,x2:SW*.92};V.flags.y1=ry(V.L[3],V.flags.x1)-SH*.07;V.flags.y2=ry(V.L[3],V.flags.x2)-SH*.06;
+  V.stars=[];for(k=0;k<170;k++)V.stars.push([rnd()*SW,rnd()*SH*.55,rnd()*1.1+.3,rnd()*9]);
+  V.clouds=[];for(k=0;k<8;k++)V.clouds.push([rnd()*SW*1.4,SH*(.05+rnd()*.3),SW*(.18+rnd()*.22),SH*(.05+rnd()*.06),6+rnd()*10]);
+  V.birds=[];for(k=0;k<6;k++)V.birds.push([rnd()*SW,SH*(.14+rnd()*.16),12+rnd()*8,rnd()*9,4+rnd()*3]);
+  V.flies=[];for(k=0;k<16;k++)V.flies.push([rnd()*SW,SH*(.74+rnd()*.18),rnd()*9,rnd()*9]);
+  V.rain=[];var n=Math.min(420,Math.round(SW*SH/4200));for(k=0;k<n;k++)V.rain.push({x:rnd()*SW,y:rnd()*SH,l:10+rnd()*16,v:520+rnd()*380});
+  seed=sav;buildSteps();}
+function sizeSky(){var w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,1.25);if(w===SW&&d===SD&&V&&h<=SH&&h>SH-260)return;SW=w;SH=w<900?Math.round(h*1.12):h;SD=d;sky.width=Math.round(w*d);sky.height=Math.round(SH*d);sky.style.height=SH+'px';land.width=sky.width;land.height=sky.height;landKey='';buildSky();}
+function drawLand(){var c=lctx,t=0;c.setTransform(SD,0,0,SD,0,0);c.clearRect(0,0,SW,SH);
+  if(ENV.rain>.05&&QUALITY>0){V.clouds.forEach(function(k){var x=(k[0]%(SW*1.3))-SW*.15,cg=c.createRadialGradient(x,k[1],0,x,k[1],k[2]),cc=mixH(pal.bg,pal.dark?'#000000':'#5A5560',.35);
+    cg.addColorStop(0,rgba(cc,.85*ENV.rain));cg.addColorStop(1,rgba(cc,0));c.globalAlpha=1;c.fillStyle=cg;c.save();c.scale(1,k[3]/k[2]);c.beginPath();c.arc(x,k[1]*k[2]/k[3],k[2],0,TAU);c.restore();c.fill();});}
+var va=.55+.45*ENV.vil;
+  var far=pal.dark?mixH(pal.bg,pal.girl,.1):mixH(pal.bg,'#8E97AB',.38),cols=[far,mixH(pal.bg,pal.bg1,pal.dark?.45:.3),mixH(pal.bg,pal.bg1,pal.dark?.72:.5),mixH(pal.bg1,'#000000',pal.dark?.35:.12)];
+  V.L.forEach(function(pts,li){var top=Math.min.apply(null,pts.map(function(p){return p[1];}));
+    var g=c.createLinearGradient(0,top,0,SH);if(li===0){g.addColorStop(0,pal.dark?mixH(far,pal.girl,.22*(1-ENV.rain*.7)):tint(far,.45));g.addColorStop(.35,far);g.addColorStop(1,mixH(far,pal.bg1,.4));}
+    else{g.addColorStop(0,cols[li]);g.addColorStop(1,mixH(cols[li],pal.bg1,.35));}
+    c.globalAlpha=li===3?1:va;c.fillStyle=g;c.beginPath();c.moveTo(-10,SH);pts.forEach(function(p){c.lineTo(p[0],p[1]);});c.lineTo(SW+10,SH);c.closePath();c.fill();
+    var hz=c.createLinearGradient(0,top,0,top+SH*.12);var mist=pal.dark?mixH(pal.bg,pal.girl,.12):'#FFFFFF';hz.addColorStop(0,rgba(mist,0));hz.addColorStop(1,rgba(mist,(pal.dark?.1:.22)*(li<3?1:0)));
+    c.globalAlpha=1;c.fillStyle=hz;c.fillRect(0,top,SW,SH*.12);});
+  c.globalAlpha=1;}
+function drawSky(t,dt){var c=sctx;c.setTransform(SD,0,0,SD,0,0);
+  var dusk=clamp(1-ENV.mood/.4,0,1)*(1-ENV.rain),top=mixH(pal.bg,'#000000',pal.dark?.45:.04),hor=mixH(pal.bg,pal.dark?'#80505F':'#EBC6AE',.6*dusk);
+  if(ENV.red>.01)hor=mixH(hor,pal.dark?'#4A0A12':'#B9858A',.55*ENV.red);if(ENV.warm>.01)hor=mixH(hor,pal.ember,.28*ENV.warm);if(ENV.day>.01){top=mixH(top,pal.dark?'#2C3550':'#AFC8E2',ENV.day*.9);hor=mixH(hor,pal.dark?'#4D5674':'#F3ECE0',ENV.day*.9);}if(ENV.sunset>.01){hor=mixH(hor,pal.dark?'#7E3F37':'#F2A36E',.62*ENV.sunset);top=mixH(top,pal.dark?'#2A2340':'#C9A7B8',.35*ENV.sunset);}
+  var g=c.createLinearGradient(0,0,0,SH*.78);g.addColorStop(0,top);g.addColorStop(1,hor);c.fillStyle=g;c.fillRect(0,0,SW,SH);
+  var sunA=Math.max(ENV.day,ENV.sunset)*(1-ENV.rain);if(sunA>.02){var sx0=SW*.74,sy0=SH*(.16+.4*ENV.sunset*(1-ENV.day)),sr=Math.min(SW,SH)*.045,sc=mixH('#FFF1C9','#F08A4B',ENV.sunset/(ENV.day+ENV.sunset+.001)),sg2=c.createRadialGradient(sx0,sy0,sr*.4,sx0,sy0,sr*5);sg2.addColorStop(0,rgba(sc,.5*sunA));sg2.addColorStop(1,rgba(sc,0));c.globalAlpha=1;c.fillStyle=sg2;c.beginPath();c.arc(sx0,sy0,sr*5,0,TAU);c.fill();c.globalAlpha=.9*sunA;c.fillStyle=sc;c.beginPath();c.arc(sx0,sy0,sr,0,TAU);c.fill();c.globalAlpha=1;}
+  var sa=ENV.stars*(1-ENV.rain)*ENV.night;
+  if(sa>.02){c.fillStyle=pal.girl;V.stars.forEach(function(s){c.globalAlpha=sa*(.3+.7*Math.abs(Math.sin(t/(900+s[3]*90)+s[3])));c.fillRect(s[0],s[1],s[2],s[2]);});
+    var mx=SW*.82,my=SH*.16,mr=Math.min(SW,SH)*.026,mg=c.createRadialGradient(mx,my,mr*.5,mx,my,mr*6);mg.addColorStop(0,rgba(pal.girl,.18));mg.addColorStop(1,rgba(pal.girl,0));
+    c.globalAlpha=sa;c.fillStyle=mg;c.beginPath();c.arc(mx,my,mr*6,0,TAU);c.fill();c.globalAlpha=.8*sa;c.fillStyle=pal.girl;c.beginPath();c.arc(mx,my,mr,0,TAU);c.fill();c.globalAlpha=sa;c.fillStyle=top;c.beginPath();c.arc(mx+mr*.4,my-mr*.2,mr*.88,0,TAU);c.fill();}
+  if(ENV.birds>.02){c.strokeStyle=pal.ink;c.lineWidth=1.1;V.birds.forEach(function(b){var bx=((b[0]+t*.02*b[4])%(SW+80))-40,by=b[1]+Math.sin(t/1800+b[3])*8,fl=Math.sin(t/(170+b[3]*10)+b[3])*b[2]*.28;
+    c.globalAlpha=.45*ENV.birds;c.beginPath();c.moveTo(bx-b[2]*.5,by-fl);c.quadraticCurveTo(bx-b[2]*.2,by-b[2]*.12,bx,by);c.quadraticCurveTo(bx+b[2]*.2,by-b[2]*.12,bx+b[2]*.5,by-fl);c.stroke();});}
+
+  var key=(pal.dark?1:0)+'|'+Math.round(ENV.mood*16)+'|'+Math.round(ENV.night*6)+'|'+Math.round(ENV.vil*6)+'|'+Math.round(ENV.rain*4);if(key!==landKey){landKey=key;drawLand();}
+  c.globalAlpha=1;c.drawImage(land,0,0,SW,SH);fog(c,t,SH*.72,.5);
+  var va=.55+.45*ENV.vil;V.lights.forEach(function(l){if(l[3]>ENV.win)return;var fl=reduce?1:.65+.35*Math.sin(t/(380+l[4]*60)+l[4]);glow(c,l[0],l[1],l[2]*5,.22*fl*va);c.globalAlpha=fl*va;c.fillStyle=pal.lamp;c.fillRect(l[0]-l[2]/2,l[1]-l[2]/2,l[2],l[2]);});
+  var F=V.flags,fc=['#3D5A99','#E8E4DC','#A3393B','#3F7D52','#C9A23A'],mid=(F.y1+F.y2)/2+SH*.025;c.globalAlpha=.45*va;c.strokeStyle=pal.ink;c.lineWidth=.8;c.beginPath();c.moveTo(F.x1,F.y1+SH*.08);c.lineTo(F.x1,F.y1);c.quadraticCurveTo((F.x1+F.x2)/2,mid,F.x2,F.y2);c.lineTo(F.x2,F.y2+SH*.07);c.stroke();
+  for(var k=1;k<22;k++){var f=k/22,fx=F.x1+(F.x2-F.x1)*f,fy=(1-f)*(1-f)*F.y1+2*(1-f)*f*mid+f*f*F.y2,fw=(F.x2-F.x1)/30,wv=reduce?0:Math.sin(t/300+k)*fw*.3;
+    c.globalAlpha=(pal.dark?.32:.55)*va;c.fillStyle=mixH(fc[k%5],pal.bg,pal.dark?.6:.35);c.beginPath();c.moveTo(fx-fw/2,fy);c.lineTo(fx+fw/2,fy);c.lineTo(fx+fw/2+wv,fy+fw*1.3);c.lineTo(fx-fw/2+wv,fy+fw*1.3);c.closePath();c.fill();}
+  fog(c,t,SH*.9,.35);
+  if(ENV.fly>.02&&pal.dark&&QUALITY>0){V.flies.forEach(function(f){var fx=f[0]+Math.sin(t/2600+f[2])*40,fy=f[1]+Math.cos(t/3100+f[3])*18,a=ENV.fly*(.5+.5*Math.sin(t/500+f[2]*3));glow(c,fx,fy,9,.5*a);c.globalAlpha=a;c.fillStyle=pal.lamp;c.fillRect(fx-1,fy-1,2,2);});}
+  if(ENV.warm>.02)glow(c,SW*.5,SH*.62,SW*.6,.12*ENV.warm);
+  drawSteps(c);
+  if(ENV.rain>.03){c.globalAlpha=(pal.dark?.26:.22)*ENV.rain;c.strokeStyle=pal.dark?'#CDD5E6':'#2A2F38';c.lineWidth=1;c.beginPath();
+    var n=Math.round(V.rain.length*Math.min(1,ENV.rain*1.2)*(QUALITY<2?.55:1));for(var r=0;r<n;r++){var d=V.rain[r];if(!reduce){d.y+=d.v*dt/1000;d.x+=d.v*.18*dt/1000;if(d.y>SH){d.y=-d.l;d.x=Math.random()*SW;}if(d.x>SW)d.x-=SW;}
+      c.moveTo(d.x,d.y);c.lineTo(d.x+d.l*.18,d.y+d.l);}c.stroke();}
+  c.globalAlpha=1;}
+var QUALITY=2,slow=0;
+function fog(c,t,y,a){var f=ENV.fog*a;if(f<.02||QUALITY<1)return;var col=pal.dark?mixH(pal.bg,pal.girl,.18):'#FFFFFF';for(var k=0;k<1;k++){var x=((t*.012*(k+1)+k*SW*.7)%(SW*1.6))-SW*.3,w=SW*.42,h=SH*.045;
+  var g=c.createRadialGradient(x,y,0,x,y,w);g.addColorStop(0,rgba(col,(pal.dark?.18:.3)*f));g.addColorStop(1,rgba(col,0));c.save();c.translate(0,y);c.scale(1,h/w);c.translate(0,-y);c.fillStyle=g;c.globalAlpha=1;c.beginPath();c.arc(x,y,w,0,TAU);c.fill();c.restore();}}
+var GS={col:'',cv:null};function glowSprite(){if(GS.col!==pal.lamp){GS.col=pal.lamp;var cs=document.createElement('canvas');cs.width=cs.height=128;var g2=cs.getContext('2d'),gr=g2.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,rgba(pal.lamp,1));gr.addColorStop(1,rgba(pal.lamp,0));g2.fillStyle=gr;g2.fillRect(0,0,128,128);GS.cv=cs;}return GS.cv;}
+function glow(c,x,y,r,a){if(!(r>0)||a<=0)return;c.globalAlpha=Math.min(1,a*(pal.dark?1:.55));c.drawImage(glowSprite(),x-r,y-r,r*2,r*2);c.globalAlpha=1;}
+function glowAt(x,y,r,a){glow(ctx,x,y,r,a);}
+var fxc=document.getElementById('fx'),fx2=fxc.getContext('2d'),FX={a:0,sp:[],splashT:0,dirty:true,cut:false},HURT={top:0,h:1,p:0};
+function sizeFX(){fxc.width=Math.round(innerWidth*SD);fxc.height=Math.round(innerHeight*SD);FX.dirty=true;}
+function makeSplats(){var sav=seed;seed=301;FX.sp=[];var vw=innerWidth,vh=innerHeight,n=innerWidth<900?20:34;for(var i=0;i<n;i++){var x=vw*(.03+.94*rnd()),y=vh*(.04+.92*rnd()),r=Math.min(vw,vh)*(.012+.06*rnd()*rnd());
+  var pts=[];for(var j=0;j<16;j++)pts.push(.72+rnd()*.5);var sats=[];for(j=0;j<7;j++)sats.push([rnd()*TAU,1.2+rnd()*1.8,.06+rnd()*.2]);FX.sp.push({x:x,y:y,r:r,pts:pts,sats:sats,d:rnd()*420,drip:rnd()<.55?.8+rnd()*2.4:0});}seed=sav;}
+function sm(u){u=clamp(u,0,1);return u*u*(3-2*u);}
+/* scroll-driven: the page darkens, the stains arrive once, Asha fades in at the centre, then shrinks into the stage */
+function drawFX(t){var c=fx2,on=scene==='hurt';FX.a+=((on?1:0)-FX.a)*(reduce?1:(on?.12:.05));
+  if(FX.a<.01){if(FX.dirty){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,fxc.width,fxc.height);FX.dirty=false;}return;}
+  FX.dirty=true;var vw=innerWidth,vh=innerHeight,now=performance.now();c.setTransform(SD,0,0,SD,0,0);c.clearRect(0,0,vw,vh);
+  var p=on?HURT.p:1,dk=sm(p/.3),z=sm((p-.65)/.32);
+  if(on&&p>=.3&&!FX.splashT)FX.splashT=now;
+  c.globalAlpha=1;c.fillStyle='rgba(8,4,6,'+(.9*dk*(1-z)*FX.a)+')';c.fillRect(0,0,vw,vh);
+  if(FX.splashT){c.fillStyle=pal.dark?'#5C0710':'#6E0B14';var ba=FX.a*(.9-.6*z)*(on?sm((p-.28)/.04):1);
+    FX.sp.forEach(function(s){var g=reduce?1:clamp((now-FX.splashT-s.d)/220,0,1);if(g<=0)return;var e=1-Math.pow(1-g,3),r=s.r*e;c.globalAlpha=ba;c.beginPath();
+      for(var j=0;j<=s.pts.length;j++){var a=j/s.pts.length*TAU,rr=r*s.pts[j%s.pts.length];var px=s.x+Math.cos(a)*rr,py=s.y+Math.sin(a)*rr;j?c.lineTo(px,py):c.moveTo(px,py);}c.closePath();c.fill();
+      s.sats.forEach(function(q){c.beginPath();c.arc(s.x+Math.cos(q[0])*r*q[1],s.y+Math.sin(q[0])*r*q[1],s.r*q[2]*e,0,TAU);c.fill();});
+      if(s.drip){var dl=s.r*s.drip*(reduce?1:clamp((now-FX.splashT-s.d-300)/2800,0,1));c.fillRect(s.x-s.r*.1,s.y,s.r*.2,dl);c.beginPath();c.arc(s.x,s.y+dl,s.r*.15,0,TAU);c.fill();}});}
+  if(on&&p<.97&&p>.3){var g=vig(),Hs=g.FH,sxT=SR.left+cx-R*.25,syT=SR.top+g.G,Hb=vh*(innerWidth<900?.46:.64),bx=vw/2,by=vh*.5+Hb*.36,rv=sm((p-.36)/.28);
+    var oc=FX.oc||(FX.oc=document.createElement('canvas'));if(oc.width!==fxc.width||oc.height!==fxc.height){oc.width=fxc.width;oc.height=fxc.height;}var o2=oc.getContext('2d');o2.setTransform(1,0,0,1,0,0);o2.clearRect(0,0,oc.width,oc.height);o2.setTransform(SD,0,0,SD,0,0);
+    person(o2,bx+(sxT-bx)*z,by+(syT-by)*z,Hb+(Hs-Hb)*z,{f:true,kid:true,v:7,outfit:'kurta',hair:'braid',cloth:pal.dark?pal.girl:'#5B6E8E',acc:0,skin:1,ex:'cry',pose:'kneel',ph:0,dir:1,a:1,her:true},t);
+    if(rv<1){o2.globalCompositeOperation='source-atop';o2.globalAlpha=1;o2.fillStyle='rgba(10,5,7,'+(1-rv)+')';o2.fillRect(0,0,vw,vh);o2.globalCompositeOperation='source-over';}
+    c.setTransform(1,0,0,1,0,0);c.globalAlpha=sm((p-.3)/.06);c.drawImage(oc,0,0);c.setTransform(SD,0,0,SD,0,0);c.globalAlpha=1;}
+  c.globalAlpha=1;}
+
+
+/* ---------- her footsteps down the page ---------- */
+var STEPS=[];
+function buildSteps(){STEPS=[];var sc=document.querySelector('.scrolly');if(!sc)return;var top=sc.getBoundingClientRect().top+scrollY,stepEls=[].slice.call(document.querySelectorAll('.step'));
+  var stop=null,bloodFrom=null;stepEls.forEach(function(s){var r=s.getBoundingClientRect(),y0=r.top+scrollY;if(s.dataset.scene==='homicides')bloodFrom=y0;if(s.dataset.scene==='femicide')stop=y0+r.height*.55;});
+  if(stop==null)return;var x0=innerWidth<900?16:Math.max(30,cv.getBoundingClientRect().left-18),y=top+innerHeight*.75,i=0,sav=seed;seed=77;
+  while(y<stop){var side=i%2?1:-1,bl=bloodFrom!=null&&y>bloodFrom,jit=bl?(rnd()-.5)*10:0;STEPS.push([x0+side*7+Math.sin(i*.33)*9+jit,y,side,bl,(rnd()-.5)*.25+(bl?(rnd()-.5)*.5:0)]);y+=bl?40+rnd()*26:58;i++;}seed=sav;}
+function drawSteps(c){if(!STEPS.length)return;var sy=scrollY,vh=innerHeight;STEPS.forEach(function(s){var y=s[1]-sy;if(y<-20||y>vh+20)return;var rev=clamp((sy+vh*.88-s[1])/110,0,1);if(rev<=0)return;
+  c.save();c.translate(s[0],y);c.rotate(s[4]+(s[2]>0?.08:-.08));c.globalAlpha=rev*(s[3]?.7:(pal.dark?.3:.28));c.fillStyle=s[3]?pal.blood:(pal.dark?pal.girl:pal.ink);if(s[2]<0)c.scale(-1,1);
+  c.beginPath();c.ellipse(0,0,2.6,5.2,0,0,TAU);c.fill();c.beginPath();c.ellipse(.3,6.6,2.2,2.3,0,0,TAU);c.fill();
+  [[-2.1,-6.2,1.05],[-.6,-7.1,.95],[.9,-7,.85],[2.2,-6.3,.75],[3.1,-5.1,.65]].forEach(function(o){c.beginPath();c.arc(o[0],o[1],o[2],0,TAU);c.fill();});c.restore();});}
+
+function layout(force){
+  var rc=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);sizeSky();
+  if(!force&&Math.abs(rc.width-W)<1&&Math.abs(rc.height-H)<1&&d===DPR)return;
+  DPR=d;W=rc.width;H=rc.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);sizeFX();
+  mobile=innerWidth<900;B=mobile?{x:W*.05,y:H*.1,w:W*.9,h:H*.47}:{x:W*.05,y:H*.1,w:W*.9,h:H*.76};
+  cx=B.x+B.w/2;cy=B.y+B.h/2;R=Math.min(B.w,B.h)/2;RG=ringGeo(R*.97);buildSteps();
+  setScene(scene,true);
+}
+function set(i,x,y,r,a,c,info,g,sh,ex,o){var p=P[i],nsh=sh||'m';CROWD.valid=false;if(p.sh!==nsh&&p.a>.05&&!reduce&&(p.sh==='s'||nsh==='s')){p.psh=p.sh;p.mt=performance.now()+(p.v%9)*28;}p.tx=x;p.ty=y;p.tr=r;p.ta=a;p.c=c;p.info=info||null;p.tg=g||0;p.sh=sh||'m';p.ex=ex||'n';p.o=o||'';p.fd=0;}
+function hideFrom(k){CROWD.valid=false;for(var i=k;i<N;i++){var p=P[i];p.ta=0;p.info=null;p.tg=0;}}
+function her(x,y,r,a,lab){HER.tx=x;HER.ty=y;HER.tr=r;HER.ta=a;HER.lab=!!lab;}
+function lbl(x,y,t,o){o=o||{};labels.push({x:x,y:y,t:t,al:o.al||'center',bl:o.bl||'middle',sz:o.sz||15,it:!!o.it,c:o.c||'ink',a:o.a==null?1:o.a,rot:o.rot||0});}
+function note(x,y,t,o){o=o||{};if(mobile&&o.m===false)return;notes.push({x:x,y:y,t:t,al:o.al||'left',bx:o.bx,by:o.by,ax:o.ax,ay:o.ay,c:o.c||'ink',bend:o.bend==null?.25:o.bend,born:performance.now()});}
+function gridFit(n,w,h){var best=null;for(var cols=1;cols<=n;cols++){var rows=Math.ceil(n/cols),s=Math.min(w/cols,h/rows);if(!best||s>best.s)best={cols:cols,rows:rows,s:s};}return best;}
+function assign(T,key){var n=T.length,K=key==='y'?function(x,y){return y*1e5+x;}:function(x,y){return x*1e5+y;};
+  var tOrd=T.map(function(t,i){return i;}).sort(function(a,b){return K(T[a].x,T[a].y)-K(T[b].x,T[b].y);});
+  var vis=[],inv=[];for(var i=0;i<n;i++)(P[i].a>.05?vis:inv).push(i);vis.sort(function(a,b){return K(P[a].x,P[a].y)-K(P[b].x,P[b].y);});
+  var used=new Uint8Array(n),v=vis.length;
+  for(var j=0;j<v;j++){var pos=v>1?Math.round(j*(n-1)/(v-1)):0;used[pos]=1;var t=T[tOrd[pos]];set(vis[j],t.x,t.y,t.r,t.a,t.c,t.info,t.g,t.sh,t.ex,t.o);}
+  var q=0;for(var pos2=0;pos2<n;pos2++){if(used[pos2])continue;var t2=T[tOrd[pos2]];set(inv[q++],t2.x,t2.y,t2.r,t2.a,t2.c,t2.info,t2.g,t2.sh,t2.ex,t2.o);}hideFrom(n);}
+function inPoly(x,y,poly){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function polyArea(p){var a=0;for(var i=0,j=p.length-1;i<p.length;j=i++)a+=(p[j][0]+p[i][0])*(p[j][1]-p[i][1]);return Math.abs(a/2);}
+var FPC={};function fillPoly(poly,n){var ck=n+':'+poly.map(function(p){return Math.round(p[0])+','+Math.round(p[1]);}).join(';');if(FPC[ck])return FPC[ck];var A=polyArea(poly),s=Math.sqrt(A/n),pts=[];var xs=poly.map(function(p){return p[0];}),ys=poly.map(function(p){return p[1];});
+  var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
+  for(var t=0;t<60;t++){pts=[];for(var y=y0+s/2;y<y1;y+=s)for(var x=x0+s/2;x<x1;x+=s)if(inPoly(x,y,poly))pts.push([x,y]);if(pts.length>=n)break;s*=.97;}
+  var ord=shuffled(pts.length,97).slice(0,n);ord.sort(function(a,b){return a-b;});return FPC[ck]={pts:ord.map(function(k){return pts[k];}),s:s};}
+function cap(t){capEl.textContent=t;}
+
+/* ---------- scenes ---------- */
+var SC={};
+function center(r){her(cx,cy,r||Math.max(6,R*.045),1,false);}
+SC.hero=function(){hideFrom(0);cap('');her(cx,cy+R*.05,Math.max(12,R*.085),1,true);};
+function vig(){var G=cy+R*.42,FH=R*(mobile?.42:.36);return{G:G,FH:FH,hr:FH/3.2};}
+function bubble(x,y,txt,a,tx,ty){if(a<=0)return;var sz=mobile?15:19;ctx.font='600 '+sz+'px '+HAND;var w=ctx.measureText(txt).width+18,h=sz+12,bx=clamp(x-w/2,4,W-w-4),by=y-h/2;
+  ctx.globalAlpha=.94*a;ctx.fillStyle=pal.dark?'#ECE6DF':'#FFFFFF';ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.beginPath();var rr=h/2;ctx.moveTo(bx+rr,by);ctx.lineTo(bx+w-rr,by);ctx.arc(bx+w-rr,by+rr,rr,-Math.PI/2,Math.PI/2);
+  var tx0=clamp(tx,bx+rr,bx+w-rr);ctx.lineTo(tx0+7,by+h);ctx.lineTo(tx,ty);ctx.lineTo(tx0-3,by+h);ctx.lineTo(bx+rr,by+h);ctx.arc(bx+rr,by+rr,rr,Math.PI/2,Math.PI*1.5);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.globalAlpha=a;ctx.fillStyle=INK;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,bx+9,by+h/2+1);ctx.globalAlpha=1;}
+function ground(G){ctx.globalAlpha=.35;ctx.strokeStyle=pal.ink;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-20,G+2);ctx.lineTo(W+20,G+2);ctx.stroke();ctx.globalAlpha=.08;ctx.fillStyle=pal.ink;ctx.fillRect(-20,G+2,W+40,R*.06);ctx.globalAlpha=1;}
+function house(x,G,w,h,door,lit){if(x<-w||x>W+w)return;var wall=mixH(pal.bg,pal.ink,pal.dark?.16:.1),edge=rgba(pal.ink,.45);ctx.globalAlpha=1;ctx.fillStyle=wall;ctx.fillRect(x-w/2,G-h,w,h);
+  if(!pal.dark){ctx.fillStyle=mixH('#8A4A30',pal.bg,.45);ctx.fillRect(x-w/2,G-h*.38,w,h*.38);}ctx.fillStyle=mixH(wall,'#000000',.15);ctx.beginPath();ctx.moveTo(x-w*.62,G-h);ctx.lineTo(x,G-h-w*.32);ctx.lineTo(x+w*.62,G-h);ctx.closePath();ctx.fill();
+  ctx.strokeStyle=edge;ctx.lineWidth=1;ctx.strokeRect(x-w/2,G-h,w,h);if(door){var dw=w*.26,dh=h*.55;if(lit){glowAt(x,G-dh*.5,dw*2.2,.35);ctx.fillStyle=mixH(pal.lamp,pal.bg,.25);}else ctx.fillStyle=mixH(wall,'#000000',.4);ctx.fillRect(x-dw/2,G-dh,dw,dh);ctx.strokeRect(x-dw/2,G-dh,dw,dh);}
+  [[-.3,.42],[.3,.42]].forEach(function(o){var ww=w*.16;ctx.fillStyle=lit?mixH(pal.lamp,pal.bg,.3):mixH(wall,'#000000',.35);ctx.fillRect(x+o[0]*w-ww/2,G-h*.82,ww,ww);ctx.strokeRect(x+o[0]*w-ww/2,G-h*.82,ww,ww);});}
+/* one long street: school, home, the lane, the courtyard. scrolling moves the camera; Asha walks */
+var STREET={f:0,fT:0,cam:0,vel:0,cs:null,init:false,arriving:false};
+function streetTarget(){var cs=STREET.cs;if(!cs||!cs.length)return 0;var mid=scrollY+innerHeight/2,n=cs.length;if(mid<=cs[0])return 0;if(mid>=cs[n-1])return n-1;for(var i=0;i<n-1;i++)if(mid<cs[i+1])return i+(mid-cs[i])/(cs[i+1]-cs[i]);return n-1;}
+function nearSt(i){return clamp(1-Math.abs(STREET.f-i)/.55,0,1);}
+function handLabel(x,y,tx,ty,txt,a){if(a<=.02)return;var sz=mobile?16:20;ctx.globalAlpha=a;ctx.font='600 '+sz+'px '+HAND;ctx.fillStyle=pal.ink;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(txt,x,y);
+  var sx0=x-5,sy0=y+5,mx=(sx0+tx)/2-14,my=(sy0+ty)/2-10;ctx.strokeStyle=pal.ink;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(sx0,sy0);ctx.quadraticCurveTo(mx,my,tx,ty);ctx.stroke();
+  var an=Math.atan2(ty-my,tx-mx);ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(tx-Math.cos(an-.45)*9,ty-Math.sin(an-.45)*9);ctx.moveTo(tx,ty);ctx.lineTo(tx-Math.cos(an+.45)*9,ty-Math.sin(an+.45)*9);ctx.stroke();ctx.globalAlpha=1;}
+SC.street=function(){hideFrom(0);cap('');VIG={street:true};STREET.fT=streetTarget();if(!STREET.init){STREET.f=STREET.fT;STREET.cam=STREET.f*R*3.4;STREET.init=true;}
+  var g=vig();STREET.arriving=HER.a>.3&&!reduce;her(cx-R*.18,g.G-g.FH/2,g.hr,1,true);
+  under=function(t){var g=vig(),G=g.G,FH=g.FH,SP=R*3.4,cam=STREET.cam;function sx(wx,par){return cx+(wx-cam*(par||1));}
+    ctx.globalAlpha=.18;ctx.fillStyle=pal.ink;for(var k=-3;k<34;k++){var X=sx(k*R*.85,.72);if(X<-40||X>W+40)continue;var th=R*(.22+.08*((k*7)%3));ctx.fillRect(X-1,G-th,2,th);ctx.beginPath();ctx.arc(X,G-th,R*(.06+.02*(k%3)),0,TAU);ctx.fill();}ctx.globalAlpha=1;
+    ground(G);
+    var scx=sx(R*.62),sw=R*.62,sh=R*.4;house(scx,G,sw,sh,true,false);if(scx>-sw&&scx<W+sw){ctx.fillStyle=rgba(pal.ink,.6);ctx.font='italic 400 '+(mobile?12:15)+'px Newsreader, Georgia, serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('School',scx,G-sh-sw*.12);
+      var px=scx+sw*.62,py=G-sh*1.5;ctx.strokeStyle=rgba(pal.ink,.6);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(px,G);ctx.lineTo(px,py);ctx.stroke();var fw=R*.07,wv=reduce?0:Math.sin(t/400)*fw*.06;ctx.fillStyle='#B4262E';ctx.strokeStyle='#2D3E8C';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+fw+wv,py+fw*.55);ctx.lineTo(px+fw*.45,py+fw*.55);ctx.lineTo(px+fw*.95+wv,py+fw*1.15);ctx.lineTo(px,py+fw*1.15);ctx.closePath();ctx.fill();ctx.stroke();}
+    var hx=sx(SP+R*.5);house(hx,G,R*.6,R*.46,true,STREET.f>.6);if(hx>-R&&hx<W+R){var ccy=G-R*.6,cr=R*.045;ctx.fillStyle=pal.dark?'#ECE6DF':'#FFFFFF';ctx.strokeStyle=INK;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(hx,ccy,cr,0,TAU);ctx.fill();ctx.stroke();
+      var ang=t/900;ctx.beginPath();ctx.moveTo(hx,ccy);ctx.lineTo(hx+Math.cos(ang)*cr*.8,ccy+Math.sin(ang)*cr*.8);ctx.moveTo(hx,ccy);ctx.lineTo(hx+Math.cos(ang/12)*cr*.5,ccy+Math.sin(ang/12)*cr*.5);ctx.stroke();}
+    var tp=sx(2*SP+R*.95);if(tp>-R&&tp<W+R){ctx.strokeStyle=rgba(pal.ink,.6);ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(tp,G);ctx.lineTo(tp,G-R*.34);ctx.stroke();ctx.fillStyle=pal.dark?'#ECE6DF':'#FFFFFF';ctx.fillRect(tp-R*.2,G-R*.42,R*.4,R*.11);ctx.strokeRect(tp-R*.2,G-R*.42,R*.4,R*.11);
+      ctx.fillStyle=INK;ctx.font='italic 400 '+(mobile?11:14)+'px Newsreader, Georgia, serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Tuition',tp,G-R*.365);}
+    house(sx(3*SP-R*.85),G,R*.5,R*.5,true,true);house(sx(3*SP+R*.9),G,R*.42,R*.46,true,true);
+    var gx=sx(4*SP);if(gx>-R*1.5&&gx<W+R*1.5){ctx.globalAlpha=.3;ctx.fillStyle=pal.ink;ctx.fillRect(gx-R*1.2,G-R*.12,R*2.4,R*.12);ctx.globalAlpha=1;}};
+  over=function(t){var g=vig(),G=g.G,FH=g.FH,SP=R*3.4,cam=STREET.cam,f=STREET.f;function sx(wx){return cx+(wx-cam);}
+    function P_(x,y,H,S,pose,dir,a,ph){if(x<-H||x>W+H||(a!=null&&a<.02))return null;person(ctx,x,y,H,{f:S.f,kid:!!S.kid,v:S.v||3,outfit:S.outfit,hat:S.hat,hair:S.hair,cloth:S.cloth,acc:S.acc,skin:S.skin,ex:S.ex,pose:pose,ph:ph||0,dir:dir,a:a==null?1:a},t);return[x,y-H*1.02];}
+    function cyc(p,a,b){return((t/p)%1)<.55?a:b;}
+    P_(sx(R*1.08),G+3,FH*.93,{f:true,kid:true,outfit:'school',hair:'braid',cloth:'girl',acc:3,skin:3,ex:'smile'},'stand',1);P_(sx(R*1.26),G+5,FH*.95,{f:false,kid:true,outfit:'shirt',cloth:'stranger',acc:1,skin:2,ex:'smile'},'stand',-1);
+    var mom=P_(sx(SP+R*.3),G,FH*1.12,{f:true,outfit:'gunyu',hat:'scarf',hair:'bun',cloth:'woman',acc:0,skin:2,ex:'stern'},cyc(3000,'cross','stand'),-1);P_(sx(SP+R*.68),G,FH*1.2,{f:false,outfit:'daura',hat:'topi',cloth:'stranger',acc:3,skin:1,ex:'stern'},'stand',-1);
+    var bf=((t/9000)%1);P_(sx(SP+R*.1-bf*R*1.8),G+2,FH,{f:false,kid:true,outfit:'shirt',cloth:'known',acc:2,skin:2,ex:'smile'},'walk',-1,Math.min(1,bf*8,(1-bf)*8),bf*R*1.8/(FH*.2));
+    if(mom&&nearSt(1)>.5){var q=((t/6200)%1);bubble(mom[0]-FH*.4,mom[1]-FH*.18,q<.5?'Where were you?':'Come straight home.',Math.min(1,(q%.5)*12,(.5-(q%.5))*12)*nearSt(1),mom[0],mom[1]);}
+    var fa=clamp(1-Math.abs(f-2.2)/1.05,0,1),hp=HER.pose||'stand',fr=null,fxx=HER.x+R*.42;if(fa>.02)fr=P_(fxx,G+3,FH*1.02,{f:false,kid:true,outfit:'shirt',cloth:'stranger',acc:1,skin:2,ex:'smile'},hp==='lamp'||hp==='fear'?'stand':hp,HER.dir||1,fa,HER.gp);
+    if(fr){handLabel(fxx+R*.2,G-FH*1.5,fxx+FH*.08,G-FH*1.08,'friend',fa*clamp((1.6-Math.abs(f-2.1))*1.5,0,1));
+      var n2=nearSt(2);if(n2>.3){var ci=Math.floor((t%9600)/2400),cp=(t%2400)/2400,lines=['Did you finish the maths homework?','Question 4 took me an hour.','The test is on Friday!','I’ll help you after class.'],me=ci%2===1,ax=me?HER.x:fr[0],ay=me?HER.y-HER.r*3.2*.42:fr[1];
+        bubble(ax+(me?-FH*.25:FH*.25),ay-FH*.2,lines[ci],Math.min(1,cp*8,(1-cp)*8)*n2,ax,ay);}}
+    var nb=[P_(sx(3*SP-R*1.15),G-R*.02,FH*1.08,{f:true,outfit:'kurta',cloth:'ember',acc:1,skin:2,ex:'glare'},'stand',1),P_(sx(3*SP-R*.66),G-R*.02,FH*1.1,{f:true,outfit:'sari',hair:'bun',cloth:'woman',acc:2,skin:2,ex:'glare'},'stand',1),
+      P_(sx(3*SP-R*.4),G-R*.02,FH*1.12,{f:true,outfit:'gunyu',hat:'scarf',cloth:'ember',acc:4,skin:3,ex:'glare'},'stand',1),P_(sx(3*SP+R*.7),G-R*.02,FH*1.2,{f:false,outfit:'jacket',hat:'topi',cloth:'stranger',acc:3,skin:1,ex:'glare'},cyc(3600,'cross','stand'),-1),
+      P_(sx(3*SP+R*1.02),G-R*.02,FH*1.15,{f:false,outfit:'daura',hat:'topi',cloth:'stranger',acc:2,skin:2,ex:'glare'},'stand',-1)];
+    var g3=clamp((f-2.45)/1.0,0,1)*clamp((4.6-f)/.6,0,1),WH=[[1,'charitraheen',-.2],[3,'did you see her with that boy?',-.1],[2,'charitraheen',-.55],[0,'characterless',-.4],[4,'shameless',-.25],[1,'charitraheen',-.85]];
+    WH.forEach(function(w,k){var A=nb[w[0]];if(!A)return;var a=clamp(g3*6-k,0,1);if(a<=0)return;bubble(A[0]+(k%2?FH*.5:-FH*.5),A[1]-FH*(.12+.34*k)+(reduce?0:Math.sin(t/900+k)*2),w[1],a,A[0],A[1]);});
+    var rel=[[-.62,1.06,{f:true,outfit:'gunyu',hat:'scarf',cloth:'woman',acc:0,skin:3,ex:'stern'}],[-.34,1.12,{f:false,outfit:'daura',hat:'topi',cloth:'stranger',acc:4,skin:1,ex:'glare'}],[.72,1.08,{f:true,outfit:'sari',hair:'bun',cloth:'ember',acc:2,skin:2,ex:'stern'}],[1.0,1.14,{f:false,outfit:'jacket',cloth:'stranger',acc:3,skin:2,ex:'glare'}]],RP=[];
+    rel.forEach(function(r,i){RP.push(P_(sx(4*SP+r[0]*R*.95),G+(i%2?6:0),FH*r[1],r[2],cyc(3000+i*400,'cross','stand'),r[0]<0?1:-1));});
+    var n4=nearSt(4);if(n4>.3){['Why that kurta?','Is it too tight?','Cover your head.','Where were you?','Who was that boy?','Why are you late?'].forEach(function(q,i){var A=RP[i%4];if(!A)return;var p=((t+i*1200)%7200)/2800;if(p>=1)return;bubble(A[0]+(i%4<2?1:-1)*FH*.3,A[1]-FH*(.08+.1*(i>3))-p*14,q,Math.min(1,p*6,(1-p)*6)*n4,A[0],A[1]);});}};};
+SC.hurt=function(){hideFrom(0);cap('');var g=vig();her(cx-R*.25,g.G-g.FH/2,g.hr,1,false);VIG={hurt:true};if(!FX.sp.length)makeSplats();under=function(){ground(g.G);};};
+SC.cloud=function(){var sN=ST.rev?281:Math.round(ST.g/100*3512),kN=3512-sN,rIn=Math.max(R*.14,R*.66*Math.sqrt(kN/3512)),r=Math.max(RG.fig*1.25,3.6);
+  for(var i=0;i<N;i++){if(i<kN){var q=sun(i,kN,R*.1,rIn,0);set(i,cx+q[0],cy+q[1],r,.85,'known',(ST.rev?'Someone she knew':'In your guess: someone she knew'),0,'m','glare');}
+    else{var q2=sun(i-kN,Math.max(1,sN),R*.74,R*.98,.4);set(i,cx+q2[0],cy+q2[1],r,.7,'stranger',(ST.rev?'A stranger':'In your guess: a stranger'),0,'m','n');}}
+  center();cap(ST.rev?'Red: people she knew. Grey: strangers.':'Your guess. Red: people she knew. Grey: strangers.');};
+function ringsBase(alphaFn){for(var i=0;i<N;i++){var o=OFF[i],q=offPos(i),a=alphaFn(o);set(i,q[0],q[1],RG.fig,a,o.ring===5?'stranger':'known',a>.2?LAB[o.key]+'|One of '+fmt(CNT[o.key]):null,0,o.key==='mil'||o.key==='ms'?'f':'m',o.ring===5?'n':'glare');P[i].fd=1;}
+  center();cap('Each figure: one person accused');under=function(){guides(.07);};}
+SC.rings=function(){ringsBase(function(){return .92;});var g=RG.rings[5],th=-Math.PI*.22;note(cx+R*.5,B.y-6,'strangers: only 8%',{bx:cx+Math.cos(th)*g.mid,by:cy+Math.sin(th)*g.mid,ax:cx+R*.55,ay:B.y+2,m:false});};
+SC.family=function(){ringsBase(function(o){if(o.ring!==0)return .1;if(ST.quiz)return o.key==='fa'?1:.38;return 1;});
+  if(ST.quiz){var sx=0,sy=0,n=0;for(var i=0;i<419;i++)if(OFF[i].key==='fa'){var q=offPos(i);sx+=q[0];sy+=q[1];n++;}note(B.x,cy-R*.86,'fathers & stepfathers',{bx:sx/n,by:sy/n,ax:B.x+40,ay:cy-R*.8,m:false});}};
+SC.near=function(){ringsBase(function(o){return(o.ring>=1&&o.ring<=3)?1:o.ring===0?.3:.1;});var g=RG.rings[2],th=Math.PI*.8;note(B.x,cy+R*.92,'901 neighbours',{bx:cx+Math.cos(th)*g.mid,by:cy+Math.sin(th)*g.mid,ax:B.x+50,ay:cy+R*.84,m:false});};
+function matchHL(o){var k=ST.hl;if(k==='all')return true;if(k==='known')return o.ring<5;if(k==='family')return o.ring===0;if(k==='stranger')return o.key==='stranger'||o.key==='unspec';return o.key===k;}
+SC.explore=function(){ringsBase(function(o){return matchHL(o)?.95:.13;});
+  over=function(t){if(ST.pin>=0){var p=P[ST.pin];ctx.strokeStyle=pal.lamp;ctx.lineWidth=1.5;ctx.globalAlpha=1;ctx.beginPath();ctx.arc(p.x,p.y,p.r+6+(reduce?0:Math.sin(t/300)*1.5),0,TAU);ctx.stroke();}};};
+SC.home=function(){var X=function(u){return cx+u*R;},Y=function(v){return cy+v*R;};
+  var house=[[-.8,.55],[-.8,-.05],[-.92,-.05],[-.34,-.62],[.24,-.05],[.12,-.05],[.12,.55]].map(function(p){return[X(p[0]),Y(p[1])];});
+  var street=[[-.92,.66],[.92,.66],[.92,.772],[-.92,.772]].map(function(p){return[X(p[0]),Y(p[1])];});
+  var trees=[.42,.62,.82].map(function(c){return[[c-.1,-.02],[c+.1,-.02],[c,-.354]].map(function(p){return[X(p[0]),Y(p[1])];});});
+  var hotel=[[.36,.36],[.6,.36],[.6,.554],[.36,.554]].map(function(p){return[X(p[0]),Y(p[1])];}),els=[[.74,.41],[.88,.41],[.88,.55],[.74,.55]].map(function(p){return[X(p[0]),Y(p[1])];});
+  var T=[];function add(res,c,info){var r=Math.max(1.2,res.s*.46);res.pts.forEach(function(q,j){T.push({x:q[0],y:q[1],r:r,a:.95,c:c,info:info,sh:j%9===4?'g':'f',ex:j%3?'fear':'sad'});});}
+  add(fillPoly(house,2257),'woman','Attacked in a home or a room|One of 2,257');add(fillPoly(street,528),'stranger','In a public place|One of 528');
+  [86,85,85].forEach(function(n,j){add(fillPoly(trees[j],n),'stranger','In a forest or bushes|One of 256');});
+  add(fillPoly(hotel,119),'stranger','In a hotel or guesthouse|One of 119');add(fillPoly(els,50),'stranger','Elsewhere: work, a shop, a vehicle or online|One of 50');
+  assign(T,'x');cap('Each figure: one victim, by where it happened');her(X(-.34),Y(.14),Math.max(6,R*.045),1,true);
+  under=function(t){ctx.globalAlpha=.4;ctx.strokeStyle=pal.ink;ctx.lineWidth=1.2;ctx.beginPath();house.forEach(function(p,j){j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();ctx.stroke();
+    ctx.globalAlpha=.3;ctx.strokeRect(X(-.47),Y(.3),R*.18,R*.25);var wx=X(-.06),wy=Y(.04),ws=R*.1;glowAt(wx+ws/2,wy+ws/2,ws*1.8,.35*(reduce?1:.85+.15*Math.sin(t/400)));ctx.globalAlpha=.55;ctx.strokeStyle=pal.lamp;ctx.strokeRect(wx,wy,ws,ws);
+    ctx.beginPath();ctx.moveTo(wx+ws/2,wy);ctx.lineTo(wx+ws/2,wy+ws);ctx.moveTo(wx,wy+ws/2);ctx.lineTo(wx+ws,wy+ws/2);ctx.stroke();ctx.globalAlpha=1;};
+  if(R>200){lbl(X(-.34),Y(-.7),'A home or a room: 2,257',{bl:'bottom'});lbl(X(.62),Y(-.4),'Forests: 256',{bl:'bottom',c:'muted'});lbl(X(.48),Y(.33),'Hotels: 119',{bl:'bottom',c:'muted'});
+    lbl(X(0),Y(.8),'Streets and public places: 528',{bl:'top',c:'muted'});note(X(.3),Y(.14),'7 in 10, behind a door',{bx:X(.08),by:Y(.2),ax:X(.3),ay:Y(.16),al:'left'});}};
+var AGES=[{l:'0–10',a:0,b:10,g:351,m:17},{l:'11–14',a:11,b:14,g:690,m:4},{l:'15–16',a:15,b:16,g:616,m:4},{l:'17–18',a:17,b:18,g:378,m:2},
+  {l:'19–25',a:19,b:25,g:508,m:0},{l:'26–35',a:26,b:35,g:362,m:0},{l:'36–45',a:36,b:45,g:161,m:0},{l:'46–59',a:46,b:59,g:87,m:0},{l:'60+',a:60,b:79,g:32,m:0}];
+var LEAD=[];function drawLeads(){if(!LEAD.length)return;ctx.globalAlpha=1;ctx.strokeStyle=rgba(pal.ink,.4);ctx.lineWidth=1;ctx.beginPath();LEAD.forEach(function(l){ctx.moveTo(l[0],l[1]);ctx.lineTo(l[2],l[3]);});ctx.stroke();}
+SC.ages=function(){var dens=ST.ageMode==='density',ks=AGES.map(function(a){return dens?2*(a.b-a.a+1):10;}),gap=3,tot=ks.reduce(function(s,k){return s+k;},0)+gap*(AGES.length-1);
+  var maxRows=Math.max.apply(null,AGES.map(function(a,i){return Math.ceil((a.g+a.m)/ks[i]);}));var s=Math.min(B.w/tot,(B.h-(dens?118:80))/maxRows),x=cx-tot*s/2,base=B.y+B.h-(dens?70:36),T=[],fs=mobile?11:14,hr=Math.max(5,R*.035);
+  var rowR=[-1e9,-1e9,-1e9],topR=-1e9,topY=0;LEAD=[];AGES.forEach(function(a,ai){var n=a.g+a.m,kk=ks[ai],child=a.b<=18,dim=ST.ageSel>=0&&ST.ageSel!==ai;
+    for(var j=0;j<n;j++){var boy=j>=a.g;T.push({x:x+(j%kk+.5)*s,y:base-(Math.floor(j/kk)+.5)*s,r:Math.max(.9,s*(child?.4:.47)),a:dim?.15:.95,c:boy?'stranger':(child?'girl':'woman'),
+      info:(boy?'A boy':(child?'A girl':'A woman'))+', aged '+a.l+'|One of '+fmt(n)+' in this age band',sh:boy?'b':(child?'g':'f'),ex:j%2?'fear':'sad'});}
+    var mid=x+kk*s/2,top=base-Math.ceil(n/kk)*s;ctx.font='400 '+fs+'px Newsreader, Georgia, serif';if(dens)lbl(mid+fs*.3,base+7,a.l,{al:'right',bl:'middle',sz:fs,c:dim?'muted':'ink',rot:-Math.PI/3});else lbl(mid,base+8,a.l,{bl:'top',sz:fs,c:dim?'muted':'ink'});
+    var v=dens?n/(a.b-a.a+1):n,vt=dens?(v<10?v.toFixed(1):''+Math.round(v)):fmt(n),wv=ctx.measureText(vt).width,ty=top-6;if(mid-wv/2<topR+7&&Math.abs(ty-topY)<fs+3)ty=topY-fs-4;topR=mid+wv/2;topY=ty;lbl(mid,ty,vt,{bl:'bottom',sz:fs,a:dim?.35:1});if(ai===2)her(mid,top-24-hr*1.6,hr,1,true);x+=(kk+gap)*s;});
+  assign(T,'x');cap('');over=drawLeads;};
+var FEMMODES={who:[['A husband, former husband or partner',85,'known'],['Someone else, including sons and men she refused',22,'stranger']],
+  before:[['Charge sheet records earlier domestic violence',80,'known'],['No earlier violence recorded',27,'stranger']],where:[['Inside the home',64,'known'],['Elsewhere',43,'stranger']],
+  weapon:[['Strangled',50,'known'],['With a khukuri',22,'ember'],['With a stick or wood',16,'stranger'],['With a hoe',7,'woman'],['Other means, including stones',12,'faint']],
+  said:[['He suspected her of talking to other men',38,'known'],['An argument after drinking',25,'ember'],['He said she hadn’t cooked or hadn’t obeyed him',9,'woman'],['He wanted to marry someone else',8,'stranger'],['Other or not stated',27,'faint']]};
+var FEMTXT={who:'85 of the 107 were killed by a husband, former husband or partner.',before:'In 80 of the 107, the charge sheet records violence long before the killing. Families, neighbours and sometimes police knew.',
+  where:'Nearly 60% were killed inside the home.',weapon:'50 were strangled. Most of the rest were killed with things already in the house: a khukuri, a stick, a hoe.',
+  said:'In 38 cases, the man said he suspected her of talking to other men. In 9, he said she hadn’t cooked or hadn’t obeyed him.'};
+var NAMED=[{n:'Bimala Kattel, 19',seg:{who:0,weapon:0,said:3,where:1},off:2},{n:'Anu Rai, 22',seg:{who:0,weapon:3,before:0,said:0,where:0},off:21},{n:'Pooja Hemram, 34',seg:{who:0,weapon:1,before:0,said:4,where:0},off:46}];
+function femGrid(){var cols=mobile?11:12,rows=Math.ceil(107/cols),s=Math.min(B.w/cols,(B.h-20)/rows);var x0=cx-cols*s/2,y0=cy-rows*s/2;return function(j){return[x0+(j%cols+.5)*s,y0+(Math.floor(j/cols)+.5)*s,s];};}
+SC.homicides=function(){var g=gridFit(489,B.w,B.h),s=g.s,x0=cx-g.cols*s/2,y0=cy-g.rows*s/2,cells=shuffled(489,31),best=null;
+  for(var j=0;j<489;j++){var c=cells[j],fem=j<107,x=x0+(c%g.cols+.5)*s,y=y0+(Math.floor(c/g.cols)+.5)*s;set(j,x,y,s*.36,fem?1:.4,fem?'known':'stranger',fem?'A woman killed because she was a woman':'Another murder case',0,'s');
+    if(fem&&(!best||y+x*.2<best[1]+best[0]*.2))best=[x,y];}
+  hideFrom(489);her(cx,cy,0,0);cap('Each slip: one murder charge sheet');if(best)note(B.x+6,B.y-6,'107 of them were women killed for being women',{bx:best[0],by:best[1]-s*.4,ax:B.x+60,ay:B.y+2,m:false,bend:.3});};
+SC.femicide=function(){var segs=FEMMODES[ST.fem],G=femGrid(),k=0,starts=[];
+  segs.forEach(function(sg){starts.push(k);for(var j=0;j<sg[1];j++){var q=G(k);set(k,q[0],q[1],q[2]*.4,.95,sg[2],sg[0]+'|One of '+sg[1],0,'f','calm');k++;}});
+  NAMED.forEach(function(nm,ni){var si=nm.seg[ST.fem];if(si==null)return;var len=segs[si][1],idx=starts[si]+Math.min(nm.off,len-1);if(si===3&&ST.fem==='weapon')idx=starts[si]+3;
+    var p=P[idx],foc=ST.focus===ni;p.c='lamp';p.tg=foc?1.6:1;p.tr=p.tr*(foc?1.3:1.06);p.ta=1;p.info=nm.n+'|'+segs[si][0];});
+  hideFrom(107);her(cx,cy,0,0);cap('Each figure: one woman killed, April 2025 to April 2026');var miss=ST.focus>=0&&NAMED[ST.focus].seg[ST.fem]==null;
+  document.getElementById('femOut').textContent=FEMTXT[ST.fem]+(miss?' Her charge sheet details for this view weren’t reported, so she is not lit here.':'');};
+function complaintPos(j){var q=sun(j,3499,0,R*.96,0);return[cx+q[0],cy+q[1]];}
+SC.complaints=function(){var r=Math.max(1,R*.0125);for(var j=0;j<3499;j++){var q=complaintPos(j);set(j,q[0],q[1],r,.8,'stranger','Five complaints of domestic violence',0,'s');}
+  hideFrom(3499);var h=complaintPos(1700);her(h[0],h[1]-R*.05,Math.max(6,R*.04),1,true);cap('Each slip: five complaints');};
+SC.registered=function(){var r=Math.max(1,R*.0125);for(var j=0;j<3499;j++){var q=complaintPos(j);
+    if(j<3){var th=-Math.PI/2+j*TAU/3;set(j,cx+Math.cos(th)*R*.13,cy+Math.sin(th)*R*.13,Math.max(7,R*.05),1,'lamp','Registered as a criminal case|14 cases in all',1,'s');}else set(j,q[0],q[1],r,.07,'stranger',null,0,'s');}
+  hideFrom(3499);var h=complaintPos(1700);her(h[0],h[1]-R*.05,Math.max(6,R*.04),1,true);cap('Each slip: five complaints. Gold: the 14 that became cases.');
+  note(cx+R*.32,cy-R*.42,'only these became cases',{bx:cx+R*.16,by:cy-R*.17,ax:cx+R*.34,ay:cy-R*.38,c:'lamp',m:false});};
+var DVG=[['spouse','Husband or wife',1304,'known',13041],['inlaw','In-laws',525,'ember',5247],['blood','Parents and children',108,'stranger',1078],['other','Other relatives and co-wives',75,'faint',750]];
+SC.dv=function(){var groups=DVG.filter(function(g){return !(ST.dvNoSp&&g[0]==='spouse');}),n=groups.reduce(function(s,g){return s+g[2];},0),res=52,top=B.y+res,G=gridFit(n,B.w,B.h-res),s=G.s,x0=cx-G.cols*s/2,y0=top+(B.h-res-G.rows*s)/2,k=0,T=[];
+  groups.forEach(function(g){for(var j=0;j<g[2];j++){T.push({x:x0+(k%G.cols+.5)*s,y:y0+(Math.floor(k/G.cols)+.5)*s,r:Math.max(1.2,s*.46),a:.95,c:g[3],info:'Ten people accused: '+g[1].toLowerCase()+'|'+fmt(g[4])+' in all',sh:k%5===4&&g[0]!=='spouse'?'f':'m',ex:'glare'});k++;}});
+  assign(T,'y');cap('Each figure: ten people accused of domestic violence');var hr=Math.max(6,R*.036);her(cx,y0-6-hr*1.6,hr,1,true);
+  if(!ST.dvNoSp)note(x0,y0-14,'husbands and wives',{bx:x0+G.cols*s*.22,by:y0+s*2,ax:x0+40,ay:y0-8,m:false,bend:.2});
+  document.getElementById('dvOut').innerHTML=ST.dvNoSp?'Without spouses, three in four of the rest are in-laws: <strong>5,247</strong>, most often a father-in-law or mother-in-law and a daughter-in-law.':'<strong>65%</strong> were husbands or wives. Psychological violence made up 52% of cases, physical 40%, economic 8%.';};
+SC.silence=function(){var G=[['lamp','Went to the police',7],['ember','Other formal help',2],['stranger','Told someone close',33],['faint','Told no one',58]],order=[3,2,0,1],k0=[0,7,9,42],herK=80,gap=B.w*(mobile?.08:.05);
+  var sq=G.map(function(g){return Math.sqrt(g[2]);}),s=mobile?Math.min((B.w-gap)/(1.24*(sq[3]+sq[2])),(B.h*.55)/(1.24*(sq[3]+sq[0]))):Math.min((B.w-3*gap)/(1.24*(sq[0]+sq[1]+sq[2]+sq[3])),R*.17),fr=s*.46,C=[];
+  if(!mobile){var tw=order.reduce(function(a,gi){return a+1.24*s*sq[gi];},0)+3*gap,xx=cx-tw/2;order.forEach(function(gi){var r=.62*s*sq[gi];C[gi]=[xx+r,cy+R*.22,r];xx+=2*r+gap;});}
+  else{var r3=.62*s*sq[3],r2=.62*s*sq[2],r0=.62*s*sq[0],r1=.62*s*sq[1];C[3]=[cx-(r2+gap/2),cy+R*.05,r3];C[2]=[cx+(r3+gap/2),cy+R*.05,r2];C[0]=[cx-(r1+gap/2),cy+R*.05+r3+r0+36,r0];C[1]=[cx+(r0+gap/2),cy+R*.05+r3+r1+36,r1];}
+  G.forEach(function(g,gi){var c=C[gi];for(var j=0;j<g[2];j++){var q=sun(j,g[2],0,c[2],0),i=k0[gi]+j;set(i,c[0]+q[0],c[1]+q[1],fr,i===herK?0:1,g[0],g[1]+'|'+g[2]+' of 100',g[0]==='lamp'?.6:0,'f',g[0]==='faint'?'sad':'n');}
+    lbl(c[0],c[1]+c[2]+fr+8,g[1],{bl:'top',sz:mobile?12:14});lbl(c[0],c[1]+c[2]+fr+(mobile?24:27),''+g[2],{bl:'top',sz:mobile?14:17,c:'muted'});});
+  hideFrom(100);var hc=C[3],hr=Math.max(5,fr*1.1),Hh=hr*3.2,hx=hc[0],hy=hc[1]-hc[2]-Hh*.75;her(hx,hy,hr,1,true);cap('Each figure: one woman in 100');
+  ACT=[{x:hx+Hh*.62,y:hy+Hh/2+Hh*.04,H:Hh*1.04,dir:-1,cycle:[2600,.8,'shush','stand'],S:{f:true,outfit:'gunyu',hat:'scarf',hair:'bun',cloth:'stranger',acc:2,skin:3,ex:'stern'}},
+    {x:hx-Hh*.6,y:hy+Hh/2+Hh*.06,H:Hh*1.1,dir:1,cycle:[2600,.8,'shush','stand'],S:{f:false,outfit:'daura',hat:'topi',hair:'short',cloth:'stranger',acc:4,skin:1,ex:'stern'}}];
+  note(hx-Hh*.9,hy-Hh*.62,'“chup”: keep quiet',{m:false,c:'ink',al:'left'});
+  YOU.on=false;if(ST.you){var yk={police:3,formal:8,close:25,none:60}[ST.you],P2=P[yk];YOU.on=true;YOU.x=P2.tx;YOU.y=P2.ty;YOU.r=fr;P2.ta=0;P2.info=null;}
+  over=function(){if(!YOU.on)return;drawOutline(YOU.x,YOU.y,YOU.r*1.15,pal.ink);tag('you',YOU.x+YOU.r*.9+6,YOU.y,pal.ink);};};
+var TR=[['Rape',[2532,2380,2387,2507,2253],5],['Attempted rape',[735,655,518,460,459],2],['Child sexual abuse',[281,314,343,363,355],1],['Abduction and rape',[67,72,59,54,53],1],['Murder after rape',[4,9,5,5,4],1],['Domestic violence',[14232,17000,16519,16416,17496],25]];
+var YRS=['2020–21','2021–22','2022–23','2023–24','2024–25'];
+SC.trend=function(){var t=TR[ST.tr],u=t[2],ns=t[1].map(function(v){return Math.round(v/u);}),mx=Math.max.apply(null,ns),best=null,fs=mobile?11:14;
+  for(var kk=1;kk<=60;kk++){var s=Math.min(B.w/(5*kk+16),(B.h-70)/Math.ceil(mx/kk));if(!best||s>best.s)best={k:kk,s:s};}
+  var k2=best.k,s2=Math.min(best.s,R*.06),tot=(5*k2+16)*s2,x=cx-tot/2,base=B.y+B.h-30,T=[];
+  ns.forEach(function(n,yi){for(var j=0;j<n;j++)T.push({x:x+(j%k2+.5)*s2,y:base-(Math.floor(j/k2)+.5)*s2,r:Math.max(1,s2*.42),a:.95,c:yi===4?'known':'stranger',info:YRS[yi]+': '+fmt(t[1][yi])+' '+t[0].toLowerCase()+' cases'+(u>1?'|Each slip: '+u+' cases':''),sh:'s'});
+    lbl(x+k2*s2/2,base+8,YRS[yi],{bl:'top',sz:fs,c:'muted'});lbl(x+k2*s2/2,base-Math.ceil(n/k2)*s2-6,fmt(t[1][yi]),{bl:'bottom',sz:mobile?12:15});x+=(k2+4)*s2;});
+  assign(T,'x');her(cx,cy,0,0);cap('Each slip: '+(u>1?u+' registered cases':'one registered case'));
+  var v=t[1],ch=(v[4]-v[0])/v[0]*100;document.getElementById('trOut').innerHTML='<strong>'+t[0]+':</strong> '+fmt(v[0])+' cases in 2020–21, '+fmt(v[4])+' in 2024–25, a change of '+(ch>0?'+':'')+ch.toFixed(0)+'%.'+(ST.tr===4?' Numbers this small swing a lot from year to year.':'');};
+var REG=[['Africa',22600,.53,.64,1,1,'wrap'],['Asia',17400,.77,.4,1,1,'asia'],['Americas',7700,.2,.5,.75,1.45,'amer'],['Europe',2100,.52,.25,1,1,'euro'],['Oceania',300,.88,.78,1,1,'oce']];
+var OUTF={wrap:['wrap','wrap','hijab','kurta','jeans'],asia:['sari','kurta','hijab','jeans','sari','shirtskirt'],amer:['jeans','pollera','dress','coat','jeans'],euro:['coat','jeans','dress','hijab','coat'],oce:['dress','jeans','dress']};
+SC.world=function(){var k=0;
+  if(ST.wmode==='map'){var tot=REG.reduce(function(s,r){return s+Math.round(r[1]/100);},0),s=Math.sqrt(.33*B.w*B.h/tot);
+    REG.forEach(function(rg){var n=Math.round(rg[1]/100),gx=B.x+B.w*rg[2],gy=B.y+B.h*rg[3],rad=Math.sqrt(n)*s*.56,ra=(!ST.wreg||ST.wreg===rg[0])?1:.13;
+      for(var j=0;j<n;j++){var q=sun(j,n,0,rad,0),o=OUTF[rg[6]][(P[k].v)%OUTF[rg[6]].length];set(k++,gx+q[0]*rg[4],gy+q[1]*rg[5],s*.5,ra,'known','A woman or girl killed by a partner or family member in '+rg[0]+'|Each figure: 100 of the '+fmt(rg[1]),0,'f','sad',o);}
+      lbl(gx,gy+rad*rg[5]+12,rg[0],{bl:'top',sz:mobile?12:15,a:ra<1?.35:1});lbl(gx,gy+rad*rg[5]+(mobile?28:31),fmt(rg[1]),{bl:'top',sz:mobile?11:13,c:'muted',a:ra<1?.35:1});});
+    hideFrom(k);cap('Each figure: 100 women and girls killed by a partner or family member, 2024');}
+  else{for(var side=0;side<2;side++){var close=side?11:60,gx=cx+(side?1:-1)*R*(mobile?.5:.55),gy=cy-R*.06,rad=R*.42,fr=Math.max(2.6,rad/11),keys=['jeans','sari','hijab','wrap','coat','kurta','dress','pollera'],mk=['shirt','daura','jacket','shirt','coat','shawlman'];
+      for(var j=0;j<100;j++){var q=sun(j,100,0,rad,0),inn=j<close;set(k++,gx+q[0],gy+q[1],fr,1,inn?'known':'stranger',(side?'A man or boy':'A woman or girl')+' killed by '+(inn?'a partner or family member':'someone else')+'|'+(inn?close:100-close)+' of 100',0,side?'m':'f',side?'n':'sad',side?mk[j%mk.length]:keys[j%keys.length]);}
+      lbl(gx,gy+rad+16,side?'Men and boys':'Women and girls',{bl:'top',sz:mobile?13:15});lbl(gx,gy+rad+(mobile?34:36),(side?11:60)+' of 100 by partner or family',{bl:'top',sz:mobile?11:13,c:'muted'});}
+    hideFrom(200);cap('Each figure: one of 100 people killed intentionally, 2024');}
+  her(cx,cy,0,0);};
+SC.clock=function(){hideFrom(0);cap('');center(Math.max(8,R*.06));over=function(){var el=(Date.now()-T0)/1000,per=86400/137,f=(el%per)/per,r=R*.55;
+  ctx.globalAlpha=.25;ctx.strokeStyle=pal.ink;ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,r,0,TAU);ctx.stroke();ctx.globalAlpha=1;ctx.strokeStyle=pal.known;ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+f*TAU);ctx.stroke();};};
+var FACEPOS=[];(function(){var rings=[[42,.72],[36,.57],[29,.42]],k=0;rings.forEach(function(rg){for(var j=0;j<rg[0];j++){var th=-Math.PI/2+(j+(rg[1]<.6?.5:0))*TAU/rg[0];FACEPOS.push([Math.cos(th)*rg[1],Math.sin(th)*rg[1]]);k++;}});})();
+SC.end=function(){for(var j=0;j<107;j++){var th=-Math.PI/2+j*TAU/107,rr=R*.9,lit=j<ST.lit;set(j,cx+Math.cos(th)*rr,cy+Math.sin(th)*rr,Math.max(3.6,R*.026),1,lit?'ember':'stranger',lit?'A lamp for one of the 107':'One of the 107 women',lit?1:0,'l');}
+  hideFrom(107);her(cx,cy,Math.max(10,R*.07),1,true);cap(ST.lit>=107?'':'107 unlit lamps');under=function(){guides(.06);};
+  over=function(t){drawFaces(t);};
+  if(!ST.litOn){var th2=-Math.PI*.3;note(cx+R*.56,B.y-4,'one for each of them',{bx:cx+Math.cos(th2)*R*.86,by:cy+Math.sin(th2)*R*.86,ax:cx+R*.6,ay:B.y+4,m:false});}};
+function guides(a){ctx.strokeStyle=pal.ink;ctx.lineWidth=1;RG.rings.forEach(function(g){ctx.globalAlpha=a;ctx.beginPath();ctx.arc(cx,cy,g.r1+RG.fig*1.4,0,TAU);ctx.stroke();});ctx.globalAlpha=1;}
+
+/* ---------- people ---------- */
+var SKINS=['#E3BFA6','#CB9D80','#AB7A5D','#8B5F47','#6A4535'],ACCS=['#7D2A33','#2F5D62','#B08A3A','#3B4373','#5F6B3A','#6E3B5C'],INK='#150E12',HAIRC='#1A1210';
+function joints(H,kid,f,pose,ph,t,v){if(pose==='kneel'){var khr=H*(kid?.088:.07),khy=-H*.3,sob=reduce?0:Math.sin(t/240)*H*.008,lean=.42,cs=Math.cos(lean),sn=Math.sin(lean);
+    function KU(x,y){var dy=y-khy;return[x*cs-dy*sn,khy+x*sn+dy*cs];}var ksy=khy-H*.32+sob,ksB=KU(-H*.085,ksy),ksF=KU(H*.085,ksy),kn=KU(0,ksy-H*.035),kh=KU(H*.03,ksy-H*.035-khr*1.2);
+    return{hr:khr,head:kh,neck:kn,sB:ksB,sF:ksF,hip:[0,khy],hipW:H*(f?.074:.06),lb:[-H*.03,khy,H*.07,-H*.025,-H*.16,-H*.01],lf:[H*.03,khy,H*.13,-H*.025,-H*.1,-H*.01],
+      aB:[ksB[0],ksB[1],ksB[0]+H*.02,ksB[1]+H*.12,kh[0]-H*.012,kh[1]+khr*.6],aF:[ksF[0],ksF[1],ksF[0]+H*.05,ksF[1]+H*.12,kh[0]+H*.03,kh[1]+khr*.7],lean:lean,L:H*.3};}var hr=H*(kid?.088:.07),headY=-H+hr*1.05,shY=-H*(kid?.735:.79),hipY=-H*(kid?.44:.47),shW=H*(f?.082:.098),hipW=H*(f?.074:.06),L1=H*(kid?.22:.245),L2=H*(kid?.22:.235),UA=H*.16,FA=H*.15;
+  var run=pose==='run',walk=pose==='walk',amp=run?.78:walk?.4:0,lean=run?.17:walk?.05:pose==='fear'?-.06:0,bnc=run?-Math.abs(Math.sin(ph))*H*.035:walk?-Math.abs(Math.sin(ph))*H*.01:0,br=(!run&&!walk)?Math.sin(t/900+v)*H*.004:0;
+  var hy=hipY+bnc;function leg(side,th,kb){var hx=side*hipW*.5,kx=hx+Math.sin(th)*L1,ky=hy+Math.cos(th)*L1,fa=th-kb;return[hx,hy,kx,ky,kx+Math.sin(fa)*L2,ky+Math.cos(fa)*L2];}
+  var kb=function(o){return run?.3+Math.max(0,1.15*Math.sin(ph+1.6+o)):walk?Math.max(0,.6*Math.sin(ph+1.8+o)):pose==='fear'?.12:0;};
+  var lb=leg(-1,-amp*Math.sin(ph),kb(Math.PI)),lf=leg(1,amp*Math.sin(ph),kb(0));
+  var cs=Math.cos(lean),sn=Math.sin(lean);function U(x,y){var dy=y-hy;return[x*cs-dy*sn,hy+x*sn+dy*cs];}
+  var sy=shY+bnc+br+(pose==='fear'?H*.015:0),sB=U(-shW,sy),sF=U(shW,sy),neck=U(0,sy-H*.035),head=U(pose==='bow'?H*.02:0,headY+bnc+br+(pose==='bow'?H*.025:0));
+  function arm(s,ang,eb){var e=[s[0]+Math.sin(ang+lean)*UA,s[1]+Math.cos(ang+lean)*UA],fa=ang+lean+eb;return[s[0],s[1],e[0],e[1],e[0]+Math.sin(fa)*FA,e[1]+Math.cos(fa)*FA];}
+  var aB,aF;
+  if(pose==='shush'){aB=arm(sB,.05,.1);aF=[sF[0],sF[1],sF[0]+H*.1,sF[1]+H*.13,head[0]+H*.035,head[1]+hr*.55];}
+  else if(pose==='fear'){aB=[sB[0],sB[1],sB[0]-H*.03,sB[1]+H*.13,head[0]-H*.025,head[1]+hr*.75];aF=[sF[0],sF[1],sF[0]+H*.03,sF[1]+H*.13,head[0]+H*.025,head[1]+hr*.8];}
+  else if(pose==='lamp'){aB=arm(sB,.06,.15);aF=[sF[0],sF[1],sF[0]+H*.07,sF[1]+H*.14,sF[0]+H*.15,sF[1]+H*.2];}
+  else if(pose==='cross'){aB=[sB[0],sB[1],sB[0]+H*.02,sB[1]+H*.15,sF[0]-H*.01,sB[1]+H*.13];aF=[sF[0],sF[1],sF[0]-H*.02,sF[1]+H*.15,sB[0]+H*.01,sF[1]+H*.13];}
+  else{var aa=amp*.9*Math.sin(ph),eb=run?1.45:walk?.35:.12;aB=arm(sB,aa+.04,eb);aF=arm(sF,-aa+.04,eb);}
+  return{hr:hr,head:head,neck:neck,sB:sB,sF:sF,hip:[0,hy],hipW:hipW,lb:lb,lf:lf,aB:aB,aF:aF,lean:lean,L:L1+L2};}
+function stroke(c,pts,w,col){c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(pts[0],pts[1]);for(var i=2;i<pts.length;i+=2)c.lineTo(pts[i],pts[i+1]);c.stroke();}
+function poly(c,pts,col,ol,olw){c.fillStyle=col;c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(var i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath();c.fill();if(ol){c.strokeStyle=ol;c.lineWidth=olw;c.stroke();}}
+function circ(c,x,y,r,col,ol,olw){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();if(ol){c.strokeStyle=ol;c.lineWidth=olw;c.stroke();}}
+/* a person standing at (x, yf) with feet on the ground, height H */
+function person(c,x,yf,H,S,t){var f=S.f,kid=!!S.kid,v=S.v||0,ex=S.ex||'n',J=joints(H,kid,f,S.pose,S.ph||0,t,v),ol=H>=26?INK:null,olw=Math.max(.7,H*.011);
+  var nd=pal.dark?.12:0,base=pal[S.cloth]||S.cloth||pal.stranger,cloth=mixH(mixH(base,ACCS[(v>>1)%ACCS.length],.18),v%3?'#ffffff':'#000000',.07+(v%5)*.025);
+  var cloth2=S.cloth2||mixH(shade(cloth,.35),'#2B3140',.35),acc=mixH(ACCS[(S.acc!=null?S.acc:(v>>2))%ACCS.length],pal.bg,nd),skin=mixH(SKINS[(S.skin!=null?S.skin:v)%SKINS.length],pal.bg,nd+.04),hairc=HAIRC,o=S.outfit||'';
+  c.save();c.globalAlpha=S.a==null?1:S.a;c.translate(x,yf);c.scale(((S.dir||1)<0?-1:1)*(S.wf==null?1:S.wf),1);c.lineCap='round';c.lineJoin='round';
+  if(H>=14){c.fillStyle='rgba(20,18,40,'+(pal.dark?.35:.18)+')';c.beginPath();c.ellipse(0,0,H*.13,H*.025,0,0,TAU);c.fill();}
+  var long=/sari|gunyu|hijab|wrap|pollera|abaya/.test(o),bare=kid&&/school|frock|shirtskirt/.test(o)||o==='shorts',lw=H*(kid?.068:.074),legc=long?skin:(bare?skin:(f&&o==='kurta'?mixH(cloth,'#ffffff',.25):cloth2));
+  function limb(L,col,w){if(ol)stroke(c,L,w+olw*2,ol);stroke(c,L,w,col);}
+  limb(J.aB,f||kid?skin:cloth,H*.05);limb(J.lb.slice(0,6),legc,lw);
+  var hy=J.hip[1],hw=J.hipW,sB=J.sB,sF=J.sF,top=Math.min(sB[1],sF[1]);
+  if(!f&&o!=='coat'){var tb=hy+H*(o==='daura'?.15:.02);poly(c,[[sB[0]-H*.015,sB[1]],[sF[0]+H*.015,sF[1]],[hw*1.35,tb],[-hw*1.35,tb]],cloth,ol,olw);
+    if(o==='daura')poly(c,[[sB[0],sB[1]],[sB[0]+H*.065,sB[1]],[H*.0,hy-H*.03],[-hw*1.1,hy-H*.02]],shade(cloth,.4),ol,olw*.6);
+    if(o==='jacket'){c.strokeStyle=shade(cloth,.5);c.lineWidth=olw;c.beginPath();c.moveTo(J.neck[0],J.neck[1]+H*.02);c.lineTo(0,tb);c.stroke();}
+    if(o==='shawlman')poly(c,[[sB[0]-H*.03,sB[1]-H*.01],[sF[0]+H*.03,sF[1]-H*.01],[sF[0]+H*.02,sF[1]+H*.12],[sB[0]-H*.02,sB[1]+H*.12]],acc,ol,olw);}
+  else{var waist=hy-H*.02,hemY=long?-H*.02:(o==='kurta'?hy+H*.2:(o==='coat'?hy+H*.21:hy+H*.17)),sway=(J.lf[4]+J.lb[4])*.12,hemW=long?(o==='pollera'?H*.17:H*.12):H*.11;
+    if(o!=='coat')poly(c,[[sB[0],sB[1]],[sF[0],sF[1]],[hw*1.15,waist],[-hw*1.15,waist]],o==='sari'?acc:(o==='school'?tint(cloth,.6):cloth),ol,olw);
+    var skirt=o==='school'?shade(cloth,.25):cloth;poly(c,[[-hw*1.15,o==='coat'?top:waist],[hw*1.15,o==='coat'?top:waist],[hemW+sway,hemY],[-hemW+sway,hemY]],skirt,ol,olw);
+    if(o==='sari'){c.strokeStyle=shade(cloth,.3);c.lineWidth=Math.max(.6,H*.008);c.beginPath();for(var q=-1;q<=1;q++){c.moveTo(q*H*.02,waist+H*.04);c.lineTo(q*H*.035+sway,hemY-H*.01);}c.stroke();
+      poly(c,[[hw*1.1,waist+H*.03],[sB[0]-H*.01,sB[1]],[sB[0]+H*.04,sB[1]-H*.01],[hw*1.4,waist]],tint(cloth,.12),ol,olw*.7);}
+    if(o==='gunyu'||o==='wrap')poly(c,[[-hw*1.25,waist-H*.01],[hw*1.25,waist-H*.01],[hw*1.25,waist+H*.035],[-hw*1.25,waist+H*.035]],acc);
+    if(o==='kurta'&&!S.her){poly(c,[[sB[0],sB[1]],[sB[0]+H*.04,sB[1]],[sB[0]+H*.01,hy+H*.05],[sB[0]-H*.03,hy+H*.05]],acc);poly(c,[[sF[0]-H*.04,sF[1]],[sF[0],sF[1]],[sF[0]+H*.03,hy+H*.05],[sF[0]-H*.01,hy+H*.05]],acc);}
+    if(o==='school')poly(c,[[-H*.01,top+H*.01],[H*.01,top+H*.01],[H*.014,top+H*.15],[-H*.014,top+H*.15]],acc);
+    if(o==='coat'){c.strokeStyle=shade(cloth,.45);c.lineWidth=olw;c.beginPath();c.moveTo(0,top+H*.02);c.lineTo(0,hemY);c.moveTo(-hw*1.2,hy-H*.03);c.lineTo(hw*1.2,hy-H*.03);c.stroke();}}
+  limb(J.lf.slice(0,6),legc,lw);
+  [J.lb,J.lf].forEach(function(L){c.fillStyle=INK;c.beginPath();c.ellipse(L[4]+H*.015,L[5],H*.03,H*.014,0,0,TAU);c.fill();});
+  limb(J.aF,f||kid||o==='shush'?skin:cloth,H*.05);
+  if(f||kid){circ(c,J.aF[4],J.aF[5],H*.022,skin);}
+  if(S.lampHand){diyo(J.aF[4]+H*.02,J.aF[5]-H*.005,H*.05,t,1.3,1,true);c.globalAlpha=S.a==null?1:S.a;}
+  var hx=J.head[0],hyH=J.head[1],hr=J.hr;
+  limb([J.neck[0],J.neck[1],hx,hyH+hr*.6],skin,H*.045);
+  var hat=S.hat,hair=S.hair||(f?['bun','braid','long','bun','short'][v%5]:'short');
+  if(hat==='hijab'){circ(c,hx,hyH+hr*.1,hr*1.38,acc,ol,olw);poly(c,[[hx-hr*1.25,hyH+hr*.4],[hx+hr*1.25,hyH+hr*.4],[hx+hr*1.6,hyH+hr*2.4],[hx-hr*1.6,hyH+hr*2.4]],acc,ol,olw);}
+  else if(hair==='long'&&f)poly(c,[[hx-hr*1.05,hyH-hr*.3],[hx+hr*1.05,hyH-hr*.3],[hx+hr*1.15,hyH+hr*2.3],[hx-hr*1.15,hyH+hr*2.3]],hairc);
+  if(hair==='braid'&&!hat){c.strokeStyle=hairc;c.lineWidth=Math.max(1.2,H*.032);var bs=reduce?0:Math.sin(t/1300+v)*H*.015;c.beginPath();c.moveTo(hx-hr*.7,hyH+hr*.2);c.quadraticCurveTo(hx-hr*1.5+bs,hyH+hr*2.6,hx-hr*1+bs,hyH+hr*4.6);c.stroke();if(kid)circ(c,hx-hr*1+bs,hyH+hr*4.7,H*.016,'#A3393B');}
+  circ(c,hx,hyH,hr,skin,ol,olw);
+  if(hat!=='hijab'){if(hat==='scarf'){c.strokeStyle=acc;c.lineWidth=Math.max(1.4,hr*.5);c.beginPath();c.arc(hx,hyH,hr*1.12,Math.PI*.95,Math.PI*2.05);c.stroke();poly(c,[[hx-hr*1.3,hyH],[hx-hr*1.0,hyH],[hx-hr*1.1,hyH+hr*2.6],[hx-hr*1.6,hyH+hr*2.4]],acc);}
+    else{c.fillStyle=hairc;c.beginPath();c.arc(hx,hyH,hr*1.06,Math.PI*1.02,Math.PI*1.98);c.fill();if(f&&hair!=='short'){c.fillRect(hx-hr*1.05,hyH-hr*.2,hr*.32,hr*(hair==='long'?1.6:.9));}
+      if(hair==='bun'&&f)circ(c,hx-hr*.95,hyH-hr*.3,hr*.5,hairc);}
+    if(hat==='topi')poly(c,[[hx-hr*1.02,hyH-hr*.45],[hx+hr*1.02,hyH-hr*.6],[hx+hr*.86,hyH-hr*1.6],[hx-hr*.9,hyH-hr*1.35]],acc,ol,olw);
+    if(hat==='gele'){circ(c,hx,hyH-hr*1.05,hr*1.05,acc,ol,olw);poly(c,[[hx-hr*1.25,hyH-hr*.7],[hx+hr*1.25,hyH-hr*.7],[hx+hr*1.05,hyH-hr*.2],[hx-hr*1.05,hyH-hr*.2]],acc);}
+    if(hat==='bowler'){poly(c,[[hx-hr*1.3,hyH-hr*.75],[hx+hr*1.3,hyH-hr*.75],[hx+hr*1.3,hyH-hr*.6],[hx-hr*1.3,hyH-hr*.6]],INK);circ(c,hx,hyH-hr*1.05,hr*.62,'#2A2224');}}
+  if(H>=30)face(c,hx,hyH,hr,ex,t,v,J.aF,S.pose);
+  if(S.pose==='shush'){c.strokeStyle=skin;c.lineWidth=Math.max(1,H*.014);c.beginPath();c.moveTo(J.aF[4],J.aF[5]);c.lineTo(J.aF[4]-H*.004,J.aF[5]-H*.045);c.stroke();}
+  c.restore();}
+function face(c,x,y,r,ex,t,v,aF,pose){var e=Math.max(.6,r*.13),ink=INK;c.fillStyle=ink;c.strokeStyle=ink;c.lineWidth=Math.max(.7,r*.1);
+  var blink=!reduce&&((t/1000+v*.37)%4.2)<.12,ey=y-r*.05,ex1=x+r*.38,ex2=x-r*.12;
+  if(ex==='cry'){c.beginPath();c.moveTo(ex1-r*.16,ey+r*.02);c.quadraticCurveTo(ex1,ey-r*.1,ex1+r*.16,ey+r*.02);c.moveTo(ex2-r*.16,ey+r*.02);c.quadraticCurveTo(ex2,ey-r*.1,ex2+r*.16,ey+r*.02);
+    c.moveTo(ex1-r*.18,ey-r*.26);c.lineTo(ex1+r*.16,ey-r*.38);c.moveTo(ex2+r*.18,ey-r*.26);c.lineTo(ex2-r*.16,ey-r*.38);c.stroke();var tp=reduce?.4:((t/900+v*.13)%1);c.fillStyle='#9FC5E8';
+    [ex1,ex2].forEach(function(xx,k){var ty=ey+r*(.25+((tp+k*.5)%1)*.9);c.beginPath();c.ellipse(xx,ty,r*.06,r*.1,0,0,TAU);c.fill();});c.fillStyle=ink;c.beginPath();c.ellipse(x+r*.14,y+r*.5,r*.14,r*.1,0,0,TAU);c.fill();return;}
+  if(ex==='calm'||blink){c.beginPath();c.arc(ex1,ey,r*.16,0,Math.PI);c.moveTo(ex2+r*.16,ey);c.arc(ex2,ey,r*.16,0,Math.PI);c.stroke();}
+  else if(ex==='glare'||ex==='stern'){c.beginPath();c.moveTo(ex1-r*.16,ey);c.lineTo(ex1+r*.16,ey-r*.02);c.moveTo(ex2-r*.16,ey-r*.02);c.lineTo(ex2+r*.16,ey);c.stroke();
+    c.beginPath();c.moveTo(ex1-r*.22,ey-r*.38);c.lineTo(ex1+r*.18,ey-r*.24);c.moveTo(ex2+r*.22,ey-r*.38);c.lineTo(ex2-r*.18,ey-r*.24);c.stroke();}
+  else{var wide=ex==='fear';if(wide){c.fillStyle='#F2EEE8';c.beginPath();c.arc(ex1,ey,r*.17,0,TAU);c.arc(ex2,ey,r*.17,0,TAU);c.fill();c.fillStyle=ink;c.beginPath();c.arc(ex1+r*.03,ey,r*.085,0,TAU);c.arc(ex2+r*.03,ey,r*.085,0,TAU);c.fill();}
+    else{c.beginPath();c.arc(ex1,ey+(ex==='sad'?r*.04:0),e,0,TAU);c.arc(ex2,ey+(ex==='sad'?r*.04:0),e,0,TAU);c.fill();}
+    if(ex==='fear'||ex==='sad'){c.beginPath();c.moveTo(ex1-r*.18,ey-r*.26);c.lineTo(ex1+r*.16,ey-r*.36);c.moveTo(ex2+r*.18,ey-r*.26);c.lineTo(ex2-r*.16,ey-r*.36);c.stroke();}}
+  if(pose==='fear'||pose==='shush')return;
+  c.beginPath();var my=y+r*.45,mx=x+r*.14;if(ex==='fear'){c.ellipse(mx,my,r*.11,r*.15,0,0,TAU);c.fill();}else if(ex==='sad'){c.arc(mx,my+r*.14,r*.17,Math.PI*1.15,Math.PI*1.85);c.stroke();}
+  else if(ex==='glare'||ex==='stern'){c.moveTo(mx-r*.18,my);c.lineTo(mx+r*.16,my-r*.04);c.stroke();}else if(ex==='smile'){c.arc(mx,my-r*.12,r*.2,Math.PI*.15,Math.PI*.85);c.stroke();}else if(ex==='calm'){c.arc(mx,my-r*.1,r*.15,Math.PI*.2,Math.PI*.8);c.stroke();}else{c.moveTo(mx-r*.14,my);c.lineTo(mx+r*.14,my);c.stroke();}}
+function diyo(x,y,r,t,ph,a,lit){ctx.globalAlpha=a;var clay=lit?pal.ember:pal.stranger;ctx.fillStyle=clay;ctx.beginPath();ctx.moveTo(x-r,y-r*.1);ctx.quadraticCurveTo(x,y+r*1.1,x+r,y-r*.1);ctx.lineTo(x+r*.8,y-r*.22);ctx.lineTo(x-r*.8,y-r*.22);ctx.closePath();ctx.fill();
+  ctx.fillStyle=tint(clay,.25);ctx.fillRect(x-r*.8,y-r*.26,r*1.6,r*.1);if(lit)flame(x,y-r*.2,r,t,ph);ctx.globalAlpha=1;}
+function flame(x,y,r,t,ph){var f=reduce?1:(1+.12*Math.sin(t/140+ph)+.08*Math.sin(t/57+ph*2)),top=y-r*1.75*f;glowAt(x,y-r*.8,r*5,.34);ctx.globalAlpha=1;ctx.fillStyle=pal.lamp;ctx.beginPath();ctx.moveTo(x,top);
+  ctx.quadraticCurveTo(x+r*.5,y-r*.55,x,y-r*.1);ctx.quadraticCurveTo(x-r*.5,y-r*.55,x,top);ctx.fill();ctx.fillStyle=tint(pal.lamp,.5);ctx.beginPath();ctx.moveTo(x,y-r*1.05*f);ctx.quadraticCurveTo(x+r*.2,y-r*.45,x,y-r*.22);ctx.quadraticCurveTo(x-r*.2,y-r*.45,x,y-r*1.05*f);ctx.fill();}
+function slip(x,y,h,v,c,a,wf){var w=h*.62,hh=h*.8,paper=pal.dark?'#D8D1C6':'#F4F0E9';ctx.save();ctx.globalAlpha=a;ctx.translate(x,y);ctx.rotate(((v%7)-3)*.05);ctx.scale(wf==null?1:wf,1);
+  ctx.fillStyle=c==='lamp'?mixH(paper,pal.lamp,.35):paper;ctx.fillRect(-w/2,-hh/2,w,hh);ctx.strokeStyle=rgba('#3A3036',.45);ctx.lineWidth=Math.max(.8,h*.015);ctx.beginPath();
+  for(var k=0;k<5;k++){var ly=-hh/2+hh*(.18+k*.15);ctx.moveTo(-w*.36,ly);ctx.lineTo(w*(.36-(k%2)*.14),ly);}ctx.stroke();
+  if(c==='known'){ctx.fillStyle=pal.known;ctx.fillRect(-w/2,-hh/2,w*.09,hh);}if(c==='lamp'){ctx.strokeStyle=pal.ember;ctx.lineWidth=Math.max(1,h*.03);ctx.beginPath();ctx.arc(w*.18,hh*.24,w*.18,0,TAU);ctx.stroke();}ctx.restore();}
+/* small crowd figures: tiny ones are simple shapes; mid-size ones are silhouettes with moving limbs */
+function icon(pa,x,y,r,sh,v,wf){wf=wf==null?1:wf;if(sh==='s'){pa.rect(x-r*.62*wf,y-r*.8,r*1.24*wf,r*1.6);return;}if(r<1.7){pa.moveTo(x+r*.75*wf,y);pa.ellipse(x,y,r*.75*wf,r*.75,0,0,TAU);return;}
+  var h=r*2,hr=h*.12,hy=y-h*.5+hr,top=hy+hr+h*.03;pa.moveTo(x+hr*wf,hy);pa.ellipse(x,hy,hr*wf,hr,0,0,TAU);
+  if(sh==='f'||sh==='g'){pa.moveTo(x+hr*1.6*wf,hy-hr*.1);pa.ellipse(x+hr*1.08*wf,hy-hr*.1,hr*.52*wf,hr*.52,0,0,TAU);var bot=y+h*.36,mid=top+(bot-top)*.42;pa.rect(x-h*.11*wf,top,h*.22*wf,mid-top);pa.rect(x-h*.22*wf,mid,h*.44*wf,bot-mid);pa.rect(x-h*.11*wf,bot,h*.07*wf,y+h*.5-bot);pa.rect(x+h*.04*wf,bot,h*.07*wf,y+h*.5-bot);}
+  else{if(sh==='m'&&v%5<3)pa.rect(x-hr*1.05*wf,hy-hr*1.6,hr*2.1*wf,hr*.8);var tw=h*.16,tb=y+h*.1;pa.rect(x-tw*wf,top,tw*2*wf,tb-top);pa.rect(x-tw*wf,tb,h*.12*wf,y+h*.5-tb);pa.rect(x+(tw-h*.12)*wf,tb,h*.12*wf,y+h*.5-tb);}}
+function silFast(lp,fp,x,yf,H,f,kid,mv,ph,sx){var hr=H*(kid?.088:.07),hy=yf-H*(kid?.44:.47),shy=yf-H*(kid?.735:.79),hw=H*(f?.074:.06),sw=H*(f?.082:.098),L1=H*(kid?.22:.245),L2=H*(kid?.22:.235),UA=H*.16,FA=H*.15,
+  amp=mv===2?.78:mv===1?.4:0,sn=Math.sin(ph),bn=mv===2?-Math.abs(sn)*H*.035:mv===1?-Math.abs(sn)*H*.01:0,ln=mv===2?H*.09:mv===1?H*.02:0,as=Math.abs(sx);hy+=bn;shy+=bn;
+  var kF=mv===2?.3+Math.max(0,1.15*Math.sin(ph+1.6)):mv===1?Math.max(0,.6*Math.sin(ph+1.8)):0,kB=mv===2?.3+Math.max(0,1.15*Math.sin(ph+4.74)):mv===1?Math.max(0,.6*Math.sin(ph+4.94)):0,t1=amp*sn,t2=-t1;
+  var kx=hw*.5+Math.sin(t1)*L1,ky=hy+Math.cos(t1)*L1;lp.moveTo(x+sx*hw*.5,hy);lp.lineTo(x+sx*kx,ky);lp.lineTo(x+sx*(kx+Math.sin(t1-kF)*L2),ky+Math.cos(t1-kF)*L2);
+  kx=-hw*.5+Math.sin(t2)*L1;ky=hy+Math.cos(t2)*L1;lp.moveTo(x-sx*hw*.5,hy);lp.lineTo(x+sx*kx,ky);lp.lineTo(x+sx*(kx+Math.sin(t2-kB)*L2),ky+Math.cos(t2-kB)*L2);
+  var aa=amp*.9*sn,eb=mv===2?1.45:mv===1?.35:.12,ax=ln+sw,an=-aa+.04,ex=ax+Math.sin(an)*UA,ey=shy+Math.cos(an)*UA;lp.moveTo(x+sx*ax,shy);lp.lineTo(x+sx*ex,ey);lp.lineTo(x+sx*(ex+Math.sin(an+eb)*FA),ey+Math.cos(an+eb)*FA);
+  ax=ln-sw;an=aa+.04;ex=ax+Math.sin(an)*UA;ey=shy+Math.cos(an)*UA;lp.moveTo(x+sx*ax,shy);lp.lineTo(x+sx*ex,ey);lp.lineTo(x+sx*(ex+Math.sin(an+eb)*FA),ey+Math.cos(an+eb)*FA);
+  fp.moveTo(x+sx*(ln-sw),shy);fp.lineTo(x+sx*(ln+sw),shy);fp.lineTo(x+sx*hw*1.2,hy);fp.lineTo(x-sx*hw*1.2,hy);fp.closePath();
+  if(f){var hem=hy+H*.22;fp.moveTo(x-sx*hw*1.2,hy-H*.02);fp.lineTo(x+sx*hw*1.2,hy-H*.02);fp.lineTo(x+sx*H*.12,hem);fp.lineTo(x-sx*H*.12,hem);fp.closePath();}
+  var hx=x+sx*ln*1.2,hyy=shy-H*.035-hr*.95;fp.moveTo(hx+hr*1.1*as,hyy);fp.ellipse(hx,hyy,Math.max(.3,hr*1.1*as),hr*1.1,0,0,TAU);}
+function sil(lp,fp,x,yf,H,f,kid,pose,ph,dir,v){var J=joints(H,kid,f,pose,ph,0,v);function L(a){lp.moveTo(x+dir*a[0],yf+a[1]);lp.lineTo(x+dir*a[2],yf+a[3]);lp.lineTo(x+dir*a[4],yf+a[5]);}
+  L(J.lb);L(J.lf);L(J.aB);L(J.aF);lp.moveTo(x+dir*J.neck[0],yf+J.neck[1]);lp.lineTo(x,yf+J.hip[1]);
+  var sB=J.sB,sF=J.sF,hy=J.hip[1],hw=J.hipW;fp.moveTo(x+dir*sB[0],yf+sB[1]);fp.lineTo(x+dir*sF[0],yf+sF[1]);fp.lineTo(x+dir*hw*1.2,yf+hy);fp.lineTo(x-dir*hw*1.2,yf+hy);fp.closePath();
+  if(f){var hem=hy+H*.22,sw=(J.lf[4]+J.lb[4])*.12*dir;fp.moveTo(x-hw*1.2,yf+hy-H*.02);fp.lineTo(x+hw*1.2,yf+hy-H*.02);fp.lineTo(x+H*.12+sw,yf+hem);fp.lineTo(x-H*.12+sw,yf+hem);fp.closePath();}
+  fp.moveTo(x+dir*J.head[0]+J.hr,yf+J.head[1]);fp.arc(x+dir*J.head[0],yf+J.head[1],J.hr*1.1,0,TAU);}
+
+/* her: the girl with a braid, a dupatta in the wind and a lamp; later a woman in a sari */
+function drawHer(t){if(scene==='hurt'){if(HURT.p<.97){HER.a=0;HER.px=HER.x;return;}HER.a=1;}if(HER.a<.02||HER.r<.5)return;var Hh=HER.r*3.2,dir=1,spd;
+  if(VIG&&VIG.street){var g=vig(),tx=cx-R*.18,ty=g.G-Hh/2;HER.tx=tx;HER.ty=ty;if(STREET.arriving){HER.x+=(tx-HER.x)*.045;HER.y+=(ty-HER.y)*.045;var dm=HER.x-HER.px,dv=HER.y-(HER.pyy==null?HER.y:HER.pyy);spd=Math.sqrt(dm*dm+dv*dv);if(dm<-.3)dir=-1;if(Math.abs(tx-HER.x)<1.5&&Math.abs(ty-HER.y)<1.5)STREET.arriving=false;}
+    else{HER.x=tx;HER.y=ty;spd=Math.abs(STREET.vel);if(STREET.vel<-.05)dir=-1;}HER.pyy=HER.y;HER.gp+=spd/(Hh*.16);}
+  else{var d=HER.x-HER.px;spd=Math.abs(d);if(d<-.3)dir=-1;HER.gp+=spd/(Hh*.18);}HER.px=HER.x;
+  var yf=HER.y+Hh/2,wed=!!WED[scene],sub=clamp(Math.round(STREET.f),0,4),pose=spd>Hh*.035?'run':spd>Hh*.004?'walk':'stand';
+  if(pose==='stand'){if(scene==='hurt')pose='kneel';else if(scene==='hero'||scene==='end')pose='lamp';else if(scene==='street'&&sub===4&&nearSt(4)>.7)pose=((t/4200)%1)<.45?'fear':'stand';else if(HEREX[scene]==='fear')pose=((t/5200)%1)<.35?'fear':'stand';}
+  HER.pose=pose;HER.dir=dir;var outfit=wed?'sari':(scene==='street'&&STREET.f<3.5?'school':'kurta'),ex=scene==='street'?['smile','n','smile','sad','sad'][sub]:(HEREX[scene]||'n');
+  glowAt(HER.x+Hh*.12*dir,yf-Hh*.5,Hh*1.4,(pose==='lamp'?.5:.25)*HER.a);
+  if(outfit==='kurta'&&pose!=='run'&&pose!=='kneel'){var f=reduce?0:Math.sin(t/650)*Hh*.04,f2=reduce?0:Math.sin(t/430+1)*Hh*.03,sx=HER.x,sy=yf-Hh*.79;ctx.globalAlpha=HER.a;ctx.fillStyle=mixH(pal.lamp,pal.girl,.4);ctx.beginPath();ctx.moveTo(sx-Hh*.06*dir,sy);
+    ctx.quadraticCurveTo(sx-Hh*.26*dir+f,sy+Hh*.1,sx-Hh*.32*dir+f2,sy+Hh*.4);ctx.lineTo(sx-Hh*.25*dir+f2,sy+Hh*.42);ctx.quadraticCurveTo(sx-Hh*.17*dir+f,sy+Hh*.15,sx-Hh*.02*dir,sy+Hh*.04);ctx.closePath();ctx.fill();}
+  person(ctx,HER.x,yf,Hh,{f:true,kid:!wed,v:7,outfit:outfit,hair:wed?'bun':'braid',cloth:pal.dark?pal.girl:'#5B6E8E',acc:0,skin:1,ex:ex,pose:pose,ph:HER.gp,dir:dir,a:HER.a,lampHand:pose==='lamp',her:true},t);
+  if(wed&&Hh>=26){ctx.fillStyle='#3F7D52';ctx.globalAlpha=HER.a;for(var b=0;b<7;b++){ctx.beginPath();ctx.arc(HER.x-Hh*.035+b*Hh*.012,yf-Hh*.775+Math.sin(b/6*Math.PI)*Hh*.02,Math.max(.6,Hh*.006),0,TAU);ctx.fill();}}
+  if(HER.lab)tag('Asha',HER.x+Hh*.3+6,yf-Hh*.82,pal.lamp,HER.a);}
+function drawActors(t){ACT.forEach(function(A){var x=A.x,pose=A.pose||'stand',dir=A.dir||1,ph=0,a=1;
+    if(A.walk){var w=A.walk,f=((t/w.dur)+w.off)%1;x=w.x0+(w.x1-w.x0)*f;dir=w.x1>w.x0?1:-1;pose=w.run?'run':'walk';ph=Math.abs(x-w.x0)/(A.H*.2);a=Math.min(1,f*10,(1-f)*10);}
+    if(A.cycle)pose=((t/A.cycle[0])%1)<A.cycle[1]?A.cycle[2]:A.cycle[3];
+    var S=A.S;A.cx=x;person(ctx,x,A.y,A.H,{f:S.f,kid:!!S.kid,v:S.v||3,outfit:S.outfit,hat:S.hat,hair:S.hair,cloth:S.cloth,acc:S.acc,skin:S.skin,ex:S.ex,pose:pose,ph:ph,dir:dir,a:a},t);});
+  BUBS.forEach(function(b){var p=((t+b.start)%b.period)/b.dur;if(p>=1)return;var a=Math.min(1,p*6,(1-p)*6),ax,ay;
+    if(b.who==='her'){var Hh=HER.r*3.2;ax=HER.x;ay=HER.y-Hh*.42;}else{var A=ACT[b.who];if(!A||A.cx==null)return;ax=A.cx;ay=A.y-A.H*1.02;}
+    bubble(ax+b.dx,ay+b.dy-(b.rise?p*14:0),b.txt,a,ax,ay);});}
+function drawOutline(x,y,r,col){var h=r*2,hr=h*.12,hy=y-h*.5+hr,top=hy+hr+h*.03;ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.globalAlpha=1;ctx.beginPath();ctx.arc(x,hy,hr,0,TAU);
+  ctx.moveTo(x-h*.16,top);ctx.lineTo(x+h*.16,top);ctx.lineTo(x+h*.16,y+h*.1);ctx.lineTo(x+h*.04,y+h*.1);ctx.lineTo(x+h*.04,y+h*.5);ctx.lineTo(x-h*.04,y+h*.5);ctx.lineTo(x-h*.04,y+h*.1);ctx.lineTo(x-h*.16,y+h*.1);ctx.closePath();ctx.stroke();}
+/* the faces that appear as each lamp is lit */
+function drawFaces(t){var now=performance.now(),fr=R*.04;for(var j=0;j<ST.lit;j++){var born=ST.litT[j]||0,p=clamp((now-born)/1100,0,1),e=1-Math.pow(1-p,3),pos=FACEPOS[j];if(!pos)continue;
+  var th=-Math.PI/2+j*TAU/107,lx=cx+Math.cos(th)*R*.9,ly=cy+Math.sin(th)*R*.9,fx=cx+pos[0]*R,fy=cy+pos[1]*R,x=lx+(fx-lx)*e,y=ly+(fy-ly)*e,s=fr*(.5+.5*e)*(1+.35*Math.sin(p*Math.PI));
+  glowAt(x,y+s*.6,s*(3.2-1.4*e),.55*(1.2-.5*e));var v=(j*37)%997,skin=mixH(SKINS[v%SKINS.length],pal.lamp,.18);ctx.globalAlpha=.25+.75*e;
+  var hair=['bun','braid','long','scarf','short'][v%5];if(hair==='long'){ctx.fillStyle=HAIRC;ctx.fillRect(x-s*1.05,y-s*.3,s*2.1,s*2.2);}if(hair==='scarf')circ(ctx,x,y+s*.1,s*1.35,mixH(ACCS[v%ACCS.length],pal.bg,.2));
+  circ(ctx,x,y,s,skin);var g=ctx.createLinearGradient(0,y+s,0,y-s);g.addColorStop(0,rgba(pal.lamp,.45));g.addColorStop(1,rgba(pal.lamp,0));ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,s,0,TAU);ctx.fill();
+  if(hair!=='scarf'){ctx.fillStyle=HAIRC;ctx.beginPath();ctx.arc(x,y,s*1.06,Math.PI*1.02,Math.PI*1.98);ctx.fill();if(hair==='bun')circ(ctx,x,y-s*1.05,s*.45,HAIRC);}
+  face(ctx,x-s*.12,y,s,'calm',t,v,null,'');}ctx.globalAlpha=1;}
+function tag(t,x,y,col,a){ctx.font='600 '+(mobile?19:23)+'px '+HAND;ctx.textAlign='left';ctx.textBaseline='middle';var w=ctx.measureText(t).width;
+  ctx.globalAlpha=.45*(a==null?1:a);ctx.fillStyle=pal.bg;ctx.fillRect(x-4,y-12,w+8,24);ctx.globalAlpha=a==null?1:a;ctx.fillStyle=col;ctx.fillText(t,x,y);ctx.globalAlpha=1;}
+function drawNotes(now){notes.forEach(function(n){var p=clamp((now-n.born-200)/1100,0,1),e=1-Math.pow(1-p,3),col=pal[n.c]||pal.ink;ctx.font='600 '+(mobile?18:22)+'px '+HAND;ctx.textAlign=n.al;ctx.textBaseline='alphabetic';
+  var w=ctx.measureText(n.t).width,tx=n.al==='left'?n.x:n.x-w/2;ctx.globalAlpha=.65*e;ctx.fillStyle=pal.bg;ctx.fillRect(tx-5,n.y-20,w+10,27);
+  ctx.save();ctx.beginPath();ctx.rect(tx-6,n.y-24,(w+12)*e,32);ctx.clip();ctx.globalAlpha=.95;ctx.fillStyle=col;ctx.fillText(n.t,n.x,n.y);ctx.restore();
+  if(n.bx==null||e<.05)return;var ax=n.ax,ay=n.ay,bx=n.bx,by=n.by,mx=(ax+bx)/2,my=(ay+by)/2,dx=bx-ax,dy=by-ay,qx=mx-dy*n.bend,qy=my+dx*n.bend;
+  ctx.strokeStyle=col;ctx.lineWidth=1.6;ctx.lineCap='round';ctx.globalAlpha=.95;ctx.beginPath();ctx.moveTo(ax,ay);for(var k=1;k<=24;k++){var s=k/24*e;ctx.lineTo((1-s)*(1-s)*ax+2*(1-s)*s*qx+s*s*bx,(1-s)*(1-s)*ay+2*(1-s)*s*qy+s*s*by);}ctx.stroke();
+  if(e>.97){var ang=Math.atan2(by-qy,bx-qx),hl=9;ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx-hl*Math.cos(ang-.45),by-hl*Math.sin(ang-.45));ctx.moveTo(bx,by);ctx.lineTo(bx-hl*Math.cos(ang+.45),by-hl*Math.sin(ang+.45));ctx.stroke();}ctx.globalAlpha=1;});}
+
+/* ---------- hover: people near the pointer grow, the rest make room ---------- */
+var FISH={on:false,s:0,x:0,y:0,tx:0,ty:0,until:0},lastM=4,lastMini=0;
+function fish(x,y,M,FR){var fx=x-FISH.x,fy=y-FISH.y,fd=Math.sqrt(fx*fx+fy*fy);if(fd>=FR||fd<.01)return[x,y];var dist=(M-.25)/.75,k0=Math.exp(dist);k0=k0/(k0-1)*FR;var kf=k0*(1-Math.exp(-fd*dist/FR))/fd*.75+.25;kf=1+(kf-1)*FISH.s;return[FISH.x+fx*kf,FISH.y+fy*kf];}
+var grid={},CELL=14;
+function buildGrid(){grid={};for(var i=0;i<N;i++){var p=P[i];if(p.ta<.15||!p.info)continue;var key=Math.floor(p.tx/CELL)+','+Math.floor(p.ty/CELL);(grid[key]||(grid[key]=[])).push(i);}}
+function nearest(x,y){if(YOU.on&&Math.hypot(x-YOU.x,y-YOU.y)<Math.max(14,YOU.r*1.6))return -3;if(HER.ta>.5&&HER.tr>.5&&Math.hypot(x-HER.tx,y-HER.ty)<Math.max(16,HER.tr*1.8))return -2;
+  var gx=Math.floor(x/CELL),gy=Math.floor(y/CELL),best=-1,bd=1e9;for(var a=-1;a<=1;a++)for(var b=-1;b<=1;b++){var l=grid[(gx+a)+','+(gy+b)];if(!l)continue;
+  l.forEach(function(i){var p=P[i],d=(p.tx-x)*(p.tx-x)+(p.ty-y)*(p.ty-y);if(d<bd){bd=d;best=i;}});}var lim=Math.max(10,(best>=0?P[best].tr*2:0));return bd<=lim*lim?best:-1;}
+
+function setScene(name,snap){CROWD.valid=false;CROWD.settled=0;scene=name;labels=[];notes=[];under=null;over=null;YOU.on=false;ACT=[];VIG=null;BUBS=[];
+  (SC[name]||SC.hero)();envTargets();
+  for(var i=0;i<N;i++){var p=P[i];if(snap||reduce||(p.a<.04&&p.ta>0)){p.x=p.tx;p.y=p.ty;p.r=p.tr;if(!snap&&!reduce&&name==='cloud'){var sd=p.v%4;p.x=sd===0?-30:sd===1?W+30:p.tx;p.y=sd===2?-30:sd===3?H+30:p.ty;}p.px=p.x;p.py=p.y;}if(snap||reduce){p.a=p.ta;p.g=p.tg;}}
+  if(snap||reduce||HER.a<.04){HER.x=HER.tx;HER.y=HER.ty;HER.r=HER.tr;HER.px=HER.x;if(snap||reduce)HER.a=HER.ta;}
+  if(snap||reduce){['mood','rain','stars','fog','win','vil','warm','birds','fly','red','day','sunset'].forEach(function(k){ENV[k]=ENV[k+'T'];});if(snap)ENV.night=ENV.nightT;}
+  buildGrid();hideTip();snd();}
+
+/* ---------- render ---------- */
+var T0=Date.now(),last=0,lastCss=0;envTargets();ENV.night=ENV.nightT;computePal();applyCSS();
+var lastMovers=0,CROWD={cv:document.createElement('canvas'),valid:false,key:'',settled:0},cssKey='';
+function drawBatches(c,groups,sils){for(var k3 in groups){var g3=groups[k3];c.globalAlpha=g3.a;c.fillStyle=pal[g3.c]||pal.muted;c.fill(g3.pa);}c.lineCap='round';c.lineJoin='round';for(var k4 in sils){var s4=sils[k4],col=pal[s4.c]||pal.muted;c.globalAlpha=s4.a;c.strokeStyle=col;c.lineWidth=s4.lw;c.stroke(s4.l);c.fillStyle=col;c.fill(s4.f);}c.globalAlpha=1;}
+function frame(t){var nowMs=performance.now(),movers=0,heavyMove=lastMovers>900,dt=last?Math.min(64,t-last):16.7;last=t;if(!/itc-test/.test(location.search)&&!document.hidden){slow=dt>34?slow+1:Math.max(0,slow-1);if(slow>90&&QUALITY>0){QUALITY--;slow=0;}}
+  var k=reduce?1:1-Math.pow(.95,dt/16.7),ke=reduce?1:1-Math.pow(.975,dt/16.7),kn=reduce?1:1-Math.pow(.982,dt/16.7);
+  ['mood','rain','stars','fog','win','vil','warm','birds','fly','red','day','sunset'].forEach(function(n){ENV[n]+=(ENV[n+'T']-ENV[n])*ke;});ENV.night+=(ENV.nightT-ENV.night)*kn;computePal();var ck2=Math.round(ENV.mood*30)+'|'+Math.round(ENV.night*12)+'|'+Math.round(ENV.red*10)+'|'+Math.round(ENV.warm*8)+'|'+Math.round(ENV.day*8)+'|'+Math.round(ENV.sunset*8);if(ck2!==cssKey&&t-lastCss>90){cssKey=ck2;lastCss=t;applyCSS();}
+  if(textmode){requestAnimationFrame(frame);return;}
+  if(scene==='street'){STREET.fT=streetTarget();var nf=STREET.f+(STREET.fT-STREET.f)*(reduce?1:1-Math.pow(.93,dt/16.7)),nc=nf*R*3.4;STREET.vel=nc-STREET.cam;STREET.cam=nc;STREET.f=nf;envTargets();}else STREET.vel=0;
+  if(FX.cut){FX.cut=false;envTargets();['mood','rain','stars','fog','win','vil','warm','birds','fly','red','day','sunset'].forEach(function(k){ENV[k]=ENV[k+'T'];});ENV.night=ENV.nightT;computePal();applyCSS();FX.a=1;}
+  if(scene==='hurt')HURT.p=clamp((scrollY+innerHeight*.5-HURT.top)/Math.max(1,HURT.h-innerHeight*.6),0,1);
+  drawSky(t,dt);drawFX(t);
+  if(!(VIG&&VIG.street&&STREET.arriving)){HER.x+=(HER.tx-HER.x)*k*.8;HER.y+=(HER.ty-HER.y)*k*.8;}HER.r+=(HER.tr-HER.r)*k;HER.a+=(HER.ta-HER.a)*k;
+  FISH.s+=((FISH.on?1:0)-FISH.s)*(reduce?1:.16);if(FISH.until&&performance.now()>FISH.until){FISH.on=false;FISH.until=0;}FISH.x+=(FISH.tx-FISH.x)*(reduce?1:.3);FISH.y+=(FISH.ty-FISH.y)*(reduce?1:.3);
+  var FR=mobile?115:155,fOn=FISH.s>.01;
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,H);if(under)under(t);
+  var groups={},sils={},glows=[],singles=[],big=[],useC=CROWD.valid&&!fOn&&CROWD.key===cssKey+'|'+W+'|'+H,active=0;if(CROWD.valid&&!useC)CROWD.valid=false;
+  for(var i=0;i<N;i++){var p=P[i],kk=reduce?1:1-Math.pow(1-k,p.sp);p.x+=(p.tx-p.x)*kk;p.y+=(p.ty-p.y)*kk;p.r+=(p.tr-p.r)*kk;p.a+=(p.ta-p.a)*k;p.g+=(p.tg-p.g)*k;
+    if(p.a<.01){p.px=p.x;p.py=p.y;continue;}
+    var shp=p.sh,wf=1;if(p.mt){var mm=(nowMs-p.mt)/650;if(mm<0)shp=p.psh;else if(mm<1){wf=Math.max(.04,Math.abs(Math.cos(mm*Math.PI)));if(mm<.5)shp=p.psh;}else p.mt=0;}p.dsh=shp;p.wf=wf;
+    var dx=p.x-p.px,dy=p.y-p.py,dd=Math.sqrt(dx*dx+dy*dy);p.px=p.x;p.py=p.y;var Hh=p.r*2;p.gp+=dd/(Hh*.2+.5);p.mv=dd>Hh*.05?2:dd>Hh*.008?1:0;
+    if(Math.abs(dx)>.15)p.dir=dx>0?1:-1;else if(p.fd&&p.mv===0)p.dir=p.x<cx?1:-1;
+    var X=p.x,Y=p.y,z=1;
+    if(fOn&&p.sh!=='l'){var fx=X-FISH.x,fy=Y-FISH.y,fd=Math.sqrt(fx*fx+fy*fy);if(fd<FR){var M=clamp(66/Math.max(2,Hh),1.5,13);lastM=M;var dist=(M-.25)/.75,k0=Math.exp(dist);k0=k0/(k0-1)*FR;var k1=dist/FR,kf=fd>.01?k0*(1-Math.exp(-fd*k1))/fd*.75+.25:M;
+      kf=1+(kf-1)*FISH.s;X=FISH.x+fx*kf;Y=FISH.y+fy*kf;z=kf;}}
+    if(p.g>.05&&p.sh!=='l')glows.push([X,Y,p.r*z,p]);
+    if(z>1.05&&p.sh!=='l'){big.push([z,X,Y,p]);continue;}
+    if(shp==='l'||(shp!=='s'&&Hh>=22)||(shp==='s'&&Hh>=14)){singles.push([X,Y,p]);continue;}
+    if(p.mv>0)movers++;if(p.mv>0||p.mt||Math.abs(p.ta-p.a)>.01||Math.abs(p.tr-p.r)>.03||Math.abs(p.tg-p.g)>.02)active++;if(useC)continue;
+    if(shp!=='s'&&Hh>=7&&!(heavyMove&&p.mv>0)){var lw=Math.max(.8,Math.round(Hh*.1*2)/2),key2=p.c+'|'+Math.round(p.a*10)+'|'+lw,sg=sils[key2];if(!sg)sg=sils[key2]={c:p.c,a:Math.round(p.a*10)/10,lw:lw,l:new Path2D(),f:new Path2D()};
+      silFast(sg.l,sg.f,X,Y+Hh/2,Hh,shp==='f'||shp==='g',shp==='g'||shp==='b',p.mv,p.gp,p.dir*wf);continue;}
+    var key=p.c+'|'+Math.round(p.a*12),gp=groups[key];if(!gp){gp=groups[key]={c:p.c,a:Math.round(p.a*12)/12,pa:new Path2D()};}
+    var bob=(reduce||QUALITY<2)?0:Math.sin(t/1250+p.ph)*Math.min(.7,p.r*.14);icon(gp.pa,X,Y+bob,p.r,shp,p.v,wf);}
+  glows.forEach(function(g){var f=reduce?1:(1+.1*Math.sin(t/160+g[3].ph));glowAt(g[0],g[1],g[2]*4.6*f,.38*Math.min(1,g[3].g)*g[3].a);});
+  if(useC){if(active>0){CROWD.valid=false;CROWD.settled=0;}ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.drawImage(CROWD.cv,0,0);ctx.setTransform(DPR,0,0,DPR,0,0);}
+  else{drawBatches(ctx,groups,sils);if(active===0&&!fOn){if(++CROWD.settled>6){var cc=CROWD.cv;if(cc.width!==cv.width||cc.height!==cv.height){cc.width=cv.width;cc.height=cv.height;}var c2=cc.getContext('2d');c2.setTransform(1,0,0,1,0,0);c2.clearRect(0,0,cc.width,cc.height);c2.setTransform(DPR,0,0,DPR,0,0);drawBatches(c2,groups,sils);CROWD.valid=true;CROWD.key=cssKey+'|'+W+'|'+H;}}else CROWD.settled=0;}
+  singles.forEach(function(s){drawOne(s[0],s[1],s[2],1,t);});
+  big.sort(function(a,b){return a[0]-b[0];}).forEach(function(b){drawOne(b[1],b[2],b[3],b[0],t);});
+  ctx.globalAlpha=1;
+  lastMovers=movers;labels.forEach(function(l){var lx=l.x,ly=l.y;if(fOn){var q=fish(lx,ly,lastM,FR);lx=q[0];ly=q[1];}ctx.font=(l.it?'italic ':'')+'400 '+l.sz+'px Newsreader, Georgia, serif';ctx.textAlign=l.al;ctx.textBaseline=l.bl;ctx.globalAlpha=l.a;ctx.save();ctx.translate(lx,ly);if(l.rot)ctx.rotate(l.rot);ctx.lineJoin='round';ctx.lineWidth=3.5;ctx.strokeStyle=rgba(pal.bg,.85);ctx.strokeText(l.t,0,0);ctx.fillStyle=pal[l.c];ctx.fillText(l.t,0,0);ctx.restore();});
+  ctx.globalAlpha=1;if(minisDirty&&(t-lastMini>320)){lastMini=t;minisDirty=false;drawMinis();}drawNotes(performance.now());if(over)over(t);drawActors(t);drawHer(t);
+  requestAnimationFrame(frame);}
+function drawOne(X,Y,p,z,t){var Hh=p.r*2*z,sh=p.dsh||p.sh,wf=p.wf==null?1:p.wf;
+  if(sh==='s'){slip(X,Y,Hh,p.v,p.c,p.a,wf);return;}if(sh==='l'){diyo(X,Y,p.r,t,p.ph,p.a,p.g>.05);return;}
+  if(Hh<7){var pa=new Path2D();icon(pa,X,Y,p.r*z,sh,p.v,wf);ctx.globalAlpha=p.a;ctx.fillStyle=pal[p.c]||pal.muted;ctx.fill(pa);return;}
+  var f=sh==='f'||sh==='g',kid=sh==='g'||sh==='b',o=p.o||(f?(kid?['school','frock','kurta'][p.v%3]:['sari','kurta','gunyu','kurta','sari'][p.v%5]):(kid?'shirt':['daura','shirt','jacket','shawlman','daura'][p.v%5]));
+  var hat=o==='hijab'?'hijab':o==='wrap'?(p.v%2?'gele':'scarf'):o==='pollera'?'bowler':o==='gunyu'?'scarf':(!f&&!kid&&/daura|jacket|shawlman/.test(o)&&p.v%3)?'topi':null;
+  person(ctx,X,Y+Hh/2,Hh,{f:f,kid:kid,v:p.v,outfit:o,hat:hat,cloth:p.c,ex:p.ex,pose:p.mv===2?'run':p.mv===1?'walk':(p.ex==='glare'&&p.v%4===0?'cross':(p.ex==='fear'&&p.v%3===0?'fear':'stand')),ph:p.gp,dir:p.dir,wf:wf,a:Math.min(1,p.a+(z>1.05?.1:0))},t);
+  if(p.g>.05&&p.c==='lamp'){glowAt(X,Y,Hh*.9,.3*p.g);}}
+
+/* ---------- tooltip + hover ---------- */
+var tipTimer=null;
+function showTipText(txt,px,py){var parts=txt.split('|');tip.innerHTML=parts[0]+(parts[1]?'<small>'+parts[1]+'</small>':'');
+  var tw=tip.offsetWidth,th=tip.offsetHeight,off=mobile?40:60,x=px+off,y=py-th-off*.6;if(x+tw>W-8)x=px-off-tw;if(x<4)x=4;if(y<8)y=py+off*.6;if(y+th>H-4)y=H-th-4;
+  tip.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';tip.classList.add('on');}
+function showTip(i,px,py){showTipText(i===-3?'You|Where your answer puts you':i===-2?(VIG?'Asha|15 years old':'Asha|The most common answer at every step'):P[i].info,px,py);}
+function hideTip(){tip.classList.remove('on');}
+function ptr(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];}
+cv.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var q=ptr(e),i=nearest(q[0],q[1]);cv.style.cursor=i!==-1?'pointer':'default';
+  if(i!==-1){if(!FISH.on){FISH.x=q[0];FISH.y=q[1];}FISH.on=true;FISH.until=0;FISH.tx=q[0];FISH.ty=q[1];showTip(i,q[0],q[1]);}else{FISH.on=false;hideTip();}});
+cv.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hideTip();FISH.on=false;}});
+cv.addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;var q=ptr(e),i=nearest(q[0],q[1]);clearTimeout(tipTimer);if(i===-1){hideTip();FISH.on=false;return;}
+  FISH.on=true;FISH.x=FISH.tx=q[0];FISH.y=FISH.ty=q[1];FISH.until=performance.now()+3400;showTip(i,q[0],q[1]);tipTimer=setTimeout(hideTip,3400);});
+
+/* ---------- controls ---------- */
+function press(sel,btn){document.querySelectorAll(sel+' button').forEach(function(x){x.setAttribute('aria-pressed',x===btn?'true':'false');});}
+function chipGroup(sel,fn){document.querySelectorAll(sel+' button').forEach(function(b){b.addEventListener('click',function(){press(sel,b);fn(b);});});}
+function rerender(name){if(scene===name)setScene(name);}
+var guess=document.getElementById('guess'),reveal=document.getElementById('reveal'),live=document.getElementById('guessLive');
+function guessText(){var g=ST.g,sN=Math.round(g/100*3512);
+  if(!ST.rev){live.innerHTML='Your guess: <strong>'+g+'%</strong>, or '+fmt(sN)+' strangers and '+fmt(3512-sN)+' people she knew. Press “Show me” when you’re sure.';reveal.disabled=false;reveal.textContent='Show me';}
+  else{var diff=sN-281;live.innerHTML='The real share was <strong>8%</strong>: 280 strangers. '+(diff>0?'You imagined '+fmt(sN)+'. '+fmt(diff)+' of them were people she knew, and they just walked into her circle.':'You were close. Almost everyone was someone she knew.');reveal.disabled=true;reveal.textContent='Revealed';}}
+var gTimer=null;guess.addEventListener('input',function(){ST.g=+guess.value;ST.rev=false;document.getElementById('guessVal').textContent=ST.g+'%';guessText();clearTimeout(gTimer);gTimer=setTimeout(function(){rerender('cloud');},60);});
+reveal.addEventListener('click',function(){ST.rev=true;guessText();rerender('cloud');});
+chipGroup('#quiz',function(b){ST.quiz=b.dataset.k;var right=b.dataset.k==='fa';
+  document.getElementById('quizOut').innerHTML=(right?'Yes. ':'Not quite. ')+'<strong>Fathers and stepfathers: 127.</strong> More than uncles (57) and husbands (48) combined. They’re lit in the inner ring.';rerender('family');});
+chipGroup('#ageMode',function(b){ST.ageMode=b.dataset.m;rerender('ages');});
+var ageIn=document.getElementById('ageIn'),ageDefault=document.getElementById('ageOut').innerHTML;
+ageIn.addEventListener('input',function(){var raw=ageIn.value.trim(),v=raw===''?NaN:Math.floor(Number(raw)),o=document.getElementById('ageOut');
+  if(isNaN(v)||v<0){ST.ageSel=-1;o.innerHTML=isNaN(v)?ageDefault:'Type an age from 0 up.';}
+  else{ST.ageSel=AGES.findIndex(function(a){return v>=a.a&&(v<=a.b||a.a===60);});var a=AGES[ST.ageSel],n=a.g+a.m,d=n/365;
+    o.innerHTML='<strong>Aged '+a.l+':</strong> '+fmt(n)+' registered victims in one year'+(a.m?' ('+fmt(a.g)+' girls, '+a.m+' boys)':'')+'. '+(d>=1?'About '+d.toFixed(1)+' every day.':'About one every '+Math.round(365/n)+' days.')+' Per year of age: '+(n/(a.b-a.a+1)).toFixed(1)+'.'+(ST.ageSel===2?' This is her band, the peak per year of age.':'');}
+  rerender('ages');});
+chipGroup('#femChips',function(b){ST.fem=b.dataset.m;rerender('femicide');});
+document.getElementById('femOut').textContent=FEMTXT.who;
+document.querySelectorAll('details.name[data-i]').forEach(function(d){d.addEventListener('toggle',function(){var i=+d.dataset.i;if(d.open)ST.focus=i;else if(ST.focus===i)ST.focus=-1;rerender('femicide');});});
+document.getElementById('dvBtn').addEventListener('click',function(){ST.dvNoSp=!ST.dvNoSp;this.setAttribute('aria-pressed',ST.dvNoSp?'true':'false');this.textContent=ST.dvNoSp?'Bring spouses back':'Leave out spouses';rerender('dv');});
+var YOUTXT={none:'You’d be among the 58 who told no one, alongside her.',close:'You’d be among the 33 who told family, friends or neighbours. That help is real, but it never reaches any record.',
+  formal:'You’d be among the 2 who sought formal help outside the police.',police:'You’d be among the 7 who went to the police. Only answers like yours become numbers like the ones in this story.'};
+chipGroup('#youQ',function(b){ST.you=b.dataset.k;document.getElementById('youOut').textContent=YOUTXT[ST.you];rerender('silence');});
+chipGroup('#cq',function(b){var v=+b.dataset.v;document.getElementById('cqOut').innerHTML=v===14?'Yes, fewer than 20. Keep scrolling.':'Far fewer. Keep scrolling.';});
+var trBox=document.getElementById('trChips');TR.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t[0];b.setAttribute('aria-pressed',i===0?'true':'false');b.dataset.i=i;trBox.appendChild(b);});
+chipGroup('#trChips',function(b){ST.tr=+b.dataset.i;rerender('trend');});
+chipGroup('#wView',function(b){ST.wmode=b.dataset.m;rerender('world');});
+var WR=[['Africa','About 22,600 women and girls in 2024, the most of any region, and the highest rate: 3 per 100,000.'],['Americas','About 7,700, a rate of 1.5 per 100,000. 69% were killed by a partner.'],['Oceania','About 300, a rate of 1.4 per 100,000.'],
+  ['Asia','About 17,400, a rate of 0.7 per 100,000. As in Africa, family members rather than partners are the main killers.'],['Europe','About 2,100, the lowest rate: 0.5 per 100,000. 64% were killed by a partner.']];
+var wBox=document.getElementById('wChips');WR.forEach(function(w,i){var b=document.createElement('button');b.type='button';b.textContent=w[0];b.setAttribute('aria-pressed','false');b.dataset.i=i;wBox.appendChild(b);});
+chipGroup('#wChips',function(b){var w=WR[+b.dataset.i];document.getElementById('wOut').innerHTML='<strong>'+w[0]+':</strong> '+w[1];ST.wreg=ST.wreg===w[0]?null:w[0];if(!ST.wreg)b.setAttribute('aria-pressed','false');
+  if(ST.wmode!=='map'){ST.wmode='map';press('#wView',document.querySelector('#wView button[data-m=map]'));}rerender('world');});
+document.getElementById('wOut').textContent='Tap a region for its numbers.';
+var exBox=document.getElementById('exChips'),EXL={all:'Everyone',known:'Known to her',stranger:'Strangers',family:'Family',bf:'Boyfriends',neigh:'Neighbours',te:'Teachers',la:'Landlords',acq:'Acquaintances',
+  fa:'Fathers and stepfathers',un:'Uncles',br:'Brothers and cousins',hu:'Husbands',hb:'Husbands’ brothers',bil:'Brothers-in-law',gf:'Grandfathers',fil:'Fathers-in-law',ms:'Mother–son',ne:'Nephews',mil:'Mother-in-law'};
+[['Overall',['all','known','stranger']],['Rings',['family','bf','neigh','te','la','acq']],['Inside the family',FAM.map(function(f){return f[0];})]].forEach(function(g){
+  var d=document.createElement('div');d.className='grp';d.textContent=g[0];exBox.appendChild(d);
+  g[1].forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed',k==='all'?'true':'false');b.textContent=EXL[k];exBox.appendChild(b);});});
+var EXN={all:3512,known:3231,stranger:281,family:419,bf:216,neigh:901,te:33,la:7,acq:1655};FAM.forEach(function(f){EXN[f[0]]=f[1];});
+chipGroup('#exChips',function(b){ST.hl=b.dataset.k;ST.pin=-1;var n=EXN[ST.hl];
+  document.getElementById('exOut').innerHTML='<strong>'+b.textContent+':</strong> '+fmt(n)+' people, '+(n/3512*100).toFixed(1)+'% of everyone accused'+(ST.hl==='all'?'.':', or about 1 in '+fmt(Math.round(3512/n))+'.');rerender('explore');});
+document.getElementById('pick').addEventListener('click',function(){var pool=[];for(var i=0;i<N;i++)if(matchHL(OFF[i]))pool.push(i);var i2=pool[Math.floor(Math.random()*pool.length)];ST.pin=i2;
+  var o=OFF[i2];document.getElementById('exOut').innerHTML='<strong>'+LAB[o.key]+'.</strong> One of '+fmt(CNT[o.key])+'. Each of them is a separate case, a separate home.';
+  if(scene==='explore'){var p=P[i2];FISH.on=true;FISH.x=FISH.tx=p.tx;FISH.y=FISH.ty=p.ty;FISH.until=performance.now()+4000;showTip(i2,p.tx,p.ty);clearTimeout(tipTimer);tipTimer=setTimeout(hideTip,4000);}});
+document.getElementById('light').addEventListener('click',function(){if(ST.litOn)return;ST.litOn=true;var btn=this;btn.disabled=true;btn.textContent='Lighting…';
+  var t0l=performance.now();var iv=setInterval(function(){var from=ST.lit,now=performance.now();ST.lit=reduce?107:Math.min(107,Math.floor((now-t0l)/90)+1);for(var j=from;j<ST.lit;j++)ST.litT[j]=now;
+    if(scene==='end'){for(var j2=from;j2<ST.lit;j2++){var p=P[j2];p.c='ember';p.tg=1;p.info='A lamp for one of the 107';}envTargets();notes=[];if(ST.lit>=107)cap('');}
+    if(ST.lit>=107){clearInterval(iv);btn.textContent='107 lamps lit';buildGrid();snd();}},45);});
+setInterval(function(){var el=(Date.now()-T0)/1000;document.getElementById('clk').textContent=Math.floor(el/60)+':'+('0'+Math.floor(el%60)).slice(-2);
+  document.getElementById('clkTxt').textContent='That’s how long you’ve been here. At 2024’s global average, '+(el/(86400/137)).toFixed(2)+' women or girls were killed by a partner or relative in that time, and '+(el/(86400*365/3178)).toFixed(2)+' sexual violence cases were registered in Nepal.';},1000);
+
+/* ---------- optional sound ---------- */
+var AC=null,rainGain=null,droneGain=null,soundOn=false,soundT=document.getElementById('soundT');
+function initAudio(){try{AC=new (window.AudioContext||window.webkitAudioContext)();var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0),lst=0;
+  for(var i=0;i<len;i++){var w=Math.random()*2-1;lst=(lst+.04*w)/1.04;d[i]=w*.55+lst*2.2;}
+  var src=AC.createBufferSource();src.buffer=buf;src.loop=true;var hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=350;var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
+  rainGain=AC.createGain();rainGain.gain.value=0;src.connect(hp);hp.connect(lp);lp.connect(rainGain);rainGain.connect(AC.destination);src.start();
+  droneGain=AC.createGain();droneGain.gain.value=0;var dlp=AC.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=700;droneGain.connect(dlp);dlp.connect(AC.destination);
+  [130.81,155.56,196].forEach(function(f,j){var o=AC.createOscillator();o.type='sine';o.frequency.value=f;var g=AC.createGain();g.gain.value=j===1?.45:.35;o.connect(g);g.connect(droneGain);o.start();});}catch(e){AC=null;}}
+function snd(){if(!AC||!soundOn)return;var now=AC.currentTime,r=ENV.rainT;rainGain.gain.cancelScheduledValues(now);rainGain.gain.setTargetAtTime(.02+.07*r,now,1.2);droneGain.gain.cancelScheduledValues(now);droneGain.gain.setTargetAtTime(.012+.02*ENV.moodT,now,2);}
+soundT.addEventListener('change',function(){if(!AC)initAudio();if(!AC){soundT.checked=false;soundT.disabled=true;return;}soundOn=soundT.checked;if(soundOn){AC.resume();snd();}else{var now=AC.currentTime;rainGain.gain.setTargetAtTime(0,now,.4);droneGain.gain.setTargetAtTime(0,now,.4);}});
+
+/* ---------- chapters ---------- */
+var steps=[].slice.call(document.querySelectorAll('.step')),rail=document.getElementById('rail'),links=[];
+steps.forEach(function(s){if(s.dataset.ch==null)return;s.id='ch'+s.dataset.ch;var a=document.createElement('a');a.href='#ch'+s.dataset.ch;a.innerHTML='<i></i><span>'+s.dataset.title+'</span>';rail.appendChild(a);links.push(a);});
+function activate(s){var i=steps.indexOf(s);s.classList.add('in');if(s.dataset.scene!==scene)setScene(s.dataset.scene);var chIdx=0;for(var j=0;j<=i;j++)if(steps[j].dataset.ch!=null)chIdx=+steps[j].dataset.ch;
+  links.forEach(function(a,k){a.classList.toggle('on',k===chIdx);});document.getElementById('progBar').style.width=((i+1)/steps.length*100)+'%';}
+var ticking=false,ACTIVE=-1;function pickStep(){var mid=innerHeight/2,band=innerHeight*.03;if(ACTIVE>=0&&steps[ACTIVE]){var r0=steps[ACTIVE].getBoundingClientRect();if(r0.top<=mid+band&&r0.bottom>mid-band)return;}
+  for(var j=0;j<steps.length;j++){var r=steps[j].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){ACTIVE=j;activate(steps[j]);return;}}}
+addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;pickStep();});},{passive:true});
+var MONTHS=[['Shrawan 2081','Jul–Aug 2024'],['Bhadra 2081','Aug–Sep 2024'],['Ashwin 2081','Sep–Oct 2024'],['Kartik 2081','Oct–Nov 2024'],['Mangsir 2081','Nov–Dec 2024'],['Poush 2081','Dec 2024–Jan 2025'],
+  ['Magh 2081','Jan–Feb 2025'],['Falgun 2081','Feb–Mar 2025'],['Chaitra 2081','Mar–Apr 2025'],['Baisakh 2082','Apr–May 2025'],['Jestha 2082','May–Jun 2025'],['Asar 2082','Jun–Jul 2025']];
+var tickEl=document.getElementById('ticker'),scrolly=document.querySelector('.scrolly'),TICK={p:0};
+function tick(){if(!SCR)return;var span=SCR.h-innerHeight,p=span>0?Math.min(1,Math.max(0,(scrollY-SCR.top)/span)):0;TICK.p=p;var m=MONTHS[Math.min(11,Math.floor(p*12))],sv=fmt(Math.round(3178*p)),dv=fmt(Math.round(17482*p));
+  tickEl.innerHTML=innerWidth<900?'<b>'+m[0]+'</b>'+sv+' cases':'<i>The year in these records</i><b>'+m[0]+' ('+m[1]+')</b>'+sv+' sexual violence cases<br>'+dv+' domestic violence complaints';}
+var tickQ=false;addEventListener('scroll',function(){if(tickQ)return;tickQ=true;requestAnimationFrame(function(){tickQ=false;tick();});},{passive:true});addEventListener('resize',tick);tick();
+var textT=document.getElementById('textT');
+function ctlLabels(){var m=innerWidth<900;[['soundT','Sound','Sound'],['textT','Text version','Text']].forEach(function(a){var el=document.getElementById(a[0]),l=el&&el.parentNode.querySelector('.tl');if(l)l.textContent=m?a[2]:a[1];});}
+addEventListener('resize',ctlLabels);
+function currentStep(){var line=innerHeight/2;for(var j=0;j<steps.length;j++){var r=steps[j].getBoundingClientRect();if(r.top<=line&&r.bottom>line)return j;}return 0;}
+textT.addEventListener('change',function(){var j=currentStep(),on=textT.checked;textmode=on;document.body.classList.toggle('textmode',on);envTargets();steps[j].scrollIntoView({block:'start'});if(!on){layout(true);}setTimeout(function(){measure();tick();},80);});
+var STOFF=[],SCR={top:0,h:1},SR={left:0,top:0};
+function measure(){var y=scrollY;STOFF=steps.map(function(st){var r=st.getBoundingClientRect();return[r.top+y,r.bottom+y];});var r=scrolly.getBoundingClientRect();SCR={top:r.top+y,h:r.height};
+  STREET.cs=[].slice.call(document.querySelectorAll('.step[data-scene=street]')).map(function(e){var q=e.getBoundingClientRect();return q.top+y+q.height/2;});
+  var hs=document.querySelector('.step[data-scene=hurt]');if(hs){var q=hs.getBoundingClientRect();HURT.top=q.top+y;HURT.h=q.height;}
+  var rc=cv.getBoundingClientRect();SR={left:rc.left,top:0};MINIS.forEach(function(m){var q=m.getBoundingClientRect();m._w=q.width;m._h=q.height;});minisDirty=true;}
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var st=e.target.closest('.step');if(st)st.classList.add('in');}});},{rootMargin:'0px 0px -12% 0px'});steps.forEach(function(st){var c=st.querySelector('.card');if(c)io2.observe(c);});
+var rzT=0;addEventListener('resize',function(){clearTimeout(rzT);rzT=setTimeout(function(){layout(false);measure();tick();},160);});
+var MINIS=[];function initMinis(){document.querySelectorAll('.sw,.her').forEach(function(el){var m=document.createElement('canvas');m.className='mini';var her=el.classList.contains('her'),st=el.getAttribute('style')||'',mm=st.match(/var\(--([a-z]+)\)/);
+  m.dataset.c=mm?mm[1]:'known';m.dataset.k=her?'her':(el.classList.contains('slip')?'s':(el.classList.contains('f')?'f':'m'));m.setAttribute('aria-hidden','true');el.replaceWith(m);MINIS.push(m);});}
+function drawMinis(){MINIS.forEach(function(m){if(!m._w)return;var d=Math.min(devicePixelRatio||1,2),w=m._w,h=m._h;m.width=Math.round(w*d);m.height=Math.round(h*d);
+  var c=m.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);var k=m.dataset.k,col=m.dataset.c;if(k==='s'){c.fillStyle=pal[col]||pal.stranger;c.fillRect(w*.2,h*.2,w*.6,h*.6);return;}
+  person(c,w/2,h*.98,h*.96,{f:k!=='m',kid:k==='her',v:k==='her'?7:(col==='girl'?5:11),outfit:k==='her'?'school':(k==='f'?(col==='girl'?'school':'kurta'):'shirt'),hair:k==='her'?'braid':null,cloth:k==='her'?(pal.dark?pal.girl:'#5B6E8E'):col,acc:0,skin:1,ex:'n',pose:'stand',a:1},0);});}
+initMinis();layout(true);measure();tick();pickStep();ctlLabels();guessText();requestAnimationFrame(frame);setTimeout(function(){steps[0].classList.add('in');},120);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){measure();tick();});addEventListener('load',function(){measure();tick();});document.querySelectorAll('details').forEach(function(d){d.addEventListener('toggle',function(){setTimeout(measure,40);});});
+if(document.fonts&&document.fonts.load){document.fonts.load('600 22px Caveat').catch(function(){});}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){buildSteps();});
+if(/itc-test/.test(location.search))document.body.classList.add('itc');
+if(/itc-test/.test(location.search))window.__itc={P:P,HER:HER,YOU:YOU,TICK:TICK,ENV:ENV,FISH:FISH,pal:pal,ACT:function(){return ACT;},STEPS:function(){return STEPS;},get auto(){return false;},STREET:STREET,FX:FX,ST:ST,get scene(){return scene;},get B(){return B;},get W(){return W;},get H(){return H;},nearest:nearest,get notes(){return notes;}};
+})();
+</script>
+</body>
+</html>
