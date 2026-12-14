@@ -494,6 +494,7 @@ body.textmode .hint,body.textmode .vis{display:none}
 <section class="methods">
   <div class="credit-top"><p>Made by <strong>Aaditya Trivedee</strong>. Read more on <a href="https://substack.com/@artduringhours">Substack</a> or find him on <a href="https://www.linkedin.com/in/aadityatrivedee/">LinkedIn</a>.</p></div>
   <h2>About the data and the stories</h2>
+  <p><button type="button" id="itcSettings">Analytics cookie settings</button></p>
   <h3>Asha</h3>
   <p>Asha is fictional. The opening chapters (school, the curfew, the gossip, the questions about her clothes) are illustrative, drawn from experiences widely described by women in Nepal, not from data. From the moment someone hurts her, every number is real, and Asha is a composite who takes the most common path in the data. At each step she takes the most common category in that step’s data: the age band with the most victims per year of age, the most common place, the most common response to violence, the most common relationship in domestic violence and the most common outcome of a complaint. Each step uses a different dataset, so the chain is a way of reading the numbers, not a prediction of any one life. Most women never reach the later chapters.</p>
   <h3>Sexual and domestic violence</h3>
@@ -1202,6 +1203,67 @@ if(document.fonts&&document.fonts.load){document.fonts.load('600 22px Caveat').c
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){buildSteps();});
 if(/itc-test/.test(location.search))document.body.classList.add('itc');
 if(/itc-test/.test(location.search))window.__itc={P:P,HER:HER,YOU:YOU,TICK:TICK,ENV:ENV,FISH:FISH,pal:pal,ACT:function(){return ACT;},STEPS:function(){return STEPS;},get auto(){return false;},STREET:STREET,FX:FX,ST:ST,get scene(){return scene;},get B(){return B;},get W(){return W;},get H(){return H;},nearest:nearest,get notes(){return notes;}};
+})();
+</script>
+<aside id="itcConsent" hidden aria-label="Analytics cookies" style="position:fixed;z-index:99999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:min(390px,calc(100vw - 24px));padding:16px;background:var(--surface);color:var(--ink);border:1px solid var(--hair);border-radius:12px;box-shadow:0 4px 22px #0002;font:16px/1.4 system-ui;max-height:75vh;overflow:auto">
+Allow Google Analytics cookies to measure visits, referral sources, reading time, chapters reached and interactions? Your answers stay private. Change your choice under “About the data and the stories”.
+<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google privacy policy</a>
+<div style="display:flex;gap:12px;margin-top:10px"><button type="button" id="itcNo">Decline</button><button type="button" id="itcYes">Allow analytics</button></div>
+</aside>
+<style>#itcConsent[hidden]{display:none}#itcConsent button,#itcSettings{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:8px 12px;cursor:pointer}</style>
+<script>
+(()=>{
+ const id='G-ZDVJY5F5Q3',key='itc.analytics.v1',box=document.getElementById('itcConsent');
+ let choice,active=false;
+ try{choice=localStorage.getItem(key)}catch{}
+ const settings=document.getElementById('itcSettings');
+ settings.onclick=()=>{box.hidden=false;document.getElementById('itcNo').focus()};
+ function choose(v){
+   box.hidden=true;
+   try{localStorage.setItem(key,v)}catch{}
+   if(v==='yes')start();
+   else if(active){
+     window['ga-disable-'+id]=true;
+     for(const name of ['_ga_ITC','_ga_ITC_'+id.slice(2),'ITC_ga','ITC_ga_'+id.slice(2)])
+       document.cookie=name+'=; Max-Age=0; Path=/inside-the-circle/; Secure';
+     active=false;location.reload();
+   }
+ }
+ document.getElementById('itcNo').onclick=()=>choose('no');
+ document.getElementById('itcYes').onclick=()=>choose('yes');
+ if(choice==='yes')start();else if(choice!=='no')box.hidden=false;
+ function start(){
+   if(active||location.hostname!=='aadityatrivedee.github.io')return;
+   active=true;
+   window.dataLayer=window.dataLayer||[];
+   function tag(){window.dataLayer.push(arguments)}
+   tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+   tag('js',new Date());
+   tag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_prefix:'ITC',cookie_path:'/inside-the-circle/',cookie_domain:'none',page_location:location.origin+location.pathname,page_referrer:document.referrer?new URL(document.referrer).origin:''});
+   const script=document.createElement('script');
+   script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+   document.head.appendChild(script);
+   const sent=new Set();
+   function once(event){if(!sent.has(event)){sent.add(event);tag('event',event)}}
+   const observer=new IntersectionObserver(entries=>{
+     for(const e of entries)if(e.isIntersecting){
+       const ch=e.target.dataset.ch;
+       once('chapter_'+ch.padStart(2,'0'));
+       if(ch==='20')once('story_end_reached');
+       observer.unobserve(e.target);
+     }
+   },{rootMargin:'-20% 0px -20% 0px'});
+   document.querySelectorAll('.step[data-ch]').forEach(el=>observer.observe(el));
+   document.addEventListener('click',e=>{
+     const step=e.target.closest('.step');
+     if(step&&e.target.closest('button,input,select'))once('interact_'+step.dataset.scene);
+   },true);
+   function progress(){
+     const range=document.documentElement.scrollHeight-innerHeight;
+     if(range>0)for(const p of [25,50,75,90,100])if(scrollY+1>=range*p/100)once('depth_'+p);
+   }
+   addEventListener('scroll',progress,{passive:true});progress();
+ }
 })();
 </script>
 </body>
